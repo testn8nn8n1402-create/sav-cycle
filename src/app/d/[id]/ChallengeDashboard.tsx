@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CopyButton } from "@/components/CopyButton";
 import { KitPanel } from "@/components/KitPanel";
 import { api, takeAdminToken, whatsappLink } from "@/lib/client";
+import { platform } from "@/lib/platform";
 import { addDays, formatDayShort } from "@/lib/dates";
 import { getFormat, type ChallengeFormat } from "@/lib/defis/formats";
 import { buildDayKit, buildFinaleKit, buildTeaserKit, fill } from "@/lib/defis/kit";
@@ -64,10 +65,12 @@ export function ChallengeDashboard({ id }: { id: string }) {
   useEffect(() => {
     const token = takeAdminToken("defi", id);
     setAdminToken(token);
-    setOrigin(window.location.origin);
-    if (new URLSearchParams(window.location.search).get("nouveau")) {
+    setOrigin(platform.origin());
+    const params = platform.search();
+    if (params.get("nouveau")) {
       setIsNew(true);
-      window.history.replaceState(null, "", window.location.pathname);
+      params.delete("nouveau");
+      platform.replaceSearch(params);
     }
     api<ChallengeView>(`/api/defis/${id}`, { headers: token ? { "x-admin-token": token } : {} })
       .then(setView)
@@ -191,7 +194,7 @@ export function ChallengeDashboard({ id }: { id: string }) {
               <button
                 type="button"
                 className="small ghost"
-                onClick={() => window.confirm(`Supprimer la participation de ${e.from} ?`) && act({ action: "delete", entryId: e.id })}
+                onClick={() => platform.confirm(`Supprimer la participation de ${e.from} ?`) && act({ action: "delete", entryId: e.id })}
               >
                 🗑
               </button>

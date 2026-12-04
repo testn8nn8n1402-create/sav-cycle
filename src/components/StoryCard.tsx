@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { platform } from "@/lib/platform";
 
 export interface StoryCardProps {
   colors: [string, string];
@@ -96,13 +97,7 @@ export function StoryCard(props: StoryCardProps) {
 
   function download() {
     ref.current?.toBlob((blob) => {
-      if (!blob) return;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = props.fileName;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      if (blob) platform.saveBlob(blob, props.fileName);
     }, "image/png");
   }
 

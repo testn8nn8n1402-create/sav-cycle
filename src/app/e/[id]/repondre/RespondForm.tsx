@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { DayGrid } from "@/components/DayGrid";
 import { api, meKey, readLocal, takeAdminToken, writeLocal } from "@/lib/client";
+import { platform } from "@/lib/platform";
 import { formatDayShort } from "@/lib/dates";
 import type { EventView, PublicParticipant } from "@/lib/planner/types";
 import type { DayMark } from "@/lib/scheduler/types";
@@ -61,11 +62,14 @@ export function RespondForm({ id }: { id: string }) {
   useEffect(() => {
     const token = takeAdminToken("event", id);
     setAdminToken(token);
-    const params = new URLSearchParams(window.location.search);
+    const params = platform.search();
     const pour = params.get("pour");
     const google = params.get("google");
     if (google && GOOGLE_MESSAGES[google]) setMessage(GOOGLE_MESSAGES[google]);
-    if (google) window.history.replaceState(null, "", window.location.pathname + (pour ? `?pour=${pour}` : ""));
+    if (google) {
+      params.delete("google");
+      platform.replaceSearch(params);
+    }
 
     api<EventView>(`/api/events/${id}`, { headers: token ? { "x-admin-token": token } : {} })
       .then((v) => {
@@ -152,7 +156,7 @@ export function RespondForm({ id }: { id: string }) {
       const { url } = await api<{ url: string }>("/api/google/start", {
         body: { eventId: id, participantId: ident.participantId, token: ident.token },
       });
-      window.location.href = url;
+      platform.redirect(url);
     });
 
   const removeSource = (sourceId: string) => run(async () => void (await write({ removeSourceId: sourceId })));

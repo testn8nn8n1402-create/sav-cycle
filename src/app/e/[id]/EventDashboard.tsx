@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { CopyButton } from "@/components/CopyButton";
 import { api, takeAdminToken, whatsappLink } from "@/lib/client";
+import { platform } from "@/lib/platform";
 import { googleCalendarLink } from "@/lib/calendar/export";
 import { addDays, eachDay, formatDayShort, formatRange, weekday, WEEKDAY_LABELS } from "@/lib/dates";
 import { capitalize, describeCandidate, listFr } from "@/lib/scheduler/engine";
@@ -59,12 +60,12 @@ export function EventDashboard({ id }: { id: string }) {
   useEffect(() => {
     const token = takeAdminToken("event", id);
     setAdminToken(token);
-    setOrigin(window.location.origin);
-    const params = new URLSearchParams(window.location.search);
+    setOrigin(platform.origin());
+    const params = platform.search();
     if (params.get("nouveau")) {
       setIsNew(true);
       params.delete("nouveau");
-      window.history.replaceState(null, "", window.location.pathname);
+      platform.replaceSearch(params);
     }
     api<EventView>(`/api/events/${id}`, { headers: token ? { "x-admin-token": token } : {} })
       .then(setView)
@@ -95,7 +96,7 @@ export function EventDashboard({ id }: { id: string }) {
   }
 
   async function removePerson(p: PublicParticipant) {
-    if (!window.confirm(`Retirer ${p.name} ?`)) return;
+    if (!platform.confirm(`Retirer ${p.name} ?`)) return;
     try {
       setView(await api<EventView>(`/api/events/${id}/participants?pid=${p.id}`, { method: "DELETE", headers: headers() }));
     } catch (err) {
@@ -160,9 +161,11 @@ export function EventDashboard({ id }: { id: string }) {
             <a className="btn small" href={googleCalendarLink(s, event.chosenStartDate, details)} target="_blank" rel="noreferrer">
               + Google Agenda
             </a>
-            <a className="btn small" href={`/api/events/${id}/ics?date=${event.chosenStartDate}`}>
-              + Apple / Outlook (.ics)
-            </a>
+            {platform.icsHref(id, event.chosenStartDate) && (
+              <a className="btn small" href={platform.icsHref(id, event.chosenStartDate)!}>
+                + Apple / Outlook (.ics)
+              </a>
+            )}
             <a
               className="btn small"
               href={whatsappLink(`📅 C'est décidé : ${s.title} ${formatRange([event.chosenStartDate])} ! Ajoutez-le à votre agenda : ${resultsLink}`)}
@@ -231,9 +234,11 @@ export function EventDashboard({ id }: { id: string }) {
               <a className="btn secondary small" href={googleCalendarLink(s, best.startDate, details)} target="_blank" rel="noreferrer">
                 + Google Agenda
               </a>
-              <a className="btn ghost small" href={`/api/events/${id}/ics?date=${best.startDate}`}>
-                .ics
-              </a>
+              {platform.icsHref(id, best.startDate) && (
+                <a className="btn ghost small" href={platform.icsHref(id, best.startDate)!}>
+                  .ics
+                </a>
+              )}
             </div>
           </>
         ) : null}

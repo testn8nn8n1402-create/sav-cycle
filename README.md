@@ -23,6 +23,18 @@ npm run build        # build de production
 
 Node 20 ou plus. Sans aucune configuration, tout fonctionne : les données sont enregistrées dans `.data/`.
 
+### Démo autonome (une seule page HTML)
+
+```bash
+npm run demo:build   # → demo/dist/tribu-demo.html
+```
+
+La démo embarque toute l'app (mêmes écrans, même moteur de dates, mêmes défis) dans un seul fichier HTML, sans serveur :
+les appels `/api/*` sont servis dans le navigateur et les données restent dans le `localStorage`. Elle s'ouvre avec des
+exemples pré-remplis (Noël, Yes Week, roulette, calendrier de l'Avent). Les liens de partage, la connexion Google et
+l'import d'agenda par lien ne marchent que dans la vraie app en ligne. Les modules propres au navigateur sont isolés dans
+`src/lib/platform.ts` (remplacé par `demo/platform.ts` au moment du build).
+
 ## 1. « On se voit quand ? » : comment ça marche
 
 ### Parcours

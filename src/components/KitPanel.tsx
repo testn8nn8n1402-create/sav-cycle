@@ -9,7 +9,7 @@ export function KitPanel({ kit, card }: { kit: TikTokKit; card: StoryCardProps }
   return (
     <div className="kit">
       <StoryCard {...card} />
-      <div className="stack" style={{ gap: "0.8rem", flex: 1, minWidth: 0 }}>
+      <div className="stack" style={{ gap: "0.8rem", flex: "1 1 260px", minWidth: 0 }}>
         <div>
           <h3>🎣 Accroche (les 2 premières secondes)</h3>
           {kit.hooks.map((h) => (

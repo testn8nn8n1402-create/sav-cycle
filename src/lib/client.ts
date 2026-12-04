@@ -1,5 +1,7 @@
 "use client";
 
+import { platform } from "./platform";
+
 /** Petits utilitaires côté navigateur : jetons mémorisés et appels API. */
 
 export function adminTokenKey(kind: "event" | "defi", id: string) {
@@ -33,12 +35,12 @@ export function writeLocal(key: string, value: unknown) {
  */
 export function takeAdminToken(kind: "event" | "defi", id: string): string | null {
   if (typeof window === "undefined") return null;
-  const url = new URL(window.location.href);
-  const fromUrl = url.searchParams.get("admin");
+  const params = platform.search();
+  const fromUrl = params.get("admin");
   if (fromUrl) {
     writeLocal(adminTokenKey(kind, id), fromUrl);
-    url.searchParams.delete("admin");
-    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    params.delete("admin");
+    platform.replaceSearch(params);
     return fromUrl;
   }
   return readLocal<string>(adminTokenKey(kind, id));
