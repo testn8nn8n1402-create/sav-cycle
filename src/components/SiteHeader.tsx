@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { Icon } from "./Icon";
 
+/** Le logo : une page de calendrier avec un jour entouré au feutre. */
 function Logo() {
   return (
-    <svg className="logo" viewBox="0 0 40 40" aria-hidden>
-      <rect width="40" height="40" rx="12" fill="#C8462B" />
-      <path d="M20 29.5c-.4 0-9.5-5.3-9.5-11.6 0-3 2.3-5.4 5.1-5.4 1.9 0 3.4 1 4.4 2.6 1-1.6 2.5-2.6 4.4-2.6 2.8 0 5.1 2.4 5.1 5.4 0 6.3-9.1 11.6-9.5 11.6z" fill="#FFF7EE" />
+    <svg className="logo" viewBox="0 0 30 30" aria-hidden>
+      <rect x="3" y="5" width="24" height="22" rx="5" fill="#fff" stroke="#17181c" strokeWidth="2.2" />
+      <path d="M3.5 11h23M10 2.5v5M20 2.5v5" stroke="#17181c" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M12 15.4c3.4-1.6 8.2-.6 8.6 2.6.4 3-3.6 4.6-6.8 4-3.4-.6-4.4-3.4-2.4-5.4 1-1 2.6-1.4 4.2-1.4" fill="none" stroke="#d9302c" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -14,11 +17,17 @@ export function SiteHeader() {
     <header className="topbar">
       <Link href="/" className="brand" aria-label="Tribu, accueil">
         <Logo />
-        <span>Tribu</span>
+        <span>tribu</span>
       </Link>
       <nav className="topnav" aria-label="Menu">
-        <Link href="/planifier">📅 Trouver un jour</Link>
-        <Link href="/defis">🎲 Défis en famille</Link>
+        <Link href="/planifier">
+          <Icon name="calendar" size={18} />
+          Trouver un jour
+        </Link>
+        <Link href="/defis">
+          <Icon name="dice" size={18} />
+          Défis en famille
+        </Link>
       </nav>
     </header>
   );

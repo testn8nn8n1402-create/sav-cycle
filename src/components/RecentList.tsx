@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { readRecent, type RecentItem } from "@/lib/client";
+import { Icon } from "./Icon";
 
 const HREF: Record<RecentItem["kind"], (id: string) => string> = {
   event: (id) => `/e/${id}`,
@@ -10,7 +11,7 @@ const HREF: Record<RecentItem["kind"], (id: string) => string> = {
   famille: (id) => `/f/${id}`,
 };
 
-const ICON: Record<RecentItem["kind"], string> = { event: "📅", defi: "🗓️", famille: "🎲" };
+const KIND: Record<RecentItem["kind"], string> = { event: "Date à trouver", defi: "Défi", famille: "Défis en famille" };
 
 /** « Pour reprendre là où vous en étiez » : ce qui a été ouvert sur cet appareil. */
 export function RecentList() {
@@ -18,16 +19,18 @@ export function RecentList() {
   useEffect(() => setItems(readRecent()), []);
   if (items.length === 0) return null;
   return (
-    <section className="card stack">
-      <h2>Pour reprendre</h2>
-      <div className="stack" style={{ gap: 8 }}>
+    <section className="section">
+      <h2 style={{ marginBottom: 8 }}>Pour reprendre</h2>
+      <div>
         {items.map((r) => (
           <Link key={`${r.kind}-${r.id}`} href={HREF[r.kind](r.id)} className="list-link">
-            <span aria-hidden>{ICON[r.kind]}</span>
-            <span>{r.title}</span>
-            <span aria-hidden className="chev">
-              ›
+            <span>
+              {r.title}
+              <span className="muted small" style={{ display: "block", fontWeight: 400 }}>
+                {KIND[r.kind]}
+              </span>
             </span>
+            <Icon name="chevron" size={18} />
           </Link>
         ))}
       </div>

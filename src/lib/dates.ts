@@ -150,3 +150,65 @@ export function formatRange(dates: string[]): string {
 }
 
 export const WEEKDAY_LABELS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+
+const frDayMonth = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" });
+const frMonthYear = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
+
+/** "19 décembre", "1er janvier" */
+export function formatDayMonth(day: string): string {
+  const text = frDayMonth.format(dayToDate(day));
+  return text.replace(/^1 /, "1er ");
+}
+
+/** "décembre 2026" */
+export function formatMonthYear(day: string): string {
+  return frMonthYear.format(dayToDate(day));
+}
+
+/** "entre le 19 et le 30 décembre", "entre le 27 décembre et le 17 janvier" */
+export function formatWindow(start: string, end: string): string {
+  if (start === end) return `le ${formatDayMonth(start)}`;
+  const sameMonth = start.slice(0, 7) === end.slice(0, 7);
+  const first = sameMonth ? formatDayMonth(start).split(" ")[0] : formatDayMonth(start);
+  return `entre le ${first} et le ${formatDayMonth(end)}`;
+}
+
+function easterSunday(year: number): string {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const dayOfMonth = ((h + l - 7 * m + 114) % 31) + 1;
+  return `${year}-${String(month).padStart(2, "0")}-${String(dayOfMonth).padStart(2, "0")}`;
+}
+
+const FIXED_HOLIDAYS: Record<string, string> = {
+  "01-01": "Jour de l'an",
+  "05-01": "Fête du travail",
+  "05-08": "8 mai",
+  "07-14": "14 juillet",
+  "08-15": "Assomption",
+  "11-01": "Toussaint",
+  "11-11": "11 novembre",
+  "12-25": "Noël",
+};
+
+/** Jour férié en France (comme sur un calendrier mural), sinon null. */
+export function holidayName(day: string): string | null {
+  const fixed = FIXED_HOLIDAYS[day.slice(5)];
+  if (fixed) return fixed;
+  const easter = easterSunday(Number(day.slice(0, 4)));
+  if (day === addDays(easter, 1)) return "Lundi de Pâques";
+  if (day === addDays(easter, 39)) return "Ascension";
+  if (day === addDays(easter, 50)) return "Lundi de Pentecôte";
+  return null;
+}

@@ -1,13 +1,12 @@
 /** Petit rond coloré avec les initiales : on reconnaît chacun d'un coup d'œil. */
 
 const PALETTE = [
-  { bg: "#FDE2D6", fg: "#9A3412" },
-  { bg: "#DCF0E4", fg: "#1E6B41" },
-  { bg: "#E1ECF8", fg: "#1F5591" },
-  { bg: "#FFF0C2", fg: "#7A4F00" },
-  { bg: "#F8E0EC", fg: "#9B2F68" },
-  { bg: "#E9E3F7", fg: "#5B3FA0" },
-  { bg: "#DDF1EE", fg: "#1F6459" },
+  { bg: "#FBE3E1", fg: "#9C1F1B" },
+  { bg: "#E2F1E7", fg: "#105C33" },
+  { bg: "#E3EBF7", fg: "#1D4E8F" },
+  { bg: "#FCEFD2", fg: "#6E4300" },
+  { bg: "#F4E3F0", fg: "#7E2867" },
+  { bg: "#ECECE8", fg: "#3D3F46" },
 ];
 
 const SKIP = new Set(["et", "&", "de", "du", "des", "la", "le", "les", "l'"]);

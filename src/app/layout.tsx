@@ -1,31 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito } from "next/font/google";
+import { Familjen_Grotesk } from "next/font/google";
 import { BottomNav } from "@/components/BottomNav";
 import { SiteHeader } from "@/components/SiteHeader";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const nunito = Nunito({ subsets: ["latin"], display: "swap", variable: "--font-nunito" });
+const ui = Familjen_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-ui" });
 
 export const metadata: Metadata = {
-  title: "Tribu — on se voit quand ?",
-  description:
-    "Trouvez automatiquement le meilleur jour pour Noël et les fêtes de famille, et faites des petits défis ensemble, chaque jour.",
+  metadataBase: siteUrl(),
+  title: "Tribu, le bon jour pour se voir en famille",
+  description: "Chacun coche ses jours libres sur son téléphone, Tribu trouve le jour où toute la famille peut venir.",
+  openGraph: {
+    siteName: "Tribu",
+    locale: "fr_FR",
+    type: "website",
+    title: "Tribu, le bon jour pour se voir en famille",
+    description: "Chacun coche ses jours libres sur son téléphone, Tribu trouve le jour où toute la famille peut venir.",
+    images: ["/og/accueil"],
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FFF7EE",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={nunito.variable}>
+    <html lang="fr" className={ui.variable}>
       <body>
         <SiteHeader />
         {children}
-        <footer className="site">Tribu · fait avec ❤️ pour les familles</footer>
+        <footer className="site">Tribu, pour se voir plus souvent en famille.</footer>
         <BottomNav />
       </body>
     </html>

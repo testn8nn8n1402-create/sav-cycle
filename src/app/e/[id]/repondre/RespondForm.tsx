@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Avatar } from "@/components/Avatar";
-import { DateTile } from "@/components/DateTile";
 import { useCallback, useEffect, useState } from "react";
+import { Avatar } from "@/components/Avatar";
+import { Icon } from "@/components/Icon";
+import { MonthCalendar } from "@/components/MonthCalendar";
 import { api, meKey, readLocal, takeAdminToken, writeLocal } from "@/lib/client";
+import { eachDay, formatDayLong, formatWindow, weekday } from "@/lib/dates";
 import { platform } from "@/lib/platform";
-import { capitalize } from "@/lib/scheduler/engine";
-import { eachDay, formatDayLong, formatDayShort } from "@/lib/dates";
 import type { EventView, PublicParticipant } from "@/lib/planner/types";
 import type { DayMark } from "@/lib/scheduler/types";
 
@@ -25,35 +25,17 @@ interface WriteResponse {
 
 type Tab = "google" | "lien" | "fichier";
 
-type Answer = "oui" | "peut" | "non";
-
-const ANSWERS: { value: Answer; label: string }[] = [
-  { value: "oui", label: "Oui" },
-  { value: "peut", label: "Peut-être" },
-  { value: "non", label: "Non" },
-];
-
-function answerOf(mark: DayMark | undefined): Answer | null {
-  if (mark === "off") return "non";
-  if (mark === "maybe") return "peut";
-  if (mark === "ideal") return "oui";
-  return null;
-}
-
 const GOOGLE_MESSAGES: Record<string, { ok: boolean; text: string }> = {
-  ok: { ok: true, text: "✓ Google Agenda connecté ! Vos créneaux occupés ont été pris en compte (sans le détail des rendez-vous)." },
+  ok: { ok: true, text: "Google Agenda est connecté. Les jours où vous êtes libre sont cochés : vérifiez puis envoyez." },
   annule: { ok: false, text: "Connexion Google annulée." },
   expire: { ok: false, text: "La connexion a expiré, réessayez." },
-  erreur: { ok: false, text: "Google n'a pas pu fournir vos disponibilités. Essayez le lien iCal ou cochez vos dates." },
+  erreur: { ok: false, text: "Google n'a pas pu donner vos disponibilités. Cochez simplement vos jours libres." },
 };
 
-function toAnswers(marks: Record<string, DayMark>): Record<string, Answer> {
-  const out: Record<string, Answer> = {};
-  for (const [day, m] of Object.entries(marks)) {
-    const a = answerOf(m);
-    if (a) out[day] = a;
-  }
-  return out;
+/** Les jours déjà cochés : ceux où la personne a dit oui, ou que son agenda donne libres. */
+function picked(p: PublicParticipant | undefined, days: string[]): string[] {
+  if (!p || (!p.responded && p.sources.length === 0)) return [];
+  return days.filter((d) => p.days[d]?.status === "free" || p.marks[d] === "maybe");
 }
 
 export function RespondForm({ id }: { id: string }) {
@@ -64,19 +46,15 @@ export function RespondForm({ id }: { id: string }) {
   const [name, setName] = useState("");
   const [claimId, setClaimId] = useState<string | null>(null);
   const [identityDone, setIdentityDone] = useState(false);
-  const [marks, setMarks] = useState<Record<string, DayMark>>({});
+  const [typing, setTyping] = useState(false);
+  const [selected, setSelected] = useState<string[]>([]);
   const [tab, setTab] = useState<Tab>("lien");
   const [calendarUrl, setCalendarUrl] = useState("");
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [answers, setAnswers] = useState<Record<string, Answer>>({});
-  const [typing, setTyping] = useState(false);
 
-  const headers = useCallback(
-    (): Record<string, string> => (adminToken ? { "x-admin-token": adminToken } : {}),
-    [adminToken],
-  );
+  const headers = useCallback((): Record<string, string> => (adminToken ? { "x-admin-token": adminToken } : {}), [adminToken]);
 
   useEffect(() => {
     const token = takeAdminToken("event", id);
@@ -94,21 +72,20 @@ export function RespondForm({ id }: { id: string }) {
       .then((v) => {
         setView(v);
         if (v.googleEnabled) setTab("google");
+        const days = eachDay(v.event.settings.windowStart, v.event.settings.windowEnd);
         const stored = readLocal<Me>(meKey("event", id));
         const target = pour && v.isAdmin ? v.participants.find((p) => p.id === pour) : null;
         if (target) {
           setForId(target.id);
           setName(target.name);
-          setMarks(target.marks);
-          setAnswers(toAnswers(target.marks));
+          setSelected(picked(target, days));
           setIdentityDone(true);
         } else if (stored) {
           const mine = v.participants.find((p) => p.id === stored.participantId);
           if (mine) {
             setMe(stored);
             setName(mine.name);
-            setMarks(mine.marks);
-            setAnswers(toAnswers(mine.marks));
+            setSelected(picked(mine, days));
             setIdentityDone(true);
           }
         }
@@ -153,18 +130,26 @@ export function RespondForm({ id }: { id: string }) {
     }
   }
 
+  /** Après un import d'agenda : on coche les jours libres, la personne n'a plus qu'à vérifier. */
+  function afterImport(res: WriteResponse, label: string) {
+    const s = res.view.event.settings;
+    const p = res.view.participants.find((x) => x.id === res.participantId);
+    if (p) setSelected(eachDay(s.windowStart, s.windowEnd).filter((d) => p.days[d]?.status === "free"));
+    setMessage({ ok: true, text: `${label} : les jours où vous êtes libre sont cochés. Vérifiez, puis envoyez.` });
+  }
+
   const importUrl = () =>
     run(async () => {
       const res = await write({ calendarUrl });
       setCalendarUrl("");
-      setMessage({ ok: true, text: `✓ Agenda importé : ${res.imported} créneau(x) occupé(s) trouvé(s) sur la période. Les détails ne sont pas conservés.` });
+      afterImport(res, "Agenda importé");
     });
 
   const importFile = (file: File) =>
     run(async () => {
-      if (file.size > 8 * 1024 * 1024) throw new Error("Fichier trop volumineux (8 Mo max).");
+      if (file.size > 8 * 1024 * 1024) throw new Error("Fichier trop volumineux (8 Mo au maximum).");
       const res = await write({ icsText: await file.text(), fileName: file.name });
-      setMessage({ ok: true, text: `✓ Fichier importé : ${res.imported} créneau(x) occupé(s) trouvé(s) sur la période.` });
+      afterImport(res, "Fichier importé");
     });
 
   const connectGoogle = () =>
@@ -182,24 +167,6 @@ export function RespondForm({ id }: { id: string }) {
 
   const removeSource = (sourceId: string) => run(async () => void (await write({ removeSourceId: sourceId })));
 
-  function setAnswer(day: string, value: Answer) {
-    setAnswers((a) => ({ ...a, [day]: value }));
-  }
-
-  const save = () =>
-    run(async () => {
-      const next: Record<string, DayMark> = {};
-      for (const [day, a] of Object.entries(answers)) {
-        if (a === "non") next[day] = "off";
-        else if (a === "peut") next[day] = "maybe";
-        else if (marks[day] === "ideal") next[day] = "ideal";
-      }
-      await write({ marks: next, name });
-      setMarks(next);
-      setSaved(true);
-      if (typeof window !== "undefined") window.scrollTo({ top: 0 });
-    });
-
   if (!view) {
     return (
       <main className="container narrow">
@@ -209,178 +176,180 @@ export function RespondForm({ id }: { id: string }) {
   }
 
   const s = view.event.settings;
-  const placeholders = view.participants.filter((p) => !p.responded && p.addedBy === "organizer");
   const days = eachDay(s.windowStart, s.windowEnd).filter((d) => !s.excludedDates.includes(d));
-  const answeredCount = days.filter((d) => answers[d]).length;
+
+  const save = () =>
+    run(async () => {
+      // Un jour coché = libre. Un jour non coché = pas libre. Rien d'autre à remplir.
+      const marks: Record<string, DayMark> = {};
+      for (const d of days) marks[d] = selected.includes(d) ? (current?.marks[d] === "ideal" ? "ideal" : "yes") : "off";
+      await write({ marks, name });
+      setSaved(true);
+      window.scrollTo({ top: 0 });
+    });
+
+  const toggle = (d: string) => setSelected((l) => (l.includes(d) ? l.filter((x) => x !== d) : [...l, d]));
+  const weekends = days.filter((d) => weekday(d) === 0 || weekday(d) === 6);
+  const placeholders = view.participants.filter((p) => !p.responded && p.addedBy === "organizer");
 
   if (!identityDone) {
     return (
       <main className="container narrow">
         <section className="hero simple">
-          <p className="kicker">
+          <div className="byline" style={{ margin: "0 0 12px" }}>
             <Avatar name={view.event.organizerName} size="sm" />
-            {view.event.organizerName} vous invite
-          </p>
+            <span>{view.event.organizerName} vous invite</span>
+          </div>
           <h1>{s.title}</h1>
-          <p>
-            Dites quels jours vous pouvez venir, entre le {formatDayLong(s.windowStart)} et le {formatDayLong(s.windowEnd)}. Ça prend une
-            minute.
-          </p>
+          <p>Cochez les jours où vous pouvez venir, {formatWindow(s.windowStart, s.windowEnd)}. Ça prend une minute.</p>
         </section>
-        <div className="card stack">
-          <h2>Qui êtes-vous ?</h2>
-          {placeholders.length > 0 && !typing && (
-            <>
-              <p className="muted">Touchez votre prénom :</p>
-              <div className="name-list">
-                {placeholders.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    className="name-button"
-                    onClick={() => {
-                      setClaimId(p.id);
-                      setName(p.name);
-                      setIdentityDone(true);
-                    }}
-                  >
-                    <Avatar name={p.name} />
-                    {p.name}
-                    <span className="go" aria-hidden>
-                      ›
-                    </span>
-                  </button>
-                ))}
-              </div>
-              <button type="button" className="ghost" onClick={() => setTyping(true)}>
-                Je ne suis pas dans la liste
-              </button>
-            </>
-          )}
-          {(placeholders.length === 0 || typing) && (
-            <form
-              className="stack"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (name.trim()) setIdentityDone(true);
-              }}
-            >
-              <label className="field">
-                Votre prénom
-                <input
-                  type="text"
-                  placeholder="Ex. Sam, ou « Famille Martin »"
-                  value={name}
-                  maxLength={40}
-                  autoFocus
-                  onChange={(e) => {
-                    setName(e.target.value);
-                    setClaimId(null);
+
+        <h2 style={{ marginBottom: 12 }}>Qui êtes-vous&nbsp;?</h2>
+        {placeholders.length > 0 && !typing && (
+          <>
+            <div className="name-list">
+              {placeholders.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  className="name-button"
+                  onClick={() => {
+                    setClaimId(p.id);
+                    setName(p.name);
+                    setIdentityDone(true);
                   }}
-                />
-              </label>
-              <button type="submit" className="big" disabled={!name.trim()}>
-                Continuer
-              </button>
-            </form>
-          )}
-        </div>
+                >
+                  <Avatar name={p.name} />
+                  {p.name}
+                  <Icon name="chevron" size={18} />
+                </button>
+              ))}
+            </div>
+            <button type="button" className="ghost" style={{ marginTop: 8 }} onClick={() => setTyping(true)}>
+              Je ne suis pas dans la liste
+            </button>
+          </>
+        )}
+        {(placeholders.length === 0 || typing) && (
+          <form
+            className="stack"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (name.trim()) setIdentityDone(true);
+            }}
+          >
+            <label className="field">
+              Votre prénom
+              <input
+                type="text"
+                placeholder="Ex. Sam, ou « Famille Martin »"
+                value={name}
+                maxLength={40}
+                autoFocus
+                onChange={(e) => {
+                  setName(e.target.value);
+                  setClaimId(null);
+                }}
+              />
+            </label>
+            <button type="submit" className="big" disabled={!name.trim()}>
+              Continuer
+            </button>
+          </form>
+        )}
       </main>
     );
   }
 
   if (saved) {
+    const n = selected.length;
     return (
       <main className="container narrow">
-        <div className="card stack done-card">
-          <div className="done-emoji" aria-hidden>
-            🎉
+        <div className="done-card">
+          <div className="done-mark" aria-hidden>
+            <Icon name="check" />
           </div>
-          <h1>Merci {name} !</h1>
-          <p>Vos réponses sont envoyées à {view.event.organizerName}. Vous pouvez fermer cette page.</p>
-          <Link href={`/e/${id}`} className="btn big">
-            Voir le meilleur jour
-          </Link>
-          <button type="button" className="ghost" onClick={() => setSaved(false)}>
-            Modifier mes réponses
-          </button>
+          <h1 style={{ marginBottom: 10 }}>Merci {name}&nbsp;!</h1>
+          <p>
+            {n === 0
+              ? `${view.event.organizerName} saura qu'aucun jour ne vous va.`
+              : `${n} jour${n > 1 ? "s" : ""} envoyé${n > 1 ? "s" : ""} à ${view.event.organizerName}.`}{" "}
+            Vous pouvez fermer cette page.
+          </p>
+          <div className="actions" style={{ marginTop: 20 }}>
+            <Link href={`/e/${id}`} className="btn big">
+              Voir le meilleur jour
+            </Link>
+            <button type="button" className="secondary" onClick={() => setSaved(false)}>
+              Modifier mes jours
+            </button>
+          </div>
         </div>
       </main>
     );
   }
 
+  const n = selected.length;
   return (
     <main className="container narrow">
-      <section className="hero simple">
-        <p className="kicker">
+      <section className="hero simple" style={{ paddingBottom: 16 }}>
+        <div className="byline" style={{ margin: "0 0 12px" }}>
           <Avatar name={name} size="sm" />
-          {forId ? `Vous répondez pour ${name}` : `Bonjour ${name} 👋`}
-        </p>
+          <span>{forId ? `Vous répondez pour ${name}` : `Bonjour ${name}`}</span>
+        </div>
         <h1>{s.title}</h1>
-        <p>Pour chaque jour, touchez Oui, Peut-être ou Non.</p>
+        <p>Touchez les jours où vous pouvez venir. Les autres jours comptent comme «&nbsp;non&nbsp;».</p>
       </section>
 
       {message && <p className={message.ok ? "success" : "error"}>{message.text}</p>}
 
-      <section className="stack">
-        <div className="section-head">
-          <h2>Pouvez-vous venir ?</h2>
-          <button
-            type="button"
-            className="small secondary"
-            onClick={() => setAnswers((a) => Object.fromEntries(days.map((d) => [d, a[d] ?? "oui"])))}
-          >
-            Oui partout
-          </button>
+      <MonthCalendar
+        start={s.windowStart}
+        end={s.windowEnd}
+        day={(d) => ({ on: selected.includes(d), dot: s.idealDates.includes(d) })}
+        onPick={toggle}
+        pickLabel={(d, st) => `${formatDayLong(d)}${st.on ? ", je peux venir" : ""}`}
+      />
+      {s.idealDates.length > 0 && (
+        <div className="cal-legend">
+          <span>
+            <i className="dot" />
+            Jour souhaité par {view.event.organizerName}
+          </span>
         </div>
-        <div className="day-list">
-          {days.map((d) => {
-            const fromCalendar = current?.sources.length ? current.days[d]?.status : null;
-            return (
-              <div key={d} className={`day-row ${answers[d] ? `a-${answers[d]}` : ""}`}>
-                <div className="day-head">
-                  <DateTile day={d} />
-                  <div className="day-name">
-                    <strong>{capitalize(formatDayLong(d))}</strong>
-                    {s.idealDates.includes(d) && <span className="hint">🎯 le jour souhaité</span>}
-                    {fromCalendar === "busy" && !answers[d] && <span className="hint">📅 occupé dans votre agenda</span>}
-                    {fromCalendar === "partial" && !answers[d] && <span className="hint">📅 un rendez-vous ce jour-là</span>}
-                  </div>
-                </div>
-                <div className="answer-buttons" role="group" aria-label={formatDayShort(d)}>
-                  {ANSWERS.map((a) => (
-                    <button
-                      key={a.value}
-                      type="button"
-                      className={`answer ${a.value} ${answers[d] === a.value ? "on" : ""}`}
-                      aria-pressed={answers[d] === a.value}
-                      onClick={() => setAnswer(d, a.value)}
-                    >
-                      {a.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      )}
 
-      <div className="sticky-save">
-        <button type="button" className="big" disabled={busy} onClick={save}>
-          {busy ? "Envoi…" : "Envoyer mes réponses"}
+      <div className="quick">
+        <button type="button" className="small secondary" onClick={() => setSelected(days)}>
+          Tout cocher
         </button>
-        <span className="hint">
-          {answeredCount}/{days.length} jours répondus ·{" "}
-          {current?.sources.length ? "les autres suivent votre agenda" : "les jours sans réponse comptent comme « Oui »"}
-        </span>
+        {weekends.length > 0 && weekends.length < days.length && (
+          <button type="button" className="small secondary" onClick={() => setSelected((l) => [...new Set([...l, ...weekends])])}>
+            Les week-ends
+          </button>
+        )}
+        {n > 0 && (
+          <button type="button" className="small ghost" onClick={() => setSelected([])}>
+            Tout effacer
+          </button>
+        )}
       </div>
 
-      <details className="card more">
-        <summary>📅 Importer mon agenda (facultatif)</summary>
-        <div className="stack" style={{ marginTop: 12 }}>
-          <p className="muted small">
-            Tribu regarde seulement si vous êtes occupé, jamais le contenu de vos rendez-vous.
+      <div className="sticky-save">
+        <span className="count-line" aria-live="polite">
+          <strong>{n === 0 ? "Aucun jour coché" : `${n} jour${n > 1 ? "s" : ""} coché${n > 1 ? "s" : ""}`}</strong>
+          {n === 0 ? "Touchez vos jours libres" : "Les autres jours : non"}
+        </span>
+        <button type="button" disabled={busy} onClick={save}>
+          {busy ? "Envoi…" : "Envoyer"}
+        </button>
+      </div>
+
+      <details className="card more" style={{ marginTop: 28 }}>
+        <summary>Cocher à partir de mon agenda</summary>
+        <div className="stack" style={{ marginTop: 8 }}>
+          <p className="muted small" style={{ margin: 0 }}>
+            Tribu regarde seulement si vous êtes occupé, jamais le contenu de vos rendez-vous. Les jours libres sont cochés pour vous.
           </p>
           <div className="tabs">
             {view.googleEnabled && (
@@ -406,7 +375,8 @@ export function RespondForm({ id }: { id: string }) {
             <div className="stack">
               <input
                 type="url"
-                placeholder="Collez ici le lien de votre agenda (https://… ou webcal://…)"
+                aria-label="Lien de votre agenda"
+                placeholder="https://… ou webcal://…"
                 value={calendarUrl}
                 onChange={(e) => setCalendarUrl(e.target.value)}
               />
@@ -417,22 +387,22 @@ export function RespondForm({ id }: { id: string }) {
                 <summary>Où trouver ce lien ? (Google)</summary>
                 <ol className="small">
                   <li>Sur ordinateur, ouvrez calendar.google.com</li>
-                  <li>⚙️ Paramètres → dans la colonne de gauche, cliquez sur votre agenda</li>
-                  <li>Section « Intégrer l&apos;agenda » → copiez l&apos;« Adresse secrète au format iCal »</li>
+                  <li>Paramètres, puis votre agenda dans la colonne de gauche</li>
+                  <li>« Intégrer l&apos;agenda » : copiez l&apos;« Adresse secrète au format iCal »</li>
                 </ol>
               </details>
               <details className="howto">
                 <summary>Où trouver ce lien ? (iPhone)</summary>
                 <ol className="small">
-                  <li>App Calendrier → « Calendriers » → ⓘ à côté de votre calendrier iCloud</li>
-                  <li>Activez « Calendrier public » puis « Partager le lien » → Copier</li>
+                  <li>App Calendrier, « Calendriers », puis le (i) à côté de votre calendrier iCloud</li>
+                  <li>Activez « Calendrier public », puis « Partager le lien » et Copier</li>
                 </ol>
               </details>
               <details className="howto">
                 <summary>Où trouver ce lien ? (Outlook)</summary>
                 <ol className="small">
-                  <li>Outlook sur le web → ⚙️ Paramètres → Calendrier → Calendriers partagés</li>
-                  <li>« Publier un calendrier » → « Peut afficher quand je suis occupé » → copiez le lien ICS</li>
+                  <li>Outlook sur le web : Paramètres, Calendrier, Calendriers partagés</li>
+                  <li>« Publier un calendrier », « Peut afficher quand je suis occupé », puis copiez le lien ICS</li>
                 </ol>
               </details>
             </div>
@@ -441,7 +411,7 @@ export function RespondForm({ id }: { id: string }) {
           {tab === "fichier" && (
             <div className="stack">
               <p className="small muted" style={{ margin: 0 }}>
-                Exportez votre agenda en fichier .ics (Google : Paramètres → Importer et exporter → Exporter).
+                Exportez votre agenda en fichier .ics (Google : Paramètres, Importer et exporter, Exporter).
               </p>
               <input
                 type="file"
@@ -459,12 +429,12 @@ export function RespondForm({ id }: { id: string }) {
           {current && current.sources.length > 0 && (
             <div className="stack" style={{ gap: 4 }}>
               <span className="small" style={{ fontWeight: 700 }}>
-                Agendas importés :
+                Agendas importés
               </span>
               {current.sources.map((src) => (
                 <div key={src.id} className="source-row small">
                   <span>
-                    📅 {src.label} · le {new Date(src.syncedAt).toLocaleDateString("fr-FR")}
+                    {src.label}, le {new Date(src.syncedAt).toLocaleDateString("fr-FR")}
                   </span>
                   <button type="button" className="small ghost" onClick={() => removeSource(src.id)} disabled={busy}>
                     Retirer

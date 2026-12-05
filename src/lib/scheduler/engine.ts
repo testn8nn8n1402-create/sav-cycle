@@ -81,6 +81,7 @@ function evaluateDay(
   if (mark === "off") return { status: "busy", reason: "manuel", ideal: false };
   if (mark === "maybe") return { status: "partial", reason: "si-besoin", ideal: false };
   if (mark === "ideal") return { status: "free", reason: null, ideal: true };
+  if (mark === "yes") return { status: "free", reason: null, ideal: false };
 
   const { start, end } = slotBounds(day, settings);
   const length = end - start;

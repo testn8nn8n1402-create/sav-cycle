@@ -147,8 +147,9 @@ let instance: Store | null = null;
 
 export function getStore(): Store {
   if (instance) return instance;
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  // Noms donnés par Upstash, ou par l'intégration Upstash de Vercel (KV_REST_API_*).
+  const url = process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
   instance =
     url && token
       ? new UpstashStore(url, token)

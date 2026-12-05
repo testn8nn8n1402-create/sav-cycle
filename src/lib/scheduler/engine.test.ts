@@ -93,6 +93,16 @@ describe("findBestDates", () => {
     expect(byDate["2026-12-25"]).toBe("free");
   });
 
+  it("un jour coché « oui » est libre même si l'agenda dit occupé", () => {
+    const r = findBestDates({ ...noel, windowStart: "2026-12-24", windowEnd: "2026-12-25" }, [
+      person("Léa", { marks: { "2026-12-24": "yes", "2026-12-25": "off" }, busy: [busyDay("2026-12-24")] }),
+    ]);
+    const byDate = Object.fromEntries(r.ranked.map((c) => [c.startDate, c.verdicts[0].status]));
+    expect(byDate["2026-12-24"]).toBe("free");
+    expect(byDate["2026-12-25"]).toBe("busy");
+    expect(r.best?.startDate).toBe("2026-12-24");
+  });
+
   it("une personne indispensable absente fait fortement chuter la date", () => {
     const r = findBestDates({ ...noel, windowStart: "2026-12-24", windowEnd: "2026-12-26", idealDates: [] }, [
       person("Mamie", { importance: "indispensable", marks: { "2026-12-24": "off" } }),

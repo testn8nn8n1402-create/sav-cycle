@@ -2,7 +2,8 @@
 export type Importance = "indispensable" | "important" | "bonus";
 
 /** Marquage manuel d'un jour par un participant. */
-export type DayMark = "off" | "maybe" | "ideal";
+/** off = pas libre, yes = libre (même si l'agenda dit occupé), maybe = si besoin, ideal = jour préféré. */
+export type DayMark = "off" | "yes" | "maybe" | "ideal";
 
 /** Intervalle occupé, en ms UTC. On ne garde jamais le titre des rendez-vous. */
 export interface BusyInterval {

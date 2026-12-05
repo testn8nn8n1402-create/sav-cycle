@@ -1,51 +1,84 @@
 import Link from "next/link";
-import { FamilyArt } from "@/components/FamilyArt";
+import { Icon } from "@/components/Icon";
+import { MonthCalendar, type CalDay } from "@/components/MonthCalendar";
 import { RecentList } from "@/components/RecentList";
+
+/** Exemple : Noël en famille, 7 personnes. Le nombre de présents par jour. */
+const SAMPLE: Record<string, number> = {
+  "2026-12-19": 4,
+  "2026-12-20": 5,
+  "2026-12-21": 2,
+  "2026-12-22": 2,
+  "2026-12-23": 3,
+  "2026-12-24": 6,
+  "2026-12-25": 5,
+  "2026-12-26": 7,
+  "2026-12-27": 6,
+  "2026-12-28": 3,
+  "2026-12-29": 2,
+  "2026-12-30": 3,
+};
+
+function sampleDay(d: string): CalDay {
+  const n = SAMPLE[d] ?? 0;
+  return { heat: n / 7, label: `${n}/7`, circled: d === "2026-12-26" };
+}
 
 export default function Home() {
   return (
     <main className="container narrow">
       <section className="home-hero">
-        <h1>Se voir plus souvent, en famille.</h1>
-        <p>Tribu trouve le jour où tout le monde est libre, et donne des idées simples à faire ensemble.</p>
-        <FamilyArt />
+        <h1>Trouvez le jour où toute la famille est là.</h1>
+        <p>Chacun coche ses jours libres sur son téléphone. Tribu entoure le meilleur jour.</p>
       </section>
 
-      <div className="choices">
-        <Link href="/planifier" className="big-choice">
-          <span className="big-emoji" aria-hidden>
-            📅
-          </span>
-          <span className="big-text">
-            <strong>Trouver un jour pour se voir</strong>
-            <span>Noël, un anniversaire, un repas… Tribu choisit le jour qui va au plus de monde.</span>
-          </span>
-          <span className="chev" aria-hidden>
-            ›
-          </span>
-        </Link>
-        <Link href="/defis" className="big-choice">
-          <span className="big-emoji green" aria-hidden>
-            🎲
-          </span>
-          <span className="big-text">
-            <strong>Des défis à faire en famille</strong>
-            <span>Un petit défi par jour, 70 idées toutes simples à cocher ensemble.</span>
-          </span>
-          <span className="chev" aria-hidden>
-            ›
-          </span>
+      <div className="showcase" aria-label="Exemple : le repas de Noël">
+        <div className="showcase-head">
+          <strong>Repas de Noël</strong>
+          <span className="muted small">7 personnes</span>
+        </div>
+        <MonthCalendar start="2026-12-19" end="2026-12-30" day={sampleDay} />
+        <p className="showcase-note">
+          Le <strong>samedi 26</strong>, tout le monde peut venir.
+        </p>
+      </div>
+
+      <div className="actions" style={{ marginBottom: 32 }}>
+        <Link href="/planifier" className="btn big">
+          Trouver un jour
         </Link>
       </div>
 
       <RecentList />
 
-      <section className="card stack">
-        <h2>Comment ça marche ?</h2>
+      <section className="section">
+        <h2 style={{ marginBottom: 12 }}>Aussi dans Tribu</h2>
+        <Link href="/defis" className="feature">
+          <span>
+            <strong>Des défis à faire en famille</strong>
+            <span>Un petit défi par jour, 70 idées toutes simples à cocher ensemble.</span>
+          </span>
+          <span className="go" aria-hidden>
+            <Icon name="chevron" size={18} />
+          </span>
+        </Link>
+        <Link href="/grands-defis" className="feature">
+          <span>
+            <strong>Défis sur plusieurs jours</strong>
+            <span>Une semaine du oui, un calendrier de l&apos;Avent en famille…</span>
+          </span>
+          <span className="go" aria-hidden>
+            <Icon name="chevron" size={18} />
+          </span>
+        </Link>
+      </section>
+
+      <section className="section">
+        <h2 style={{ marginBottom: 14 }}>Comment ça marche</h2>
         <ol className="steps">
           <li>
             <span>
-              <strong>Vous créez l&apos;événement</strong> en une minute.
+              <strong>Vous dites ce que vous organisez</strong> et sur quelle période.
             </span>
           </li>
           <li>
@@ -55,12 +88,12 @@ export default function Home() {
           </li>
           <li>
             <span>
-              <strong>Chacun touche « Oui » ou « Non »</strong> pour chaque jour. Pas de compte, pas d&apos;application à installer.
+              <strong>Chacun coche ses jours libres.</strong> Pas de compte, rien à installer.
             </span>
           </li>
           <li>
             <span>
-              <strong>Tribu affiche le meilleur jour</strong>, et d&apos;autres solutions si personne n&apos;est libre en même temps.
+              <strong>Tribu entoure le meilleur jour</strong>, et propose d&apos;autres solutions si personne n&apos;est libre en même temps.
             </span>
           </li>
         </ol>

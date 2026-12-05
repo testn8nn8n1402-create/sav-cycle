@@ -41,20 +41,15 @@ export function FamilyStart() {
   }
 
   return (
-    <form onSubmit={submit} className="card highlight stack">
-      <div className="section-head" style={{ justifyContent: "flex-start" }}>
-        <span className="card-icon" aria-hidden>
-          ✏️
-        </span>
-        <h2>Créer le carnet de ma famille</h2>
-      </div>
+    <form onSubmit={submit} className="card highlight stack" style={{ marginBottom: 32 }}>
+      <h2>Créer le carnet de ma famille</h2>
       <div className="grid2">
         <label className="field">
           Votre prénom
           <input type="text" value={creatorName} onChange={(e) => setCreatorName(e.target.value)} maxLength={40} placeholder="Ex. Sam" />
         </label>
         <label className="field">
-          Le nom de la famille (facultatif)
+          Le nom du carnet (facultatif)
           <input type="text" value={familyName} onChange={(e) => setFamilyName(e.target.value)} maxLength={60} placeholder="Ex. La famille Martin" />
         </label>
       </div>
@@ -69,7 +64,7 @@ export function FamilyStart() {
               aria-pressed={packs.includes(p.id)}
               onClick={() => setPacks((l) => (l.includes(p.id) ? l.filter((x) => x !== p.id) : [...l, p.id]))}
             >
-              {p.emoji} {p.name}
+              {p.name}
             </button>
           ))}
         </div>

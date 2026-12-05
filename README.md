@@ -1,4 +1,4 @@
-# 🫶 Tribu
+# Tribu
 
 Deux outils pour les familles et les bandes d'amis, dans une seule app web (Next.js) :
 
@@ -6,12 +6,14 @@ Deux outils pour les familles et les bandes d'amis, dans une seule app web (Next
    les agendas de chacun pour proposer **la meilleure date**, avec des **plans B** quand aucune date ne convient à tout le monde.
 2. **Défis en famille** : un carnet partagé avec **70 défis simples** (7 thèmes de 10 : Noël, grands-parents, sans écrans,
    même de loin, fous rires, se dire les choses, dehors). Chaque jour, **le défi du jour** (le même pour toute la famille),
-   on coche qui l'a fait, on garde la **série de jours** 🔥, on propose des défis aux autres. Les grands défis sur plusieurs
+   on coche qui l'a fait, on garde la **série de jours**, on propose des défis aux autres. Les grands défis sur plusieurs
    jours (Yes Week, calendrier de l'Avent humain, roulette) restent disponibles, avec des idées de vidéo seulement si on
    coche « Je veux filmer ».
 
-L'interface vise les grands-parents autant que les ados : une question par écran, de gros boutons « Oui / Peut-être /
-Non » pour chaque jour, des phrases simples, et les options avancées (agenda Google, lien iCal, horaires) repliées.
+L'interface vise les grands-parents autant que les ados : une question par écran, un calendrier où l'on touche seulement
+les jours où l'on est libre (un jour non coché compte comme « non »), des phrases simples, et les options avancées
+(agenda Google, lien iCal, horaires) repliées. Le style est celui du calendrier mural de la famille : papier blanc,
+dimanches et jours fériés en rouge, le meilleur jour entouré au feutre.
 
 Le concept business du module Défis est détaillé dans [`docs/CONCEPT-DEFIS.md`](docs/CONCEPT-DEFIS.md).
 
@@ -44,7 +46,7 @@ l'import d'agenda par lien ne marchent que dans la vraie app en ligne. Les modul
 
 ### Parcours
 
-1. L'organisateur choisit un modèle (🎄 Noël, 🎆 Nouvel An, 🍽️ repas de famille, 🎂 anniversaire, 🏡 week-end…), une
+1. L'organisateur choisit un modèle (Noël, Nouvel An, repas de famille, anniversaire, week-end…), une
    période (« entre le 18 décembre et le 4 janvier »), le moment (journée, midi, soir, horaires précis), la durée (1 jour,
    un week-end…), des **dates idéales** (24 et 25 décembre) et des dates impossibles.
 2. Il ajoute les invités (optionnel) et marque les **indispensables** (ex. les grands-parents).
@@ -53,9 +55,12 @@ l'import d'agenda par lien ne marchent que dans la vraie app en ligne. Les modul
    - **lien d'agenda** : « adresse secrète iCal » Google, calendrier public iCloud (iPhone) ou lien ICS Outlook. Un tuto
      est intégré pour chacun ;
    - **fichier .ics** exporté ;
-   - **à la main** : on touche les jours (✕ pas dispo, ~ si besoin, ⭐ idéal). Idéal pour Mamie, ou quand l'organisateur
-     remplit pour quelqu'un.
+   - **à la main** : on touche les jours où l'on est libre sur un calendrier (raccourcis « Tout cocher », « Les
+     week-ends »). Les jours non cochés comptent comme « non ». Idéal pour Mamie, ou quand l'organisateur remplit pour
+     quelqu'un. Après un import d'agenda, les jours libres sont cochés d'office : il reste à vérifier et envoyer.
 4. La page de résultats affiche en direct :
+   - **le calendrier coloré** : plus un jour est vert, mieux il convient ; le meilleur est entouré. On touche un jour
+     pour voir qui vient ;
    - **la meilleure date** avec qui vient, qui a une contrainte, qui manque, et les boutons « Ajouter à Google Agenda » et `.ics` ;
    - **les autres bonnes options** ;
    - **des plans B** quand aucune date ne convient à tout le monde :
@@ -118,13 +123,24 @@ Sans ces variables, le bouton Google n'apparaît pas et les autres méthodes res
 - Pour chaque jour : **kit vidéo** avec 3 accroches, le texte à l'écran, le plan de tournage seconde par seconde, la légende
   et les hashtags, plus l'**image 9:16 téléchargeable**. Il y a aussi un kit « Épisode 0 » (l'annonce) et un kit « Récap final ».
 
-## Déployer (Vercel par exemple)
+## Mettre en ligne (pour que les liens marchent)
 
-1. Importez le dépôt sur Vercel.
-2. Ajoutez une base **Upstash Redis** (offre gratuite, intégration Vercel en 1 clic) : les variables
-   `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` suffisent. Sur un hébergement serverless, le dossier `.data/` ne
-   persiste pas : il faut Upstash.
-3. Renseignez `APP_URL` (et les variables Google si besoin).
+Les liens envoyés sur WhatsApp ne marchent que lorsque l'app est en ligne : la démo HTML garde les réponses sur le
+téléphone qui l'ouvre, et ses liens pointent vers une adresse d'exemple. Pour une vraie adresse, gratuite :
+
+1. Sur [vercel.com](https://vercel.com), « Add New… → Project », puis importez ce dépôt GitHub (branche `main`).
+2. Dans le projet Vercel : « Storage → Create Database → Upstash (Redis) », puis « Connect ». Les variables
+   `KV_REST_API_URL` / `KV_REST_API_TOKEN` (ou `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`) sont reconnues.
+   Sans base, rien ne serait gardé entre deux visites : sur Vercel, le dossier `.data/` ne persiste pas.
+3. « Redeploy ». L'adresse du site (`https://<projet>.vercel.app`) est détectée toute seule ; `APP_URL` ne sert que pour
+   un nom de domaine à vous, et pour la connexion Google.
+
+### Ce que voit la famille dans WhatsApp
+
+Chaque bouton « Envoyer sur WhatsApp » ouvre WhatsApp avec un message déjà écrit (`src/lib/messages.ts`) : un titre en
+gras, une phrase, l'action, et le lien seul sur la dernière ligne. WhatsApp affiche alors une carte d'aperçu avec le
+titre de l'événement et une image du calendrier (meilleur jour entouré), générée par `src/app/og/…` (`next/og`, police
+Familjen Grotesk dans `assets/fonts/`). Les métadonnées des pages partagées sont dans `src/lib/share-meta.ts`.
 
 Sur un serveur classique (VPS, Docker), `npm run build && npm start` suffit : les données vont dans `.data/`.
 
@@ -146,7 +162,9 @@ src/
     planner/              événements et participants (validation, droits)
     defis/                formats, répartition de l'agenda, kits TikTok
     store/                stockage fichiers ou Upstash Redis
-  components/             grille de jours, kit vidéo, image 9:16…
+  app/og/                 images d'aperçu des liens (accueil, événement, carnet de défis)
+  lib/messages.ts         textes des messages WhatsApp
+  components/             calendrier (MonthCalendar), icônes, bouton WhatsApp, kit vidéo, image 9:16…
 ```
 
 ## Limites connues / prochaines étapes

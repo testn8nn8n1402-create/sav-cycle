@@ -7,6 +7,9 @@
 export const platform = {
   isDemo: false,
 
+  /** La démo montre un aperçu du message au lieu d'ouvrir WhatsApp. */
+  previewShare: null as ((text: string) => void) | null,
+
   /** Paramètres de l'adresse courante (?admin=…, ?pour=…) */
   search(): URLSearchParams {
     return new URLSearchParams(window.location.search);

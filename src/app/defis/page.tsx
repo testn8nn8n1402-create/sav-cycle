@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { PACKS } from "@/lib/famille/challenges";
 import { FamilyStart } from "./FamilyStart";
 
@@ -9,20 +10,21 @@ export default function DefisPage() {
     <main className="container narrow">
       <section className="hero simple">
         <h1>Des défis à faire en famille</h1>
-        <p>Chaque jour, un petit défi tout simple à faire ensemble. Toute la famille coche ce qu&apos;elle a fait, et on garde la série 🔥</p>
+        <p>Chaque jour, un petit défi tout simple à faire ensemble. Toute la famille coche ce qu&apos;elle a fait, et on garde la série.</p>
       </section>
 
       <FamilyStart />
 
-      <section className="stack" style={{ marginBottom: 16 }}>
-        <h2>Les {PACKS.length} thèmes, 10 défis chacun</h2>
+      <section className="section">
+        <div className="section-head">
+          <h2>Les thèmes</h2>
+          <span className="count">10 défis chacun</span>
+        </div>
         <div className="pack-grid">
           {PACKS.map((p) => (
-            <details key={p.id} className="more pack-preview" style={{ "--pack-soft": p.soft } as React.CSSProperties}>
+            <details key={p.id} className="more pack-preview" style={{ "--pack": p.color } as React.CSSProperties}>
               <summary>
-                <span className="pack-icon" aria-hidden>
-                  {p.emoji}
-                </span>
+                <span className="pack-swatch" aria-hidden />
                 <span className="pack-name">
                   <strong>{p.name}</strong>
                   <small>{p.tagline}</small>
@@ -36,7 +38,7 @@ export default function DefisPage() {
                     </span>
                     <span className="pl-text">
                       <strong>{c.title}</strong>
-                      <span className="muted small">{c.how}</span>
+                      <span>{c.how}</span>
                     </span>
                   </li>
                 ))}
@@ -46,16 +48,13 @@ export default function DefisPage() {
         </div>
       </section>
 
-      <Link href="/grands-defis" className="big-choice">
-        <span className="big-emoji rose" aria-hidden>
-          🗓️
-        </span>
-        <span className="big-text">
+      <Link href="/grands-defis" className="feature" style={{ borderBottom: "1px solid var(--line)" }}>
+        <span>
           <strong>Défis sur plusieurs jours</strong>
-          <span>Yes Week, calendrier de l&apos;Avent humain, roulette de la famille…</span>
+          <span>Une semaine du oui, un calendrier de l&apos;Avent en famille…</span>
         </span>
-        <span className="chev" aria-hidden>
-          ›
+        <span className="go" aria-hidden>
+          <Icon name="chevron" size={18} />
         </span>
       </Link>
     </main>

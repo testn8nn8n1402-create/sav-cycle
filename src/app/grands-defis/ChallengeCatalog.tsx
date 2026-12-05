@@ -54,16 +54,16 @@ export function ChallengeCatalog() {
       <div className="grid2">
         {FORMATS.map((f) => (
           <button key={f.id} type="button" className={`format-card ${selected?.id === f.id ? "on" : ""}`} onClick={() => pick(f)}>
-            <div className="banner" style={{ background: `linear-gradient(135deg, ${f.colors[0]}, ${f.colors[1]})` }}>
+            <div className="banner" style={{ background: f.colors[0] }}>
               <span className="emoji">{f.emoji}</span>
               <strong>{f.name}</strong>
             </div>
             <div className="body">
               <span>{f.tagline}</span>
-              <span className="small muted">💡 {f.why}</span>
+              <span className="small muted">{f.why}</span>
               <div className="row">
                 {f.original ? <span className="badge">Concept original</span> : <span className="badge">Ton concept</span>}
-                <span className="badge" style={{ background: "#f1f0f4", color: "var(--muted)" }}>
+                <span className="badge">
                   {f.mode === "tirage" ? "Tirage au sort" : f.secret ? "Surprises cachées" : "Demandes des proches"}
                 </span>
               </div>
@@ -74,9 +74,7 @@ export function ChallengeCatalog() {
 
       {selected && (
         <form id="lancer" onSubmit={submit} className="card highlight stack">
-          <h2>
-            {selected.emoji} Lancer « {selected.name} »
-          </h2>
+          <h2>Lancer « {selected.name} »</h2>
           <p className="muted">{creatorName.trim() ? fill(selected.rule, { creator: creatorName.trim(), n: 1, total: days }) : selected.tagline}</p>
           <div className="grid2">
             <label className="field">
@@ -103,7 +101,7 @@ export function ChallengeCatalog() {
           </div>
           {error && <p className="error">{error}</p>}
           <button type="submit" disabled={busy}>
-            {busy ? "Création…" : "Créer mon défi et l'agenda à partager →"}
+            {busy ? "Création…" : "Créer le défi et l'agenda à partager"}
           </button>
         </form>
       )}

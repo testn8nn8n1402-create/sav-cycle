@@ -33,7 +33,7 @@ export class ForbiddenError extends Error {
 const MAX_WINDOW_DAYS = 92;
 const MAX_PARTICIPANTS = 80;
 const IMPORTANCES: Importance[] = ["indispensable", "important", "bonus"];
-const MARKS: DayMark[] = ["off", "maybe", "ideal"];
+const MARKS: DayMark[] = ["off", "yes", "maybe", "ideal"];
 
 const eventKey = (id: string) => `event:${id}`;
 const peopleKey = (id: string) => `event:${id}:people`;
