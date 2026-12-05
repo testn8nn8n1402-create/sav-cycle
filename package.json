@@ -9,7 +9,8 @@
     "start": "next start",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "demo:build": "node demo/build.mjs"
+    "demo:build": "node demo/build.mjs",
+    "verifier:liens": "node scripts/verifier-liens.cjs"
   },
   "engines": {
     "node": ">=20"

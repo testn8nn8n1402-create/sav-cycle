@@ -72,6 +72,12 @@ export function challengeMessage(c: { title: string; how?: string | null }, to: 
   ].join("\n");
 }
 
+/** Défi sur plusieurs jours : la phrase d'invitation du format, puis le lien seul. */
+export function multiDayInviteMessage(title: string, invite: string, link: string): string {
+  const sentence = invite.replace(/\s*👉?\s*\{link\}\s*$/u, "").replace(/\{link\}/g, "").trim();
+  return [`🗓️ *${title}*`, sentence, "", "Pour participer, c'est ici :", link].join("\n");
+}
+
 /** Lien qui ouvre WhatsApp avec le message déjà écrit (on choisit ensuite la personne ou le groupe). */
 export function whatsappUrl(text: string): string {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;

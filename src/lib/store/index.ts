@@ -150,10 +150,18 @@ export function getStore(): Store {
   // Noms donnés par Upstash, ou par l'intégration Upstash de Vercel (KV_REST_API_*).
   const url = process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
-  instance =
-    url && token
-      ? new UpstashStore(url, token)
-      : new FileStore(process.env.DATA_DIR ?? path.join(process.cwd(), ".data"));
+  if (!url || !token) {
+    // Sur Vercel, le disque est en lecture seule : sans base Upstash, rien ne pourrait être enregistré.
+    if (process.env.VERCEL) {
+      throw Object.assign(
+        new Error("Tribu n'a pas encore de base de données. Dans Vercel : Storage, Upstash Redis, Connect, puis Redeploy."),
+        { status: 503 },
+      );
+    }
+    instance = new FileStore(process.env.DATA_DIR ?? path.join(process.cwd(), ".data"));
+    return instance;
+  }
+  instance = new UpstashStore(url, token);
   return instance;
 }
 

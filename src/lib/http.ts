@@ -7,7 +7,7 @@ export function json(data: unknown, status = 200): NextResponse {
 
 export function errorResponse(err: unknown): NextResponse {
   const status = (err as { status?: number })?.status;
-  if (typeof status === "number" && status >= 400 && status < 500) {
+  if (typeof status === "number" && ((status >= 400 && status < 500) || status === 503)) {
     return json({ error: (err as Error).message }, status);
   }
   if (err instanceof IcsError) return json({ error: err.message }, 422);

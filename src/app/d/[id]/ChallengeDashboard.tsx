@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CopyButton } from "@/components/CopyButton";
+import { Icon } from "@/components/Icon";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { KitPanel } from "@/components/KitPanel";
-import { api, readLocal, rememberRecent, takeAdminToken, whatsappLink, writeLocal } from "@/lib/client";
+import { api, readLocal, rememberRecent, takeAdminToken, writeLocal } from "@/lib/client";
+import { multiDayInviteMessage } from "@/lib/messages";
 import { platform } from "@/lib/platform";
 import { addDays, formatDayShort } from "@/lib/dates";
 import { getFormat, type ChallengeFormat } from "@/lib/defis/formats";
@@ -44,7 +47,7 @@ function Wheel({ names, target, onDone }: { names: string[]; target: string | nu
     return () => clearTimeout(timer);
   }, []);
 
-  return <div className="wheel">{landed ? "🎉" : "🎰"} {current}</div>;
+  return <div className="wheel">{landed ? "Tiré au sort : " : ""}{current}</div>;
 }
 
 const FILMING_KEY = "tribu:filmer";
@@ -123,7 +126,7 @@ export function ChallengeDashboard({ id }: { id: string }) {
   const base = { creator: c.creatorName, total, n: 1 };
   const participateLink = `${origin}/d/${id}/participer`;
   const adminLink = adminToken ? `${origin}/d/${id}?admin=${adminToken}` : "";
-  const invite = fill(format.invite, { ...base, link: participateLink });
+  const invite = multiDayInviteMessage(c.title, fill(format.invite, { ...base, link: "{link}" }), participateLink);
   const isAdmin = view.isAdmin;
   const endDate = addDays(c.startDate, total - 1);
   const allNames = [...new Set(view.agenda.flatMap((d) => d.entries.map((e) => e.from)).concat(view.reserve.map((e) => e.from)))];
@@ -144,7 +147,7 @@ export function ChallengeDashboard({ id }: { id: string }) {
 
   function entryKit(day: AgendaDay, e: PublicEntry) {
     const kit = buildDayKit(format, { ...base, n: day.index, from: e.from, request: e.text });
-    const quote = e.hidden ? "🔒 Surprise !" : e.text;
+    const quote = e.hidden ? "Surprise !" : e.text;
     return <KitPanel kit={kit} card={cardFor(`jour-${day.index}`, kit.label, quote, `${format.secret ? "par" : "Demande de"} ${e.from}`)} />;
   }
 
@@ -179,31 +182,32 @@ export function ChallengeDashboard({ id }: { id: string }) {
         <div className="row" style={{ justifyContent: "space-between" }}>
           <div className="stack" style={{ gap: 2, minWidth: 0, flex: 1 }}>
             <span className="who">
-              {e.done ? "✅ " : ""}
               {e.from}
+              {e.done && <span className="badge" style={{ marginLeft: 8 }}>fait</span>}
             </span>
-            <span>{e.hidden ? "🔒 Surprise cachée jusqu'au jour J" : e.text || <em className="muted">(pas d&apos;idée de mission)</em>}</span>
-            {e.practical && <span className="small muted">ℹ️ {e.practical}</span>}
+            <span>{e.hidden ? "Surprise cachée jusqu'au jour J" : e.text || <em className="muted">(pas d&apos;idée de mission)</em>}</span>
+            {e.practical && <span className="small muted">{e.practical}</span>}
           </div>
           {isAdmin && (
             <div className="row">
               {filming && day && format.mode === "demandes" && (
                 <button type="button" className="small" onClick={() => setOpenKit(openKit === key ? null : key)}>
-                  🎬 Kit vidéo
+                  Kit vidéo
                 </button>
               )}
               {format.mode === "demandes" && moveSelect(e, day?.day ?? null)}
               {format.mode === "demandes" && (
                 <button type="button" className="small ghost" onClick={() => act({ action: "done", entryId: e.id, done: !e.done })}>
-                  {e.done ? "Annuler" : "Fait ✓"}
+                  {e.done ? "Annuler" : "Fait"}
                 </button>
               )}
               <button
                 type="button"
-                className="small ghost"
+                className="icon-btn"
+                aria-label={`Supprimer la participation de ${e.from}`}
                 onClick={() => platform.confirm(`Supprimer la participation de ${e.from} ?`) && act({ action: "delete", entryId: e.id })}
               >
-                🗑
+                <Icon name="x" size={18} />
               </button>
             </div>
           )}
@@ -214,15 +218,15 @@ export function ChallengeDashboard({ id }: { id: string }) {
   }
 
   return (
-    <main className="container">
-      <section className="hero" style={{ paddingTop: "0.5rem", paddingBottom: "1rem" }}>
-        <span className="badge" style={{ background: format.colors[0], color: "#fff" }}>
-          {format.emoji} {format.name}
+    <main className="container narrow">
+      <section className="hero simple">
+        <span className="badge" style={{ background: format.colors[0], color: "#fff", marginBottom: 10 }}>
+          {format.name}
         </span>
         <h1>{c.title}</h1>
         <p>{fill(format.rule, base)}</p>
         <p className="small muted">
-          Du {formatDayShort(c.startDate)} au {formatDayShort(endDate)} · {view.entryCount}{" "}
+          Du {formatDayShort(c.startDate)} au {formatDayShort(endDate)}, {view.entryCount}{" "}
           {format.mode === "tirage" ? "personne(s) dans la roue" : "participation(s)"}
         </p>
       </section>
@@ -237,42 +241,47 @@ export function ChallengeDashboard({ id }: { id: string }) {
               writeLocal(FILMING_KEY, e.target.checked);
             }}
           />
-          <span>🎬 Je veux filmer ce défi (idées de vidéo pour TikTok ou Instagram)</span>
+          <span>Je veux filmer ce défi (idées de vidéo pour TikTok ou Instagram)</span>
         </label>
       )}
 
       {error && <p className="error">{error}</p>}
 
-      <div className="card stack">
-        {isNew && <p className="success">Ton défi est prêt ! Envoie ce lien à tes proches (ou mets-le en bio) 👇</p>}
-        <h2>📣 Le lien pour participer</h2>
+      <section className={isNew ? "card highlight stack" : "section stack"}>
+        {isNew && <p className="success">Ton défi est prêt.</p>}
+        <h2>Le lien pour participer</h2>
+        <p className="muted" style={{ margin: 0 }}>
+          Envoie-le à tes proches : chacun choisit son jour, sans compte ni application.
+        </p>
+        <WhatsAppButton text={invite} className="btn big whatsapp">
+          Envoyer sur WhatsApp
+        </WhatsAppButton>
         <div className="share-box">
-          <code>{participateLink}</code>
+          <code>{participateLink.replace(/^https?:\/\//, "")}</code>
           <CopyButton text={participateLink} />
-          <a className="btn small whatsapp" href={whatsappLink(invite)} target="_blank" rel="noreferrer">
-            WhatsApp
-          </a>
-          <CopyButton text={invite} label="Copier le message" className="small ghost" />
         </div>
         {isAdmin ? (
-          <details className="howto">
-            <summary>🔑 Ton lien créateur (garde-le pour toi)</summary>
-            <div className="share-box" style={{ marginTop: 8 }}>
-              <code>{adminLink}</code>
+          <details className="more">
+            <summary>Mon lien de créateur</summary>
+            <p className="small muted" style={{ margin: "0 0 8px" }}>
+              Pour gérer le défi depuis un autre téléphone. Garde-le pour toi.
+            </p>
+            <div className="share-box">
+              <code>{adminLink.replace(/^https?:\/\//, "")}</code>
               <CopyButton text={adminLink} />
             </div>
           </details>
         ) : (
-          <Link className="btn" href={`/d/${id}/participer`}>
-            Participer au défi →
+          <Link className="btn big" href={`/d/${id}/participer`}>
+            Participer au défi
           </Link>
         )}
-      </div>
+      </section>
 
       {isAdmin && filming && (
         <div className="card stack">
           <div className="agenda-head">
-            <h2>🎬 Épisode 0 : l&apos;annonce</h2>
+            <h2>Épisode 0 : l&apos;annonce</h2>
             <button type="button" className="small secondary" onClick={() => setOpenKit(openKit === "teaser" ? null : "teaser")}>
               {openKit === "teaser" ? "Masquer" : "Voir le kit"}
             </button>
@@ -287,7 +296,7 @@ export function ChallengeDashboard({ id }: { id: string }) {
       )}
 
       <div className="card">
-        <h2>🗓️ L&apos;agenda {format.secret ? "(les surprises se révèlent le jour J)" : ""}</h2>
+        <h2>L&apos;agenda {format.secret ? "(les surprises se révèlent le jour J)" : ""}</h2>
         {view.agenda.map((day) => (
           <div key={day.day} className={`agenda-day ${day.day === view.today ? "today" : ""}`}>
             <div className="agenda-head">
@@ -304,14 +313,14 @@ export function ChallengeDashboard({ id }: { id: string }) {
                 ) : day.draw ? (
                   <div className="entry">
                     <div className="stack" style={{ gap: 2 }}>
-                      <span className="who">🎰 {day.draw.from}</span>
+                      <span className="who">{day.draw.from}</span>
                       <span>Mission : {day.draw.mission}</span>
                     </div>
                     {isAdmin && (
                       <div className="row">
                         {filming && (
                           <button type="button" className="small" onClick={() => setOpenKit(openKit === `d-${day.day}` ? null : `d-${day.day}`)}>
-                            🎬 Kit vidéo
+                            Kit vidéo
                           </button>
                         )}
                         <button type="button" className="small ghost" onClick={() => act({ action: "undraw", day: day.day })}>
@@ -323,7 +332,7 @@ export function ChallengeDashboard({ id }: { id: string }) {
                 ) : isAdmin ? (
                   <div>
                     <button type="button" disabled={view.entryCount === 0 || spinning !== null} onClick={() => startDraw(day.day)}>
-                      🎰 Lancer la roue
+                      Lancer la roue
                     </button>
                   </div>
                 ) : (
@@ -344,14 +353,14 @@ export function ChallengeDashboard({ id }: { id: string }) {
 
       {format.mode === "tirage" && view.reserve.length + view.agenda.reduce((n, d) => n + d.entries.length, 0) > 0 && (
         <div className="card stack">
-          <h2>👥 Dans la roue</h2>
+          <h2>Dans la roue</h2>
           {[...view.agenda.flatMap((d) => d.entries), ...view.reserve].map((e) => renderEntry(e, null))}
         </div>
       )}
 
       {format.mode === "demandes" && view.reserve.length > 0 && (
         <div className="card stack">
-          <h2>📥 En réserve ({view.reserve.length})</h2>
+          <h2>En réserve ({view.reserve.length})</h2>
           <p className="small muted">Plus de place ces jours-là : déplace-les ou garde-les pour une saison 2.</p>
           {view.reserve.map((e) => renderEntry(e, null))}
         </div>
@@ -360,7 +369,7 @@ export function ChallengeDashboard({ id }: { id: string }) {
       {isAdmin && filming && (
         <div className="card stack">
           <div className="agenda-head">
-            <h2>🏁 Le récap final</h2>
+            <h2>Le récap final</h2>
             <button type="button" className="small secondary" onClick={() => setOpenKit(openKit === "finale" ? null : "finale")}>
               {openKit === "finale" ? "Masquer" : "Voir le kit"}
             </button>

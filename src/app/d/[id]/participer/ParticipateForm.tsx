@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Icon } from "@/components/Icon";
 import { api } from "@/lib/client";
 import { formatDayShort } from "@/lib/dates";
 import { getFormat, type ChallengeFormat } from "@/lib/defis/formats";
@@ -50,21 +51,23 @@ export function ParticipateForm({ id }: { id: string }) {
   if (sent) {
     return (
       <main className="container narrow">
-        <div className="card stack" style={{ marginTop: "2rem", textAlign: "center" }}>
-          <div style={{ fontSize: "3rem" }}>{format.emoji}</div>
-          <h1>C&apos;est envoyé !</h1>
+        <div className="done-card">
+          <div className="done-mark" aria-hidden>
+            <Icon name="check" />
+          </div>
+          <h1 style={{ marginBottom: 10 }}>C&apos;est envoyé&nbsp;!</h1>
           <p>
             {format.secret
-              ? `${c.creatorName} ne verra ta surprise que le jour J. Prépare-toi à être filmé·e 😉`
-              : `${c.creatorName} va devoir s'y plier. Tu seras peut-être dans la vidéo 😉`}
+              ? `${c.creatorName} ne verra ta surprise que le jour J.`
+              : `${c.creatorName} va devoir s'y plier. Tu seras peut-être dans la vidéo.`}
           </p>
-          <div className="row" style={{ justifyContent: "center" }}>
-            <Link className="btn secondary" href={`/d/${id}`}>
+          <div className="actions" style={{ marginTop: 20 }}>
+            <Link className="btn big" href={`/d/${id}`}>
               Voir l&apos;agenda
             </Link>
             <button
               type="button"
-              className="ghost"
+              className="secondary"
               onClick={() => {
                 setSent(false);
                 setText("");
@@ -73,10 +76,10 @@ export function ParticipateForm({ id }: { id: string }) {
             >
               Envoyer une autre idée
             </button>
+            <Link href="/grands-defis" className="btn ghost">
+              Moi aussi, je lance un défi
+            </Link>
           </div>
-          <Link href="/grands-defis" className="small">
-            Moi aussi je veux lancer un défi →
-          </Link>
         </div>
       </main>
     );
@@ -84,9 +87,9 @@ export function ParticipateForm({ id }: { id: string }) {
 
   return (
     <main className="container narrow">
-      <section className="hero" style={{ paddingTop: "0.5rem", paddingBottom: "1rem" }}>
-        <span className="badge" style={{ background: format.colors[0], color: "#fff" }}>
-          {format.emoji} {format.name}
+      <section className="hero simple">
+        <span className="badge" style={{ background: format.colors[0], color: "#fff", marginBottom: 10 }}>
+          {format.name}
         </span>
         <h1>{fill(format.askTitle, base)}</h1>
         <p>{fill(format.rule, base)}</p>
@@ -117,12 +120,12 @@ export function ParticipateForm({ id }: { id: string }) {
           <label className="field">
             {onePerDay ? "Choisis ton jour" : "Un jour en particulier ? (optionnel)"}
             <select value={preferredDay} onChange={(e) => setPreferredDay(e.target.value)} required={onePerDay}>
-              <option value="">{onePerDay ? "— choisir —" : "Peu importe"}</option>
+              <option value="">{onePerDay ? "Choisir un jour" : "Peu importe"}</option>
               {view.agenda.map((d) => {
                 const full = d.entries.length >= format.maxPerDay;
                 return (
                   <option key={d.day} value={d.day} disabled={onePerDay && full}>
-                    {format.id === "avent-humain" ? "Case" : "Jour"} {d.index} · {formatDayShort(d.day)}
+                    {format.id === "avent-humain" ? "Case" : "Jour"} {d.index}, {formatDayShort(d.day)}
                     {full ? " (complet)" : d.entries.length ? ` (${d.entries.length} demande${d.entries.length > 1 ? "s" : ""})` : ""}
                   </option>
                 );
@@ -132,7 +135,7 @@ export function ParticipateForm({ id }: { id: string }) {
         )}
         {error && <p className="error">{error}</p>}
         <button type="submit" disabled={busy}>
-          {busy ? "Envoi…" : format.mode === "tirage" ? "Entrer dans la roue 🎰" : "Envoyer ma demande"}
+          {busy ? "Envoi…" : format.mode === "tirage" ? "Entrer dans la roue" : "Envoyer ma demande"}
         </button>
         <p className="small muted">
           Pas de demande dangereuse, illégale ou qui coûte cher : {c.creatorName} pourra la refuser. En participant, tu acceptes
