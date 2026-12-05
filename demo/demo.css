@@ -104,3 +104,7 @@
     display: none;
   }
 }
+
+.demo-home > main:first-child {
+  padding-bottom: 0.5rem;
+}

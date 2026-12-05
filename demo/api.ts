@@ -6,6 +6,7 @@ import { writeParticipantFromBody } from "../src/lib/planner/participants";
 import { buildView, createEvent, getEvent, removeParticipant, updateEvent } from "../src/lib/planner/service";
 import { addEntry, adminAction, buildChallengeView, createChallenge, getChallenge } from "../src/lib/defis/service";
 import { IcsError } from "../src/lib/calendar/ics";
+import { boardAction, buildBoardView, createBoard, getBoard } from "../src/lib/famille/service";
 
 function respond(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
@@ -72,6 +73,19 @@ export async function handleApi(path: string, init?: RequestInit): Promise<Respo
       if (parts[3] === "entries" && method === "POST") {
         const entry = await addEntry(c, body(init));
         return respond({ id: entry.id }, 201);
+      }
+    }
+
+    if (parts[1] === "familles") {
+      if (parts.length === 2 && method === "POST") {
+        const b = await createBoard(body(init));
+        return respond({ id: b.id, adminToken: b.adminToken }, 201);
+      }
+      const b = await getBoard(parts[2] ?? "");
+      if (parts.length === 3 && method === "GET") return respond(await buildBoardView(b, admin));
+      if (parts.length === 3 && method === "POST") {
+        await boardAction(b, admin, body(init));
+        return respond(await buildBoardView(await getBoard(b.id), admin));
       }
     }
 

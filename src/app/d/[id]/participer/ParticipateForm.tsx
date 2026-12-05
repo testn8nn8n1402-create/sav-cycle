@@ -74,7 +74,7 @@ export function ParticipateForm({ id }: { id: string }) {
               Envoyer une autre idée
             </button>
           </div>
-          <Link href="/defis" className="small">
+          <Link href="/grands-defis" className="small">
             Moi aussi je veux lancer un défi →
           </Link>
         </div>

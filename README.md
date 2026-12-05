@@ -4,9 +4,14 @@ Deux outils pour les familles et les bandes d'amis, dans une seule app web (Next
 
 1. **On se voit quand ?** : on dit « on aimerait faire Noël », on envoie un lien dans le groupe WhatsApp, et Tribu croise
    les agendas de chacun pour proposer **la meilleure date**, avec des **plans B** quand aucune date ne convient à tout le monde.
-2. **Défis à filmer** : des concepts de vidéos TikTok/Reels entre proches (Yes Week, calendrier de l'Avent humain,
-   roulette de la tribu…). Les proches remplissent ton agenda via un lien, et l'app te donne chaque jour l'accroche,
-   le plan de tournage, la légende, les hashtags et une **image 9:16** prête à poster.
+2. **Défis en famille** : un carnet partagé avec **70 défis simples** (7 thèmes de 10 : Noël, grands-parents, sans écrans,
+   même de loin, fous rires, se dire les choses, dehors). Chaque jour, **le défi du jour** (le même pour toute la famille),
+   on coche qui l'a fait, on garde la **série de jours** 🔥, on propose des défis aux autres. Les grands défis sur plusieurs
+   jours (Yes Week, calendrier de l'Avent humain, roulette) restent disponibles, avec des idées de vidéo seulement si on
+   coche « Je veux filmer ».
+
+L'interface vise les grands-parents autant que les ados : une question par écran, de gros boutons « Oui / Peut-être /
+Non » pour chaque jour, des phrases simples, et les options avancées (agenda Google, lien iCal, horaires) repliées.
 
 Le concept business du module Défis est détaillé dans [`docs/CONCEPT-DEFIS.md`](docs/CONCEPT-DEFIS.md).
 
@@ -92,9 +97,18 @@ Pour chaque date de départ possible de la période :
 
 Sans ces variables, le bouton Google n'apparaît pas et les autres méthodes restent disponibles.
 
-## 2. Défis à filmer
+## 2. Défis en famille
 
-- `/defis` : catalogue de 7 concepts (Yes Week, calendrier de l'Avent humain, les enfants aux commandes, roulette de la
+- `/defis` : création du carnet de la famille (prénom, nom de la famille, thèmes). Le lien `/f/…` s'envoie sur WhatsApp.
+- `/f/…` : on touche son prénom, puis on voit le défi du jour, la série 🔥, le nombre de défis réussis, les 10 défis de
+  chaque thème avec leur progression, les défis proposés par la famille et le classement « qui a fait le plus de défis ».
+  Le défi du jour est tiré de façon stable pour la journée (`src/lib/famille/logic.ts`) parmi les défis pas encore faits.
+- Tout le monde peut cocher ou décocher un défi avec le lien (comme dans un groupe WhatsApp). Seul le créateur peut
+  supprimer une proposition ou changer les thèmes.
+
+### Grands défis sur plusieurs jours (`/grands-defis`)
+
+- Catalogue de 7 concepts (Yes Week, calendrier de l'Avent humain, les enfants aux commandes, roulette de la
   tribu, le grand retour, Mission Mamie, l'échange d'agenda).
 - Le créateur lance un défi et reçoit un lien `/d/…/participer` à envoyer (ou à mettre en bio).
 - Les proches envoient leurs demandes et choisissent un jour. L'agenda se remplit tout seul (1 à 6 demandes par jour selon

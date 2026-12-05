@@ -3,18 +3,18 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { CopyButton } from "@/components/CopyButton";
-import { api, takeAdminToken, whatsappLink } from "@/lib/client";
+import { api, rememberRecent, takeAdminToken, whatsappLink } from "@/lib/client";
 import { platform } from "@/lib/platform";
 import { googleCalendarLink } from "@/lib/calendar/export";
-import { addDays, eachDay, formatDayShort, formatRange, weekday, WEEKDAY_LABELS } from "@/lib/dates";
-import { capitalize, describeCandidate, listFr } from "@/lib/scheduler/engine";
+import { addDays, eachDay, formatDayLong, formatDayShort, formatRange, weekday, WEEKDAY_LABELS } from "@/lib/dates";
+import { capitalize, listFr } from "@/lib/scheduler/engine";
 import type { EventView, PublicParticipant } from "@/lib/planner/types";
 import { SLOT_PRESETS, type Candidate, type Importance } from "@/lib/scheduler/types";
 
 const IMPORTANCE_LABEL: Record<Importance, string> = {
-  indispensable: "Indispensable",
-  important: "Important",
-  bonus: "Si possible",
+  indispensable: "⭐ doit venir",
+  important: "",
+  bonus: "si possible",
 };
 
 function slotLabel(view: EventView): string {
@@ -23,25 +23,33 @@ function slotLabel(view: EventView): string {
   return SLOT_PRESETS[s.kind].label.toLowerCase();
 }
 
-function PeopleChips({ c }: { c: Candidate }) {
+function PeopleList({ c }: { c: Candidate }) {
   return (
-    <div className="row">
+    <ul className="people-verdicts">
       {c.verdicts.map((v) => (
-        <span key={v.participantId} className={`chip ${v.status}`} title={v.reason ?? undefined}>
-          {v.status === "free" ? "✓" : v.status === "partial" ? "~" : "✕"} {v.name}
-        </span>
+        <li key={v.participantId} className={v.status}>
+          <span className="mark" aria-hidden>
+            {v.status === "free" ? "✓" : v.status === "partial" ? "?" : "✕"}
+          </span>
+          <span>
+            {v.name}
+            <span className="why">{v.status === "free" ? "peut venir" : v.status === "partial" ? "peut-être" : "ne peut pas"}</span>
+          </span>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
-function Meter({ value }: { value: number }) {
-  return (
-    <div className="meter" aria-label={`${Math.round(value * 100)} % de présence`}>
-      <div style={{ width: `${Math.round(value * 100)}%` }} />
-    </div>
-  );
+function missingText(c: Candidate): string {
+  const busy = c.verdicts.filter((v) => v.status === "busy").map((v) => v.name);
+  const maybe = c.verdicts.filter((v) => v.status === "partial").map((v) => v.name);
+  const parts: string[] = [];
+  if (busy.length) parts.push(`sans ${listFr(busy)}`);
+  if (maybe.length) parts.push(`${listFr(maybe)} : peut-être`);
+  return parts.length ? parts.join(" · ") : "tout le monde peut venir";
 }
+
 
 export function EventDashboard({ id }: { id: string }) {
   const [view, setView] = useState<EventView | null>(null);
@@ -68,7 +76,10 @@ export function EventDashboard({ id }: { id: string }) {
       platform.replaceSearch(params);
     }
     api<EventView>(`/api/events/${id}`, { headers: token ? { "x-admin-token": token } : {} })
-      .then(setView)
+      .then((v) => {
+        setView(v);
+        rememberRecent("event", id, v.event.settings.title);
+      })
       .catch((e) => setError((e as Error).message));
   }, [id]);
 
@@ -124,297 +135,209 @@ export function EventDashboard({ id }: { id: string }) {
   const s = event.settings;
   const respondLink = `${origin}/e/${id}/repondre`;
   const adminLink = adminToken ? `${origin}/e/${id}?admin=${adminToken}` : "";
-  const inviteText = `${s.title} 🎉\n${event.description ? event.description + "\n" : ""}Dites-nous quand vous êtes dispo (30 secondes, ça peut lire votre agenda Google/Apple) : ${respondLink}`;
+  const inviteText = `${s.title} 🎉\n${event.description ? event.description + "\n" : ""}Quels jours pouvez-vous venir ? Touchez le lien et répondez Oui ou Non pour chaque jour (1 minute, sans inscription) : ${respondLink}`;
   const resultsLink = `${origin}/e/${id}`;
   const details = `${event.description ? event.description + "\n\n" : ""}${resultsLink}`;
   const best = result.best;
-  const pendingNames = result.pending.map((p) => p.name);
-  const organizerSelf = participants.find((p) => !p.responded && p.name === event.organizerName);
   const days = eachDay(s.windowStart, s.windowEnd);
   const responded = participants.filter((p) => p.responded);
   const pendingPeople = participants.filter((p) => !p.responded);
+  const organizerSelf = participants.find((p) => !p.responded && p.name === event.organizerName);
+  const showInviteFirst = isAdmin && (isNew || responded.length <= 1);
+  const comingCount = best ? best.verdicts.filter((v) => v.status !== "busy").length : 0;
+  const chosen = event.chosenStartDate;
+
+  const shareCard = (
+    <div className={`card stack ${showInviteFirst ? "highlight" : ""}`}>
+      {isNew && <p className="success">C&apos;est créé ! 👍</p>}
+      <h2>{showInviteFirst ? "Maintenant, envoyez le lien à la famille" : "Inviter la famille"}</h2>
+      <p className="muted" style={{ margin: 0 }}>
+        Chacun touche le lien et répond Oui ou Non pour chaque jour. Pas besoin de compte.
+      </p>
+      <a className="btn big whatsapp" href={whatsappLink(inviteText)} target="_blank" rel="noreferrer">
+        Envoyer sur WhatsApp
+      </a>
+      <div className="share-box">
+        <code>{respondLink}</code>
+        <CopyButton text={respondLink} label="Copier le lien" />
+      </div>
+      {isAdmin && organizerSelf && (
+        <Link className="btn secondary" href={`/e/${id}/repondre?pour=${organizerSelf.id}`}>
+          Donner d&apos;abord mes propres réponses
+        </Link>
+      )}
+    </div>
+  );
 
   return (
-    <main className="container">
-      <section className="hero" style={{ paddingTop: "0.5rem", paddingBottom: "1rem" }}>
-        <span className="badge">Organisé par {event.organizerName}</span>
+    <main className="container narrow">
+      <section className="hero simple">
+        <p className="kicker">Organisé par {event.organizerName}</p>
         <h1>{s.title}</h1>
-        <p className="muted small" style={{ fontSize: "0.95rem" }}>
-          Entre le {formatDayShort(s.windowStart)} et le {formatDayShort(s.windowEnd)} · {slotLabel(view)}
+        <p>
+          Entre le {formatDayLong(s.windowStart)} et le {formatDayLong(s.windowEnd)}
+          {s.slot.kind !== "journee" ? ` · ${slotLabel(view)}` : ""}
           {s.durationDays > 1 ? ` · ${s.durationDays} jours` : ""}
-          {s.preferredWeekdays.length ? ` · de préférence ${s.preferredWeekdays.map((d) => WEEKDAY_LABELS[d]).join(", ")}` : ""}
         </p>
         {event.description && <p>{event.description}</p>}
       </section>
 
       {error && <p className="error">{error}</p>}
 
-      {event.chosenStartDate && (
+      {showInviteFirst && shareCard}
+
+      {chosen ? (
         <div className="card decided stack">
-          <span className="badge" style={{ background: "rgba(255,255,255,.2)", color: "#fff", alignSelf: "flex-start" }}>
-            C&apos;est décidé
-          </span>
+          <p className="kicker" style={{ color: "rgba(255,255,255,.85)" }}>
+            ✅ C&apos;est décidé
+          </p>
           <div className="best-date">
-            {capitalize(formatRange(Array.from({ length: s.durationDays }, (_, i) => addDays(event.chosenStartDate!, i))))}
+            {capitalize(formatRange(Array.from({ length: s.durationDays }, (_, i) => addDays(chosen, i))))}
           </div>
-          <div className="row">
-            <a className="btn small" href={googleCalendarLink(s, event.chosenStartDate, details)} target="_blank" rel="noreferrer">
-              + Google Agenda
+          <div className="stack" style={{ gap: 8 }}>
+            <a className="btn big light" href={googleCalendarLink(s, chosen, details)} target="_blank" rel="noreferrer">
+              Ajouter à mon agenda Google
             </a>
-            {platform.icsHref(id, event.chosenStartDate) && (
-              <a className="btn small" href={platform.icsHref(id, event.chosenStartDate)!}>
-                + Apple / Outlook (.ics)
+            {platform.icsHref(id, chosen) && (
+              <a className="btn big light" href={platform.icsHref(id, chosen)!}>
+                Ajouter à mon agenda iPhone / Outlook
               </a>
             )}
             <a
-              className="btn small"
-              href={whatsappLink(`📅 C'est décidé : ${s.title} ${formatRange([event.chosenStartDate])} ! Ajoutez-le à votre agenda : ${resultsLink}`)}
+              className="btn big whatsapp"
+              href={whatsappLink(`📅 C'est décidé : ${s.title} le ${formatRange([chosen])} ! ${resultsLink}`)}
               target="_blank"
               rel="noreferrer"
             >
-              Annoncer sur WhatsApp
+              Annoncer la date sur WhatsApp
             </a>
             {isAdmin && (
-              <button type="button" className="small" onClick={() => choose(null)}>
+              <button type="button" className="ghost light" onClick={() => choose(null)}>
                 Changer de date
               </button>
             )}
           </div>
         </div>
-      )}
-
-      <div className="card stack">
-        {isNew && <p className="success">C&apos;est créé ! Envoyez maintenant ce lien à la famille 👇</p>}
-        <h2>📣 Le lien à envoyer</h2>
-        <div className="share-box">
-          <code>{respondLink}</code>
-          <CopyButton text={respondLink} />
-          <a className="btn small whatsapp" href={whatsappLink(inviteText)} target="_blank" rel="noreferrer">
-            Envoyer sur WhatsApp
-          </a>
-        </div>
-        {isAdmin && (
-          <details className="howto">
-            <summary>🔑 Votre lien organisateur (à garder pour vous)</summary>
-            <p className="small muted" style={{ marginTop: 8 }}>
-              Il permet de valider la date et de gérer les invités depuis un autre téléphone ou ordinateur.
+      ) : (
+        <div className="card answer-card stack">
+          <p className="kicker">Le meilleur jour</p>
+          {responded.length === 0 || !best ? (
+            <p className="big-note">
+              Personne n&apos;a encore répondu. Dès les premières réponses, le meilleur jour s&apos;affichera ici.
             </p>
-            <div className="share-box">
-              <code>{adminLink}</code>
-              <CopyButton text={adminLink} />
-            </div>
-          </details>
-        )}
-        {isAdmin && organizerSelf && (
-          <Link className="btn secondary" href={`/e/${id}/repondre?pour=${organizerSelf.id}`}>
-            ✍️ Commencez par donner vos propres disponibilités
-          </Link>
-        )}
-      </div>
-
-      <div className="card highlight stack">
-        <span className="badge" style={{ alignSelf: "flex-start" }}>
-          Meilleur compromis
-        </span>
-        <p style={{ fontWeight: 700, fontSize: "1.05rem" }}>{result.headline}</p>
-        {responded.length === 0 ? (
-          <p className="muted">Les propositions apparaîtront dès les premières réponses.</p>
-        ) : best ? (
-          <>
-            <div className="best-date">{capitalize(formatRange(best.dates))}</div>
-            <Meter value={best.attendance} />
-            <PeopleChips c={best} />
-            {best.perks.length > 0 && <p className="small muted">✨ {best.perks.join(" · ")}</p>}
-            <div className="row">
-              {isAdmin && !event.chosenStartDate && (
-                <button type="button" onClick={() => choose(best.startDate)}>
-                  ✅ Valider cette date
+          ) : (
+            <>
+              <div className="best-date">{capitalize(formatRange(best.dates))}</div>
+              <p className="big-note">
+                {comingCount === best.verdicts.length
+                  ? `🎉 Tout le monde peut venir (${comingCount} sur ${best.verdicts.length}) !`
+                  : `${comingCount} sur ${best.verdicts.length} peuvent venir.`}
+              </p>
+              <PeopleList c={best} />
+              {isAdmin && (
+                <button type="button" className="big" onClick={() => choose(best.startDate)}>
+                  ✅ Choisir ce jour
                 </button>
               )}
-              <a className="btn secondary small" href={googleCalendarLink(s, best.startDate, details)} target="_blank" rel="noreferrer">
-                + Google Agenda
+            </>
+          )}
+          {pendingPeople.length > 0 && (
+            <div className="waiting">
+              <p style={{ margin: 0 }}>
+                ⏳ <strong>Pas encore répondu :</strong> {listFr(pendingPeople.map((p) => p.name))}
+              </p>
+              <a
+                className="btn small whatsapp"
+                href={whatsappLink(`Coucou ! Il ne manque plus que ta réponse pour « ${s.title} » 🙂 Ça prend une minute : ${respondLink}`)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Leur rappeler
               </a>
-              {platform.icsHref(id, best.startDate) && (
-                <a className="btn ghost small" href={platform.icsHref(id, best.startDate)!}>
-                  .ics
-                </a>
-              )}
             </div>
-          </>
-        ) : null}
-        {pendingNames.length > 0 && (
-          <p className="small muted">⏳ En attente de : {listFr(pendingNames)}. Leurs réponses peuvent changer le résultat.</p>
-        )}
-      </div>
+          )}
+        </div>
+      )}
 
-      {responded.length > 0 && result.alternatives.length > 0 && (
-        <div className="card">
-          <h2>Autres bonnes options</h2>
+      {!chosen && responded.length > 0 && result.alternatives.length > 0 && (
+        <div className="card stack">
+          <h2>Les autres jours possibles</h2>
           {result.alternatives.map((c) => (
-            <div key={c.startDate} className="option">
-              <div className="option-head">
+            <div key={c.startDate} className="alt-row">
+              <div>
                 <strong>{capitalize(formatRange(c.dates))}</strong>
-                <span className="small muted">{Math.round(c.attendance * 100)} % de présence</span>
+                <div className="muted small">{missingText(c)}</div>
               </div>
-              <Meter value={c.attendance} />
-              <span className="small muted">{describeCandidate(c)}</span>
-              {isAdmin && !event.chosenStartDate && (
-                <div>
-                  <button type="button" className="small secondary" onClick={() => choose(c.startDate)}>
-                    Choisir celle-ci
-                  </button>
-                </div>
+              {isAdmin && (
+                <button type="button" className="small secondary" onClick={() => choose(c.startDate)}>
+                  Choisir
+                </button>
               )}
             </div>
           ))}
         </div>
       )}
 
-      {result.planB && (
+      {!chosen && result.planB && responded.length > 0 && (
         <div className="card planb stack">
-          <h2>🛟 Plans B (aucune date ne convient à tout le monde)</h2>
-
-          {result.planB.unlocks.length > 0 && (
-            <div className="stack">
-              <h3>Il suffirait qu&apos;une seule personne se libère</h3>
-              {result.planB.unlocks.map((u) => (
-                <div key={u.blockerId} className="row" style={{ justifyContent: "space-between" }}>
-                  <span>
-                    <strong>{capitalize(formatRange(u.candidate.dates))}</strong> : il ne manque
-                    que <strong>{u.blockerName}</strong>.
-                  </span>
-                  <a
-                    className="btn small whatsapp"
-                    href={whatsappLink(
-                      `Coucou ${u.blockerName} ! Pour « ${s.title} », ${formatRange(u.candidate.dates)} est la date où tout le monde serait là… sauf toi 🥲 Tu pourrais te libérer ? ${resultsLink}`,
-                    )}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Demander à {u.blockerName}
-                  </a>
-                </div>
-              ))}
+          <h2>Aucun jour ne va à tout le monde. Quelques idées :</h2>
+          {result.planB.unlocks.map((u) => (
+            <div key={u.blockerId} className="alt-row">
+              <span>
+                Le <strong>{formatRange(u.candidate.dates)}</strong>, tout le monde peut venir sauf <strong>{u.blockerName}</strong>.
+              </span>
+              <a
+                className="btn small whatsapp"
+                href={whatsappLink(
+                  `Coucou ${u.blockerName} ! Pour « ${s.title} », le ${formatRange(u.candidate.dates)} tout le monde serait là… sauf toi 🥲 Tu pourrais te libérer ? ${resultsLink}`,
+                )}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Demander à {u.blockerName}
+              </a>
             </div>
-          )}
-
+          ))}
           {result.planB.split && (
-            <div className="stack">
-              <h3>Le faire en deux fois pour voir tout le monde</h3>
-              <p>
-                <strong>{capitalize(formatRange(result.planB.split.first.dates))}</strong> avec{" "}
-                {listFr([...result.planB.split.both, ...result.planB.split.onlyFirst])}
-                <br />
-                <strong>{capitalize(formatRange(result.planB.split.second.dates))}</strong> avec{" "}
-                {listFr([...result.planB.split.both, ...result.planB.split.onlySecond])}
-              </p>
-              {result.planB.split.missing.length > 0 && (
-                <p className="small muted">Toujours absent·e·s : {listFr(result.planB.split.missing)}</p>
-              )}
-            </div>
-          )}
-
-          {result.planB.mostPeople && (
-            <p>
-              👥 La date qui réunit le plus de monde : <strong>{formatRange(result.planB.mostPeople.dates)}</strong> (
-              {result.planB.mostPeople.counts.free + result.planB.mostPeople.counts.partial} personnes, mais il manque quelqu&apos;un
-              d&apos;important).
+            <p style={{ margin: 0 }}>
+              👥 <strong>Faire la fête en deux fois :</strong> le {formatRange(result.planB.split.first.dates)} avec{" "}
+              {listFr([...result.planB.split.both, ...result.planB.split.onlyFirst])}, puis le {formatRange(result.planB.split.second.dates)}{" "}
+              avec {listFr([...result.planB.split.both, ...result.planB.split.onlySecond])}.
+              {result.planB.split.missing.length > 0 && ` (Toujours absents : ${listFr(result.planB.split.missing)}.)`}
             </p>
           )}
-
-          {result.planB.allIndispensables && (
-            <p>
-              ⭐ Avec tous les indispensables : <strong>{formatRange(result.planB.allIndispensables.dates)}</strong> —{" "}
-              {describeCandidate(result.planB.allIndispensables)}
-            </p>
-          )}
-
           {result.planB.widenWindow && (
-            <p className="small muted">
-              💡 La période est très chargée. Essayez de l&apos;élargir (par ex. au week-end suivant les fêtes)
-              {isAdmin ? " en créant un nouvel événement." : "."}
+            <p className="muted" style={{ margin: 0 }}>
+              💡 Tout le monde est très pris sur cette période. Vous pouvez essayer d&apos;autres dates.
             </p>
           )}
         </div>
       )}
 
-      {participants.length > 0 && (
-        <div className="card stack">
-          <h2>📅 Vue d&apos;ensemble</h2>
-          <div className="legend">
-            <span><i style={{ background: "#bbf7d0" }} />libre</span>
-            <span><i style={{ background: "#fde68a" }} />avec contrainte / si besoin</span>
-            <span><i style={{ background: "#fecdd3" }} />pas dispo</span>
-            <span><i style={{ background: "#f1f0f4" }} />pas encore répondu</span>
-          </div>
-          <div className="heatmap">
-            <table>
-              <thead>
-                <tr>
-                  <th />
-                  {days.map((d) => (
-                    <th key={d} title={formatDayShort(d)}>
-                      <div>{WEEKDAY_LABELS[weekday(d)].slice(0, 1).toUpperCase()}</div>
-                      <div>{Number(d.slice(8))}</div>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {[...responded, ...pendingPeople].map((p) => (
-                  <tr key={p.id}>
-                    <th className="name" title={p.name}>
-                      {p.importance === "indispensable" ? "⭐ " : ""}
-                      {p.name}
-                    </th>
-                    {days.map((d) => {
-                      const excluded = s.excludedDates.includes(d);
-                      const st = p.responded ? p.days[d]?.status ?? "free" : "pending";
-                      const isBest = best?.dates.includes(d) && responded.length > 0;
-                      return (
-                        <td
-                          key={d}
-                          className={`${excluded ? "excluded" : st} ${isBest ? "best" : ""}`}
-                          title={`${p.name} · ${formatDayShort(d)}`}
-                        >
-                          {p.marks[d] === "ideal" ? "★" : ""}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+      {!showInviteFirst && shareCard}
 
       <div className="card stack">
-        <h2>👨‍👩‍👧‍👦 Participants ({participants.length})</h2>
+        <div className="row" style={{ justifyContent: "space-between" }}>
+          <h2 style={{ margin: 0 }}>Les invités ({participants.length})</h2>
+          <Link className="btn small secondary" href={`/e/${id}/repondre`}>
+            Répondre / changer ma réponse
+          </Link>
+        </div>
         <div className="people-list">
           {participants.map((p) => (
             <div key={p.id} className="person-row">
               <div className="stack" style={{ gap: 2 }}>
                 <strong>
-                  {p.name} <span className="badge">{IMPORTANCE_LABEL[p.importance]}</span>
+                  {p.name} {IMPORTANCE_LABEL[p.importance] && <span className="badge">{IMPORTANCE_LABEL[p.importance]}</span>}
                 </strong>
-                <span className="small muted">
-                  {p.responded
-                    ? [
-                        ...p.sources.map((src) => `📅 ${src.label}`),
-                        Object.keys(p.marks).length ? `✍️ ${Object.keys(p.marks).length} jour(s) précisé(s)` : null,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ") || "✓ disponible tout le temps"
-                    : "⏳ pas encore répondu"}
-                </span>
+                <span className="small muted">{p.responded ? "✓ a répondu" : "⏳ n'a pas encore répondu"}</span>
               </div>
               {isAdmin && (
                 <div className="row">
                   <Link className="btn small secondary" href={`/e/${id}/repondre?pour=${p.id}`}>
-                    {p.responded ? "Modifier" : "Remplir pour elle/lui"}
+                    {p.responded ? "Modifier" : "Répondre à sa place"}
                   </Link>
-                  <button type="button" className="small ghost" onClick={() => removePerson(p)}>
+                  <button type="button" className="small ghost" onClick={() => removePerson(p)} aria-label={`Retirer ${p.name}`}>
                     Retirer
                   </button>
                 </div>
@@ -423,27 +346,88 @@ export function EventDashboard({ id }: { id: string }) {
           ))}
         </div>
         {isAdmin && (
-          <form onSubmit={addPerson} className="row" style={{ flexWrap: "nowrap" }}>
-            <input type="text" placeholder="Ajouter quelqu'un (ex. Mamie)" value={newName} onChange={(e) => setNewName(e.target.value)} maxLength={40} />
-            <select style={{ width: 160 }} value={newImportance} onChange={(e) => setNewImportance(e.target.value as Importance)}>
-              <option value="indispensable">Indispensable</option>
-              <option value="important">Important</option>
-              <option value="bonus">Si possible</option>
-            </select>
-            <button type="submit" className="small">
+          <form onSubmit={addPerson} className="stack" style={{ gap: 8 }}>
+            <div className="invitee">
+              <input type="text" placeholder="Ajouter quelqu'un (ex. Mamie)" value={newName} onChange={(e) => setNewName(e.target.value)} maxLength={40} />
+              <button
+                type="button"
+                className={`star ${newImportance === "indispensable" ? "on" : ""}`}
+                aria-pressed={newImportance === "indispensable"}
+                title="Doit absolument venir"
+                onClick={() => setNewImportance((v) => (v === "indispensable" ? "important" : "indispensable"))}
+              >
+                {newImportance === "indispensable" ? "⭐" : "☆"}
+              </button>
+            </div>
+            <button type="submit" className="secondary" disabled={!newName.trim()}>
               Ajouter
             </button>
           </form>
         )}
-        <Link className="btn ghost" href={`/e/${id}/repondre`}>
-          Je veux répondre / modifier ma réponse
-        </Link>
       </div>
 
-      {best && responded.length > 0 && (
-        <p className="small muted" style={{ textAlign: "center" }}>
-          {capitalize(formatRange(best.dates))} · score {best.score} · {result.perfectCount} date(s) parfaite(s) sur la période
-        </p>
+      {participants.length > 0 && (
+        <details className="card more">
+          <summary>📅 Voir le détail jour par jour</summary>
+          <div className="stack" style={{ marginTop: 12 }}>
+            <div className="legend">
+              <span><i style={{ background: "#bbf7d0" }} />peut venir</span>
+              <span><i style={{ background: "#fde68a" }} />peut-être</span>
+              <span><i style={{ background: "#fecdd3" }} />ne peut pas</span>
+              <span><i style={{ background: "#f1f0f4" }} />pas encore répondu</span>
+            </div>
+            <div className="heatmap">
+              <table>
+                <thead>
+                  <tr>
+                    <th />
+                    {days.map((d) => (
+                      <th key={d} title={formatDayShort(d)}>
+                        <div>{WEEKDAY_LABELS[weekday(d)].slice(0, 1).toUpperCase()}</div>
+                        <div>{Number(d.slice(8))}</div>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...responded, ...pendingPeople].map((p) => (
+                    <tr key={p.id}>
+                      <th className="name" title={p.name}>
+                        {p.importance === "indispensable" ? "⭐ " : ""}
+                        {p.name}
+                      </th>
+                      {days.map((d) => {
+                        const excluded = s.excludedDates.includes(d);
+                        const st = p.responded ? p.days[d]?.status ?? "free" : "pending";
+                        const isBest = (chosen ? d === chosen : best?.dates.includes(d)) && responded.length > 0;
+                        return (
+                          <td key={d} className={`${excluded ? "excluded" : st} ${isBest ? "best" : ""}`} title={`${p.name} · ${formatDayShort(d)}`}>
+                            {p.marks[d] === "ideal" ? "★" : ""}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      )}
+
+      {isAdmin && (
+        <details className="card more">
+          <summary>🔑 Votre lien d&apos;organisateur (à garder pour vous)</summary>
+          <div className="stack" style={{ marginTop: 12 }}>
+            <p className="small muted" style={{ margin: 0 }}>
+              Il permet de choisir le jour et de gérer les invités depuis un autre téléphone. Ne l&apos;envoyez pas à la famille.
+            </p>
+            <div className="share-box">
+              <code>{adminLink}</code>
+              <CopyButton text={adminLink} />
+            </div>
+          </div>
+        </details>
       )}
     </main>
   );

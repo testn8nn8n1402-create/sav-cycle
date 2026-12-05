@@ -4,11 +4,11 @@ import { platform } from "./platform";
 
 /** Petits utilitaires côté navigateur : jetons mémorisés et appels API. */
 
-export function adminTokenKey(kind: "event" | "defi", id: string) {
+export function adminTokenKey(kind: "event" | "defi" | "famille", id: string) {
   return `tribu:${kind}:${id}:admin`;
 }
 
-export function meKey(kind: "event" | "defi", id: string) {
+export function meKey(kind: "event" | "defi" | "famille", id: string) {
   return `tribu:${kind}:${id}:me`;
 }
 
@@ -33,7 +33,7 @@ export function writeLocal(key: string, value: unknown) {
  * Récupère le jeton organisateur depuis l'URL (?admin=…) ou le stockage local,
  * le mémorise et le retire de la barre d'adresse.
  */
-export function takeAdminToken(kind: "event" | "defi", id: string): string | null {
+export function takeAdminToken(kind: "event" | "defi" | "famille", id: string): string | null {
   if (typeof window === "undefined") return null;
   const params = platform.search();
   const fromUrl = params.get("admin");
@@ -63,4 +63,25 @@ export async function api<T>(
 
 export function whatsappLink(text: string): string {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+export type RecentKind = "event" | "defi" | "famille";
+
+export interface RecentItem {
+  kind: RecentKind;
+  id: string;
+  title: string;
+  at: string;
+}
+
+const RECENT_KEY = "tribu:recent";
+
+/** Retient les événements et carnets ouverts sur cet appareil, pour les retrouver depuis l'accueil. */
+export function rememberRecent(kind: RecentKind, id: string, title: string) {
+  const list = (readLocal<RecentItem[]>(RECENT_KEY) ?? []).filter((r) => !(r.kind === kind && r.id === id));
+  writeLocal(RECENT_KEY, [{ kind, id, title, at: new Date().toISOString() }, ...list].slice(0, 12));
+}
+
+export function readRecent(): RecentItem[] {
+  return readLocal<RecentItem[]>(RECENT_KEY) ?? [];
 }

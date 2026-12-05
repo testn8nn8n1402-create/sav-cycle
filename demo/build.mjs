@@ -45,7 +45,7 @@ const result = await build({
   bundle: true,
   format: "iife",
   platform: "browser",
-  target: ["es2022"],
+  target: ["es2020", "safari14.1", "chrome90", "firefox90"],
   minify: true,
   write: false,
   jsx: "automatic",

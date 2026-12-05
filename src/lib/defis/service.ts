@@ -1,6 +1,7 @@
 import { randomInt } from "node:crypto";
 import { isIsoDay, isValidTimeZone, todayIn } from "../dates";
 import { newId, newToken, safeEqual } from "../ids";
+import { deName } from "../text";
 import { ForbiddenError, NotFoundError, ValidationError } from "../planner/service";
 import { getStore } from "../store";
 import { challengeDays, planAgenda } from "./agenda";
@@ -37,7 +38,7 @@ export async function createChallenge(input: Record<string, unknown>): Promise<S
   const title =
     typeof input.title === "string" && input.title.trim()
       ? text(input.title, "Titre", 2, 80)
-      : `${format.name} de ${creatorName}`;
+      : `${format.name} ${deName(creatorName)}`;
   const challenge: StoredChallenge = {
     id: newId(10),
     adminToken: newToken(),

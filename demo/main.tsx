@@ -8,6 +8,8 @@ import { EventDashboard } from "../src/app/e/[id]/EventDashboard";
 import { RespondForm } from "../src/app/e/[id]/repondre/RespondForm";
 import { ChallengeDashboard } from "../src/app/d/[id]/ChallengeDashboard";
 import { ParticipateForm } from "../src/app/d/[id]/participer/ParticipateForm";
+import GrandsDefisPage from "../src/app/grands-defis/page";
+import { FamilyBoard } from "../src/app/f/[id]/FamilyBoard";
 import { handleApi } from "./api";
 import { getLocation, pathname, subscribe } from "./router";
 import { isSeeded, markSeeded, resetDemo } from "./store";
@@ -25,6 +27,8 @@ function Page({ path }: { path: string }) {
   let m: RegExpMatchArray | null;
   if (path === "/planifier") return <PlanifierPage />;
   if (path === "/defis") return <DefisPage />;
+  if (path === "/grands-defis") return <GrandsDefisPage />;
+  if ((m = path.match(/^\/f\/([^/]+)$/))) return <FamilyBoard id={m[1]} />;
   if ((m = path.match(/^\/e\/([^/]+)\/repondre$/))) return <RespondForm id={m[1]} />;
   if ((m = path.match(/^\/e\/([^/]+)$/))) return <EventDashboard id={m[1]} />;
   if ((m = path.match(/^\/d\/([^/]+)\/participer$/))) return <ParticipateForm id={m[1]} />;
@@ -38,13 +42,11 @@ function DemoBar({ links }: { links: DemoLinks | null }) {
     <div className="demo-bar">
       <div className="demo-bar-row">
         <strong>Démo</strong>
-        <span className="demo-bar-text">Exemples prêts à essayer :</span>
+        <span className="demo-bar-text">Exemples :</span>
         {links && (
           <>
             <Link href={links.noel}>🎄 Noël</Link>
-            <Link href={links.yesWeek}>✅ Yes Week</Link>
-            <Link href={links.roulette}>🎰 Roulette</Link>
-            <Link href={links.avent}>🎁 Avent</Link>
+            <Link href={links.famille}>🎲 Défis famille</Link>
           </>
         )}
         <button type="button" className="demo-bar-more" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
@@ -54,12 +56,12 @@ function DemoBar({ links }: { links: DemoLinks | null }) {
       {open && (
         <div className="demo-bar-info">
           <p>
-            Tout marche ici comme dans la vraie app (calcul des dates, plans B, défis, kits vidéo), mais les données restent sur ton
-            appareil. Les liens à partager, la connexion Google Agenda et l&apos;import par lien d&apos;agenda marchent une fois l&apos;app
-            mise en ligne. L&apos;import d&apos;un fichier .ics marche aussi dans la démo.
+            Ceci est une démo : tout marche comme dans la vraie app, mais les réponses restent sur cet appareil. Les liens à envoyer
+            sur WhatsApp marcheront quand l&apos;app sera en ligne.
           </p>
           <p>
-            Astuce : sur la page Noël, clique sur « Remplir pour… » pour jouer le rôle d&apos;un invité et voir la date changer.
+            À essayer : sur Noël, touchez « Répondre à sa place » à côté de Parrain Jo, répondez « Non » au samedi 26, et regardez le
+            meilleur jour changer.
           </p>
           <button
             type="button"
@@ -104,40 +106,38 @@ function App() {
           🫶 <span>Tribu</span>
         </Link>
         <nav className="topnav">
-          <Link href="/planifier">Trouver une date</Link>
-          <Link href="/defis">Défis</Link>
+          <Link href="/planifier">Trouver un jour</Link>
+          <Link href="/defis">Défis en famille</Link>
         </nav>
       </header>
       <DemoBar links={links} />
       {ready ? (
-        <div key={location.split("?")[0]}>
+        <div key={location.split("?")[0]} className={path === "/" ? "demo-home" : undefined}>
           <Page path={path} />
           {path === "/" && links && (
-            <main className="container">
-              <section className="card demo-examples">
+            <main className="container narrow" style={{ paddingTop: 0 }}>
+              <section className="card stack demo-examples">
                 <h2>👀 Les exemples de la démo</h2>
-                <div className="demo-grid">
-                  <Link href={links.noel} className="card feature-card">
-                    <span className="emoji">🎄</span>
-                    <h3>Noël 2026 chez Mamie</h3>
-                    <p>7 invités, des agendas qui se contredisent : la meilleure date et les plans B.</p>
-                  </Link>
-                  <Link href={links.yesWeek} className="card feature-card">
-                    <span className="emoji">✅</span>
-                    <h3>Yes Week</h3>
-                    <p>Commencée hier : l&apos;agenda rempli par les proches et le kit TikTok de chaque jour.</p>
-                  </Link>
-                  <Link href={links.roulette} className="card feature-card">
-                    <span className="emoji">🎰</span>
-                    <h3>Roulette de la tribu</h3>
-                    <p>Lance la roue (à filmer !) pour tirer au sort un proche et sa mission.</p>
-                  </Link>
-                  <Link href={links.avent} className="card feature-card">
-                    <span className="emoji">🎁</span>
-                    <h3>Calendrier de l&apos;Avent humain</h3>
-                    <p>Les surprises restent cachées jusqu&apos;au jour J, même pour toi.</p>
-                  </Link>
-                </div>
+                <Link href={links.noel} className="list-link">
+                  <span aria-hidden>🎄</span>
+                  <span>Noël 2026 chez Mamie : 7 invités, le meilleur jour et les solutions</span>
+                  <span aria-hidden className="chev">›</span>
+                </Link>
+                <Link href={links.famille} className="list-link">
+                  <span aria-hidden>🎲</span>
+                  <span>Les défis de la famille Martin : défi du jour, série de 3 jours</span>
+                  <span aria-hidden className="chev">›</span>
+                </Link>
+                <Link href={links.yesWeek} className="list-link">
+                  <span aria-hidden>✅</span>
+                  <span>Yes Week (défi sur plusieurs jours)</span>
+                  <span aria-hidden className="chev">›</span>
+                </Link>
+                <Link href={links.roulette} className="list-link">
+                  <span aria-hidden>🎰</span>
+                  <span>La roulette de la famille</span>
+                  <span aria-hidden className="chev">›</span>
+                </Link>
               </section>
             </main>
           )}

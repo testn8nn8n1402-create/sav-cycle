@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { DayGrid } from "@/components/DayGrid";
 import { adminTokenKey, api, writeLocal } from "@/lib/client";
-import { addDays, daysBetween, todayIn, WEEKDAY_LABELS } from "@/lib/dates";
-import type { Importance, SlotKind } from "@/lib/scheduler/types";
+import { addDays, daysBetween, formatDayLong, todayIn } from "@/lib/dates";
+import type { SlotKind } from "@/lib/scheduler/types";
 
 type PresetId = "noel" | "nouvelan" | "repas" | "anniv" | "weekend" | "autre";
 
@@ -128,43 +128,39 @@ const SLOT_OPTIONS: { kind: SlotKind; label: string }[] = [
   { kind: "journee", label: "Toute la journée" },
   { kind: "midi", label: "Le midi" },
   { kind: "soir", label: "Le soir" },
-  { kind: "custom", label: "Horaires précis" },
 ];
-
-type DayFlag = "ideal" | "excluded";
 
 interface Invitee {
   name: string;
-  importance: Importance;
+  star: boolean;
 }
+
+type Step = 1 | 2 | 3;
 
 export function CreateEventForm() {
   const router = useRouter();
   const today = useMemo(() => todayIn("Europe/Paris"), []);
   const initial = PRESETS[0].build(today);
 
+  const [step, setStep] = useState<Step>(1);
   const [preset, setPreset] = useState<PresetId>("noel");
   const [title, setTitle] = useState(initial.title);
   const [organizerName, setOrganizerName] = useState("");
-  const [description, setDescription] = useState("");
   const [windowStart, setWindowStart] = useState(initial.windowStart);
   const [windowEnd, setWindowEnd] = useState(initial.windowEnd);
   const [slot, setSlot] = useState<SlotKind>(initial.slot);
-  const [customStart, setCustomStart] = useState("19:00");
-  const [customEnd, setCustomEnd] = useState("23:00");
   const [durationDays, setDurationDays] = useState(initial.durationDays);
   const [weekdays, setWeekdays] = useState<number[]>(initial.preferredWeekdays);
-  const [flags, setFlags] = useState<Record<string, DayFlag>>(
-    Object.fromEntries(initial.idealDates.map((d) => [d, "ideal" as DayFlag])),
-  );
+  const [ideal, setIdeal] = useState<string[]>(initial.idealDates);
   const [invitees, setInvitees] = useState<Invitee[]>([
-    { name: "", importance: "indispensable" },
-    { name: "", importance: "important" },
+    { name: "", star: true },
+    { name: "", star: false },
+    { name: "", star: false },
   ]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  function applyPreset(id: PresetId) {
+  function choosePreset(id: PresetId) {
     const p = PRESETS.find((x) => x.id === id)!.build(today);
     setPreset(id);
     setTitle(p.title);
@@ -173,43 +169,37 @@ export function CreateEventForm() {
     setSlot(p.slot);
     setDurationDays(p.durationDays);
     setWeekdays(p.preferredWeekdays);
-    setFlags(Object.fromEntries(p.idealDates.map((d) => [d, "ideal" as DayFlag])));
+    setIdeal(p.idealDates);
+    setStep(2);
   }
 
-  const validWindow = windowStart && windowEnd && windowEnd >= windowStart && daysBetween(windowStart, windowEnd) <= 91;
-
-  function cycleDay(day: string) {
-    setFlags((prev) => {
-      const next = { ...prev };
-      if (!prev[day]) next[day] = "ideal";
-      else if (prev[day] === "ideal") next[day] = "excluded";
-      else delete next[day];
-      return next;
-    });
-  }
+  const validWindow = Boolean(windowStart && windowEnd && windowEnd >= windowStart && daysBetween(windowStart, windowEnd) <= 91);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    if (!organizerName.trim()) {
+      setError("Écrivez votre prénom.");
+      return;
+    }
     setBusy(true);
     try {
       const inWindow = (d: string) => d >= windowStart && d <= windowEnd;
       const res = await api<{ id: string; adminToken: string }>("/api/events", {
         body: {
-          title,
+          title: title.trim() || "On se voit quand ?",
           organizerName,
-          description,
           timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Paris",
           windowStart,
           windowEnd,
-          slot: slot === "custom" ? { kind: "custom", start: customStart, end: customEnd } : { kind: slot },
+          slot: { kind: slot },
           durationDays,
           preferredWeekdays: weekdays,
-          idealDates: Object.keys(flags).filter((d) => flags[d] === "ideal" && inWindow(d)),
-          excludedDates: Object.keys(flags).filter((d) => flags[d] === "excluded" && inWindow(d)),
+          idealDates: ideal.filter(inWindow),
+          excludedDates: [],
           participants: [
             { name: organizerName, importance: "indispensable" },
-            ...invitees.filter((i) => i.name.trim()),
+            ...invitees.filter((i) => i.name.trim()).map((i) => ({ name: i.name, importance: i.star ? "indispensable" : "important" })),
           ],
         },
       });
@@ -221,156 +211,168 @@ export function CreateEventForm() {
     }
   }
 
+  const current = PRESETS.find((p) => p.id === preset)!;
+
   return (
     <form onSubmit={submit} className="stack">
-      <div className="card stack">
-        <h2>1. Quel événement ?</h2>
-        <div className="row">
-          {PRESETS.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              className={`chip ${preset === p.id ? "on" : ""}`}
-              onClick={() => applyPreset(p.id)}
-            >
-              {p.emoji} {p.label}
-            </button>
-          ))}
-        </div>
-        <div className="grid2">
-          <label className="field">
-            Nom de l&apos;événement
-            <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={80} placeholder="Noël chez Mamie" />
-          </label>
-          <label className="field">
-            Votre prénom (organisateur)
-            <input type="text" value={organizerName} onChange={(e) => setOrganizerName(e.target.value)} required maxLength={40} placeholder="Sam" />
-          </label>
-        </div>
-        <label className="field">
-          Un petit mot pour la famille (optionnel)
-          <textarea rows={2} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={500} placeholder="Cette année on aimerait tous se retrouver, dites-nous vos dispos !" />
-        </label>
+      <div className="stepper" aria-label={`Étape ${step} sur 3`}>
+        {[1, 2, 3].map((n) => (
+          <span key={n} className={n <= step ? "on" : ""} />
+        ))}
       </div>
 
-      <div className="card stack">
-        <h2>2. Quand, à peu près ?</h2>
-        <div className="grid2">
-          <label className="field">
-            Au plus tôt le
-            <input type="date" value={windowStart} onChange={(e) => setWindowStart(e.target.value)} required />
-          </label>
-          <label className="field">
-            Au plus tard le
-            <input type="date" value={windowEnd} onChange={(e) => setWindowEnd(e.target.value)} required />
-          </label>
-        </div>
-        <div className="grid2">
-          <label className="field">
-            Moment de la journée
-            <select value={slot} onChange={(e) => setSlot(e.target.value as SlotKind)}>
-              {SLOT_OPTIONS.map((o) => (
-                <option key={o.kind} value={o.kind}>
-                  {o.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="field">
-            Durée
-            <select value={durationDays} onChange={(e) => setDurationDays(Number(e.target.value))}>
-              <option value={1}>Un seul jour</option>
-              <option value={2}>2 jours (un week-end)</option>
-              <option value={3}>3 jours</option>
-              <option value={4}>4 jours</option>
-              <option value={7}>Une semaine</option>
-            </select>
-          </label>
-        </div>
-        {slot === "custom" && (
-          <div className="grid2">
-            <label className="field">
-              De
-              <input type="time" value={customStart} onChange={(e) => setCustomStart(e.target.value)} />
-            </label>
-            <label className="field">
-              À
-              <input type="time" value={customEnd} onChange={(e) => setCustomEnd(e.target.value)} />
-            </label>
-          </div>
-        )}
-        <div className="stack" style={{ gap: 6 }}>
-          <span className="small" style={{ fontWeight: 600 }}>Jours préférés (bonus, pas obligatoire)</span>
-          <div className="row">
-            {[1, 2, 3, 4, 5, 6, 0].map((d) => (
-              <button
-                key={d}
-                type="button"
-                className={`chip ${weekdays.includes(d) ? "on" : ""}`}
-                onClick={() => setWeekdays((w) => (w.includes(d) ? w.filter((x) => x !== d) : [...w, d]))}
-              >
-                {WEEKDAY_LABELS[d]}
+      {step === 1 && (
+        <div className="card stack">
+          <h2>Qu&apos;est-ce qu&apos;on organise ?</h2>
+          <div className="tile-grid">
+            {PRESETS.map((p) => (
+              <button key={p.id} type="button" className={`tile ${preset === p.id ? "on" : ""}`} onClick={() => choosePreset(p.id)}>
+                <span className="tile-emoji" aria-hidden>
+                  {p.emoji}
+                </span>
+                {p.label}
               </button>
             ))}
           </div>
         </div>
-        {validWindow ? (
-          <div className="stack" style={{ gap: 6 }}>
-            <span className="small" style={{ fontWeight: 600 }}>
-              Touchez un jour : ⭐ date idéale → ✕ impossible pour vous → normal
-            </span>
-            <DayGrid
-              start={windowStart}
-              end={windowEnd}
-              onClick={cycleDay}
-              className={(d) => (flags[d] === "ideal" ? "m-ideal" : flags[d] === "excluded" ? "m-off" : "")}
-              sub={(d) => (flags[d] === "ideal" ? "⭐" : flags[d] === "excluded" ? "✕" : null)}
-            />
-          </div>
-        ) : (
-          <p className="error">Choisissez une période valide (3 mois maximum).</p>
-        )}
-      </div>
+      )}
 
-      <div className="card stack">
-        <h2>3. Qui est invité ? <span className="muted small">(optionnel)</span></h2>
-        <p className="muted small">
-          Ajoutez les personnes ou les foyers. Ils pourront aussi s&apos;ajouter eux-mêmes avec le lien. « Indispensable » =
-          on ne fait pas sans (ex. les grands-parents).
-        </p>
-        {invitees.map((inv, i) => (
-          <div key={i} className="row" style={{ flexWrap: "nowrap" }}>
-            <input
-              type="text"
-              placeholder={i === 0 ? "Mamie & Papi" : "Tonton Marc"}
-              value={inv.name}
-              maxLength={40}
-              onChange={(e) => setInvitees((l) => l.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))}
-            />
-            <select
-              style={{ width: 170 }}
-              value={inv.importance}
-              onChange={(e) =>
-                setInvitees((l) => l.map((x, j) => (j === i ? { ...x, importance: e.target.value as Importance } : x)))
-              }
-            >
-              <option value="indispensable">Indispensable</option>
-              <option value="important">Important</option>
-              <option value="bonus">Si possible</option>
-            </select>
+      {step === 2 && (
+        <div className="card stack">
+          <h2>
+            {current.emoji} Entre quelles dates ?
+          </h2>
+          <p className="muted">Tribu cherchera le meilleur jour dans cette période.</p>
+          <div className="grid2">
+            <label className="field">
+              À partir du
+              <input type="date" value={windowStart} onChange={(e) => setWindowStart(e.target.value)} required />
+            </label>
+            <label className="field">
+              Jusqu&apos;au
+              <input type="date" value={windowEnd} onChange={(e) => setWindowEnd(e.target.value)} required />
+            </label>
           </div>
-        ))}
-        <div>
-          <button type="button" className="small ghost" onClick={() => setInvitees((l) => [...l, { name: "", importance: "important" }])}>
-            + Ajouter une personne
-          </button>
+          {validWindow ? (
+            <p className="summary">
+              Entre le <strong>{formatDayLong(windowStart)}</strong> et le <strong>{formatDayLong(windowEnd)}</strong>
+              {ideal.length > 0 && (
+                <>
+                  , si possible le <strong>{ideal.map((d) => formatDayLong(d)).join(" ou le ")}</strong>
+                </>
+              )}
+              .
+            </p>
+          ) : (
+            <p className="error">La date de fin doit être après la date de début (3 mois au maximum).</p>
+          )}
+
+          <details className="more">
+            <summary>Plus de choix (moment de la journée, durée, jour idéal)</summary>
+            <div className="stack" style={{ marginTop: 12 }}>
+              <div className="grid2">
+                <label className="field">
+                  Moment de la journée
+                  <select value={slot} onChange={(e) => setSlot(e.target.value as SlotKind)}>
+                    {SLOT_OPTIONS.map((o) => (
+                      <option key={o.kind} value={o.kind}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="field">
+                  Durée
+                  <select value={durationDays} onChange={(e) => setDurationDays(Number(e.target.value))}>
+                    <option value={1}>Un seul jour</option>
+                    <option value={2}>2 jours (un week-end)</option>
+                    <option value={3}>3 jours</option>
+                    <option value={7}>Une semaine</option>
+                  </select>
+                </label>
+              </div>
+              {validWindow && (
+                <div className="stack" style={{ gap: 6 }}>
+                  <span style={{ fontWeight: 600 }}>Le jour idéal pour vous (touchez pour mettre une étoile ⭐)</span>
+                  <DayGrid
+                    start={windowStart}
+                    end={windowEnd}
+                    onClick={(d) => setIdeal((l) => (l.includes(d) ? l.filter((x) => x !== d) : [...l, d]))}
+                    className={(d) => (ideal.includes(d) ? "m-ideal" : "")}
+                    sub={(d) => (ideal.includes(d) ? "⭐" : null)}
+                  />
+                </div>
+              )}
+            </div>
+          </details>
+
+          <div className="nav-buttons">
+            <button type="button" className="ghost" onClick={() => setStep(1)}>
+              ← Retour
+            </button>
+            <button type="button" disabled={!validWindow} onClick={() => setStep(3)}>
+              Continuer →
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
-      {error && <p className="error">{error}</p>}
-      <button type="submit" disabled={busy || !validWindow}>
-        {busy ? "Création…" : "Créer et obtenir le lien à partager →"}
-      </button>
+      {step === 3 && (
+        <div className="card stack">
+          <h2>Qui est invité ?</h2>
+          <label className="field">
+            Votre prénom
+            <input type="text" value={organizerName} onChange={(e) => setOrganizerName(e.target.value)} maxLength={40} placeholder="Ex. Sam" autoFocus />
+          </label>
+          <label className="field">
+            Le nom de la fête
+            <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder="Ex. Noël chez Mamie" />
+          </label>
+
+          <div className="stack" style={{ gap: 8 }}>
+            <span style={{ fontWeight: 600 }}>Les invités (une personne ou un couple par ligne)</span>
+            <p className="muted small" style={{ margin: 0 }}>
+              Touchez l&apos;étoile pour les personnes sans qui on ne fait pas la fête (les grands-parents, par exemple). Vous pourrez
+              en ajouter plus tard, et chacun peut aussi s&apos;ajouter avec le lien.
+            </p>
+            {invitees.map((inv, i) => (
+              <div key={i} className="invitee">
+                <input
+                  type="text"
+                  placeholder={["Ex. Mamie et Papi", "Ex. Tonton Marc", "Ex. Léa et Hugo"][i] ?? "Prénom"}
+                  value={inv.name}
+                  maxLength={40}
+                  onChange={(e) => setInvitees((l) => l.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))}
+                />
+                <button
+                  type="button"
+                  className={`star ${inv.star ? "on" : ""}`}
+                  aria-pressed={inv.star}
+                  title="Doit absolument venir"
+                  onClick={() => setInvitees((l) => l.map((x, j) => (j === i ? { ...x, star: !x.star } : x)))}
+                >
+                  {inv.star ? "⭐" : "☆"}
+                </button>
+              </div>
+            ))}
+            <div>
+              <button type="button" className="ghost" onClick={() => setInvitees((l) => [...l, { name: "", star: false }])}>
+                + Ajouter une ligne
+              </button>
+            </div>
+          </div>
+
+          {error && <p className="error">{error}</p>}
+          <div className="nav-buttons">
+            <button type="button" className="ghost" onClick={() => setStep(2)}>
+              ← Retour
+            </button>
+            <button type="submit" disabled={busy}>
+              {busy ? "Création…" : "Créer et obtenir le lien"}
+            </button>
+          </div>
+        </div>
+      )}
     </form>
   );
 }

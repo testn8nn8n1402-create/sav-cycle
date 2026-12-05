@@ -1,16 +1,18 @@
 /** Exemples pré-remplis de la démo. */
-import { adminTokenKey, writeLocal } from "../src/lib/client";
+import { adminTokenKey, meKey, writeLocal } from "../src/lib/client";
+import { getStore } from "./store";
 import { addDays, todayIn } from "../src/lib/dates";
 import { handleApi } from "./api";
 
 export interface DemoLinks {
   noel: string;
+  famille: string;
   yesWeek: string;
   roulette: string;
   avent: string;
 }
 
-const LINKS_KEY = "tribu-demo:links";
+const LINKS_KEY = "tribu-demo2:links";
 
 async function call<T>(path: string, method: string, payload?: unknown, admin?: string): Promise<T> {
   const res = await handleApi(path, {
@@ -112,14 +114,42 @@ export async function seedDemo(): Promise<DemoLinks> {
     { from: "Inès", text: "Soirée films de Noël avec plaid et chocolat chaud", preferredDay: "2026-12-20" },
   ]);
 
+  const famille = await seedFamily(today);
+
   const links: DemoLinks = {
     noel,
+    famille,
     yesWeek: `/d/${yes.id}`,
     roulette: `/d/${roulette.id}`,
     avent: `/d/${avent.id}`,
   };
   writeLocal(LINKS_KEY, links);
   return links;
+}
+
+/** Carnet de défis de la famille Martin : 3 jours de suite déjà réussis, des idées proposées. */
+async function seedFamily(today: string): Promise<string> {
+  const b = await call<Created>("/api/familles", "POST", { familyName: "La famille Martin", creatorName: "Sam", timezone: "Europe/Paris" });
+  writeLocal(adminTokenKey("famille", b.id), b.adminToken);
+  writeLocal(meKey("famille", b.id), "Sam");
+  for (const name of ["Mamie", "Papi", "Léa", "Hugo", "Tonton Marc"]) {
+    await call(`/api/familles/${b.id}`, "POST", { action: "join", name });
+  }
+  const store = getStore();
+  const done = (challengeId: string, daysAgo: number, by: string[]) =>
+    store.hSet(`famille:${b.id}:done`, challengeId, {
+      challengeId,
+      by,
+      day: addDays(today, -daysAgo),
+      at: `${addDays(today, -daysAgo)}T18:00:00.000Z`,
+    });
+  await done("noel-1", 3, ["Sam", "Léa", "Mamie"]);
+  await done("anciens-2", 2, ["Mamie", "Hugo"]);
+  await done("sans-ecrans-1", 1, ["Sam", "Léa", "Hugo", "Papi"]);
+  await done("noel-3", 1, ["Tonton Marc", "Léa"]);
+  await call(`/api/familles/${b.id}`, "POST", { action: "propose", from: "Léa", to: "Papi", text: "Papi m'apprend à faire la pâte à crêpes" });
+  await call(`/api/familles/${b.id}`, "POST", { action: "propose", from: "Mamie", to: null, text: "Tout le monde vient à la messe de minuit" });
+  return `/f/${b.id}`;
 }
 
 async function firstEntryId(c: Created): Promise<string | null> {

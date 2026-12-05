@@ -23,8 +23,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             🫶 <span>Tribu</span>
           </Link>
           <nav className="topnav">
-            <Link href="/planifier">Trouver une date</Link>
-            <Link href="/defis">Défis</Link>
+            <Link href="/planifier">Trouver un jour</Link>
+            <Link href="/defis">Défis en famille</Link>
           </nav>
         </header>
         {children}

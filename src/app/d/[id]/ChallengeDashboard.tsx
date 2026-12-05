@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CopyButton } from "@/components/CopyButton";
 import { KitPanel } from "@/components/KitPanel";
-import { api, takeAdminToken, whatsappLink } from "@/lib/client";
+import { api, readLocal, rememberRecent, takeAdminToken, whatsappLink, writeLocal } from "@/lib/client";
 import { platform } from "@/lib/platform";
 import { addDays, formatDayShort } from "@/lib/dates";
 import { getFormat, type ChallengeFormat } from "@/lib/defis/formats";
@@ -47,6 +47,8 @@ function Wheel({ names, target, onDone }: { names: string[]; target: string | nu
   return <div className="wheel">{landed ? "🎉" : "🎰"} {current}</div>;
 }
 
+const FILMING_KEY = "tribu:filmer";
+
 export function ChallengeDashboard({ id }: { id: string }) {
   const [view, setView] = useState<ChallengeView | null>(null);
   const [adminToken, setAdminToken] = useState<string | null>(null);
@@ -54,6 +56,7 @@ export function ChallengeDashboard({ id }: { id: string }) {
   const [isNew, setIsNew] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [openKit, setOpenKit] = useState<string | null>(null);
+  const [filming, setFilming] = useState(false);
   const [spinning, setSpinning] = useState<string | null>(null);
   const [drawn, setDrawn] = useState<{ name: string; view: ChallengeView } | null>(null);
 
@@ -66,6 +69,7 @@ export function ChallengeDashboard({ id }: { id: string }) {
     const token = takeAdminToken("defi", id);
     setAdminToken(token);
     setOrigin(platform.origin());
+    setFilming(readLocal<boolean>(FILMING_KEY) === true);
     const params = platform.search();
     if (params.get("nouveau")) {
       setIsNew(true);
@@ -73,7 +77,10 @@ export function ChallengeDashboard({ id }: { id: string }) {
       platform.replaceSearch(params);
     }
     api<ChallengeView>(`/api/defis/${id}`, { headers: token ? { "x-admin-token": token } : {} })
-      .then(setView)
+      .then((v) => {
+        setView(v);
+        rememberRecent("defi", id, v.challenge.title);
+      })
       .catch((e) => setError((e as Error).message));
   }, [id]);
 
@@ -180,7 +187,7 @@ export function ChallengeDashboard({ id }: { id: string }) {
           </div>
           {isAdmin && (
             <div className="row">
-              {day && format.mode === "demandes" && (
+              {filming && day && format.mode === "demandes" && (
                 <button type="button" className="small" onClick={() => setOpenKit(openKit === key ? null : key)}>
                   🎬 Kit vidéo
                 </button>
@@ -201,7 +208,7 @@ export function ChallengeDashboard({ id }: { id: string }) {
             </div>
           )}
         </div>
-        {isAdmin && day && openKit === key && entryKit(day, e)}
+        {filming && isAdmin && day && openKit === key && entryKit(day, e)}
       </div>
     );
   }
@@ -219,6 +226,20 @@ export function ChallengeDashboard({ id }: { id: string }) {
           {format.mode === "tirage" ? "personne(s) dans la roue" : "participation(s)"}
         </p>
       </section>
+
+      {isAdmin && (
+        <label className="film-toggle">
+          <input
+            type="checkbox"
+            checked={filming}
+            onChange={(e) => {
+              setFilming(e.target.checked);
+              writeLocal(FILMING_KEY, e.target.checked);
+            }}
+          />
+          <span>🎬 Je veux filmer ce défi (idées de vidéo pour TikTok ou Instagram)</span>
+        </label>
+      )}
 
       {error && <p className="error">{error}</p>}
 
@@ -248,7 +269,7 @@ export function ChallengeDashboard({ id }: { id: string }) {
         )}
       </div>
 
-      {isAdmin && (
+      {isAdmin && filming && (
         <div className="card stack">
           <div className="agenda-head">
             <h2>🎬 Épisode 0 : l&apos;annonce</h2>
@@ -288,9 +309,11 @@ export function ChallengeDashboard({ id }: { id: string }) {
                     </div>
                     {isAdmin && (
                       <div className="row">
-                        <button type="button" className="small" onClick={() => setOpenKit(openKit === `d-${day.day}` ? null : `d-${day.day}`)}>
-                          🎬 Kit vidéo
-                        </button>
+                        {filming && (
+                          <button type="button" className="small" onClick={() => setOpenKit(openKit === `d-${day.day}` ? null : `d-${day.day}`)}>
+                            🎬 Kit vidéo
+                          </button>
+                        )}
                         <button type="button" className="small ghost" onClick={() => act({ action: "undraw", day: day.day })}>
                           Annuler le tirage
                         </button>
@@ -300,13 +323,13 @@ export function ChallengeDashboard({ id }: { id: string }) {
                 ) : isAdmin ? (
                   <div>
                     <button type="button" disabled={view.entryCount === 0 || spinning !== null} onClick={() => startDraw(day.day)}>
-                      🎰 Lancer la roue (filme ton écran !)
+                      🎰 Lancer la roue
                     </button>
                   </div>
                 ) : (
                   <span className="small muted">Tirage au sort le jour J…</span>
                 )}
-                {isAdmin && openKit === `d-${day.day}` && drawKit(day)}
+                {filming && isAdmin && openKit === `d-${day.day}` && drawKit(day)}
               </div>
             ) : day.entries.length === 0 ? (
               <p className="small muted" style={{ margin: "0.4rem 0 0" }}>
@@ -334,7 +357,7 @@ export function ChallengeDashboard({ id }: { id: string }) {
         </div>
       )}
 
-      {isAdmin && (
+      {isAdmin && filming && (
         <div className="card stack">
           <div className="agenda-head">
             <h2>🏁 Le récap final</h2>

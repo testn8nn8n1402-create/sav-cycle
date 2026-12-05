@@ -1,7 +1,7 @@
 import type { Store } from "../src/lib/store";
 
 /** Stockage de la démo : localStorage du navigateur (ou mémoire si indisponible). */
-const PREFIX = "tribu-demo:";
+const PREFIX = "tribu-demo2:";
 const memory = new Map<string, string>();
 
 function storage(): Pick<Storage, "getItem" | "setItem" | "removeItem"> {
