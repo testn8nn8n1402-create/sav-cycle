@@ -10,6 +10,7 @@ export async function GET() {
       end: "2027-01-03",
       circled: "2026-12-26",
       green: ["2026-12-19", "2026-12-20", "2026-12-24", "2026-12-26", "2026-12-27"],
+      note: { title: "Samedi 26", sub: "Tout le monde peut venir" },
     }),
   });
 }

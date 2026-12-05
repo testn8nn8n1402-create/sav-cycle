@@ -12,8 +12,9 @@ Deux outils pour les familles et les bandes d'amis, dans une seule app web (Next
 
 L'interface vise les grands-parents autant que les ados : une question par écran, un calendrier où l'on touche seulement
 les jours où l'on est libre (un jour non coché compte comme « non »), des phrases simples, et les options avancées
-(agenda Google, lien iCal, horaires) repliées. Le style est celui du calendrier mural de la famille : papier blanc,
-dimanches et jours fériés en rouge, le meilleur jour entouré au feutre.
+(agenda Google, lien iCal, horaires) repliées. Le style est celui du frigo de la famille : le calendrier tenu par des
+aimants sur une porte bleu ciel, dimanches et jours fériés en rouge, le meilleur jour entouré au feutre et noté sur un
+post-it jaune. Texte de base en 18 px, rien sous 15 px, boutons de 52 px et plus, contrastes vérifiés (4,5:1 au moins).
 
 Le concept business du module Défis est détaillé dans [`docs/CONCEPT-DEFIS.md`](docs/CONCEPT-DEFIS.md).
 
@@ -26,6 +27,14 @@ npm install
 npm run dev          # http://localhost:3000
 npm test             # tests du moteur de dates, de l'import d'agendas et des défis
 npm run build        # build de production
+```
+
+Pour vérifier que tous les liens marchent d'un téléphone à l'autre (organisateur, Mamie, un cousin : trois navigateurs
+séparés) :
+
+```bash
+npm run build && APP_URL=http://localhost:3123 PORT=3123 npm start
+BASE=http://localhost:3123 npm run verifier:liens   # dans un autre terminal
 ```
 
 Node 20 ou plus. Sans aucune configuration, tout fonctionne : les données sont enregistrées dans `.data/`.

@@ -2,9 +2,11 @@
    IDEA    le calendrier mural de la famille, sur le frigo : papier blanc, chiffres noirs,
            dimanches et jours fériés en rouge, le bon jour entouré au feutre
    PICTURE le calendrier lui-même : on coche ses jours libres, on voit le meilleur jour entouré
-   COLOUR  blanc, encre #17181c, rouge calendrier #d9302c, vert « libre » #18864b
+   COLOUR  blanc, encre #17181c, rouge calendrier #d9302c, vert « libre » #18864b,
+           et les couleurs du frigo : post-it jaune #ffe57a, porte bleu ciel #d8e8f6, aimants colorés
    TYPE    Familjen Grotesk (titres 700, texte 400/500)
-   LAYOUT  une colonne de 640px ; sur téléphone : titre, calendrier, actions, barre d'onglets en bas */
+   LAYOUT  une colonne de 640px ; sur téléphone : titre, calendrier, actions, barre d'onglets en bas
+   LECTURE texte de base 18px, rien sous 15px, boutons de 52px et plus : les grands-parents lisent sans lunettes */
 
 :root {
   color-scheme: light;
@@ -12,7 +14,7 @@
   --paper: #f4f4f1;
   --ink: #17181c;
   --ink-2: #3d3f46;
-  --muted: #686a71;
+  --muted: #5c5e66;
   --line: #e6e6e1;
   --line-2: #d2d2cc;
   --red: #d9302c;
@@ -22,6 +24,15 @@
   --amber: #a15c00;
   --amber-soft: #fdf1da;
   --wa: #25d366;
+  --yellow: #ffe57a;
+  --yellow-ink: #7a4100;
+  --sky: #d8e8f6;
+  --blue: #2563a8;
+  --blue-soft: #e2ecf8;
+  --pink: #c2457a;
+  --pink-soft: #fbe3ee;
+  --free-ink: #0f6a39;
+  --busy-ink: #b3261e;
   --r: 14px;
   --r-sm: 10px;
   --page-x: 20px;
@@ -35,7 +46,7 @@
 }
 
 html {
-  font-size: 17px;
+  font-size: 18px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -157,7 +168,7 @@ strong {
 }
 
 .small {
-  font-size: 14px;
+  font-size: 15px;
 }
 
 /* ---------- En-tête et onglets ---------- */
@@ -230,7 +241,7 @@ strong {
   padding: 6px 2px;
   text-decoration: none;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.1;
   text-align: center;
@@ -241,12 +252,19 @@ strong {
   font-weight: 700;
 }
 
+.bottom-nav a .icon {
+  box-sizing: content-box;
+  padding: 3px 16px;
+  border-radius: 999px;
+}
+
 .bottom-nav a.on .icon {
-  color: var(--red);
+  color: var(--ink);
+  background: var(--yellow);
 }
 
 .bottom-nav-space {
-  height: calc(66px + env(safe-area-inset-bottom));
+  height: calc(76px + env(safe-area-inset-bottom));
 }
 
 footer.site {
@@ -330,7 +348,14 @@ footer.site {
 }
 
 .card.highlight {
-  border: 2px solid var(--ink);
+  background: var(--sky);
+  border-color: transparent;
+}
+
+.card.highlight .share-box code,
+.card.highlight button.secondary,
+.card.highlight .btn.secondary {
+  background: #fff;
 }
 
 details.more > summary {
@@ -379,7 +404,7 @@ label.field {
   flex-direction: column;
   gap: 6px;
   font-weight: 500;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--ink-2);
 }
 
@@ -391,10 +416,10 @@ select,
 textarea {
   display: block;
   width: 100%;
-  min-height: 52px;
+  min-height: 56px;
   padding: 12px 14px;
   font: inherit;
-  font-size: 17px;
+  font-size: 18px;
   color: var(--ink);
   background: #fff;
   border: 1.5px solid var(--line-2);
@@ -440,10 +465,10 @@ button,
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
+  min-height: 52px;
   padding: 10px 18px;
   font: inherit;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
@@ -530,15 +555,16 @@ button.light {
 
 .btn.small,
 button.small {
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 14px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 button.big,
 .btn.big {
   width: 100%;
-  min-height: 56px;
+  min-height: 60px;
+  font-size: 19px;
 }
 
 button.icon-btn {
@@ -676,7 +702,7 @@ button.chip.on:hover {
 }
 
 .hint {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -734,7 +760,7 @@ button.chip.on:hover {
 
 .cal-title {
   margin: 0 0 8px;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 700;
   text-transform: capitalize;
 }
@@ -748,7 +774,7 @@ button.chip.on:hover {
 .cal-dow {
   padding: 0 0 4px;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--muted);
 }
@@ -764,8 +790,8 @@ button.chip.on:hover {
   align-items: center;
   justify-content: center;
   gap: 1px;
-  aspect-ratio: 1 / 1.05;
-  min-height: 46px;
+  aspect-ratio: 1 / 1.08;
+  min-height: 50px;
   padding: 0;
   font: inherit;
   color: var(--ink);
@@ -802,7 +828,7 @@ button.cal-day:active {
 .cal-day .n {
   position: relative;
   z-index: 1;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1;
 }
@@ -818,7 +844,7 @@ button.cal-day:active {
 .cal-day .l {
   position: relative;
   z-index: 1;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1;
   color: var(--ink-2);
@@ -960,6 +986,104 @@ button.cal-day.on:hover {
   max-width: 30em;
 }
 
+/* La porte du frigo : le calendrier tenu par deux aimants, et le post-it du meilleur jour */
+.fridge {
+  position: relative;
+  margin: 0 0 28px;
+  padding: 24px 12px 64px;
+  background: var(--sky);
+  border-radius: 22px;
+}
+
+.fridge .paper {
+  position: relative;
+  padding: 16px 12px 14px;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.magnet {
+  position: absolute;
+  top: -9px;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.18);
+}
+
+.magnet.left {
+  left: 24px;
+  background: var(--red);
+}
+
+.magnet.right {
+  right: 24px;
+  background: var(--blue);
+}
+
+.postit {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  z-index: 3;
+  max-width: 230px;
+  margin: 0;
+  padding: 12px 16px 14px;
+  background: var(--yellow);
+  border-radius: 3px 3px 16px 3px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  transform: rotate(-2deg);
+}
+
+.postit small {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--yellow-ink);
+}
+
+/* Carré de couleur avec une icône (accueil, choix de l'occasion) */
+.tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.tile-icon.red {
+  color: #9c1f1b;
+  background: var(--red-soft);
+}
+
+.tile-icon.green {
+  color: #105c33;
+  background: var(--green-soft);
+}
+
+.tile-icon.blue {
+  color: #1d4e8f;
+  background: var(--blue-soft);
+}
+
+.tile-icon.yellow {
+  color: var(--yellow-ink);
+  background: #fff1b8;
+}
+
+.tile-icon.pink {
+  color: #8a1f4f;
+  background: var(--pink-soft);
+}
+
 .showcase {
   margin: 0 0 20px;
   padding: 18px 16px 16px;
@@ -991,7 +1115,7 @@ button.cal-day.on:hover {
 
 .feature {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 16px;
   align-items: center;
   padding: 18px 0;
@@ -1011,9 +1135,9 @@ button.cal-day.on:hover {
   color: var(--ink);
 }
 
-.feature > span:first-child > span {
+.feature .feature-text > span {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .feature .go {
@@ -1087,7 +1211,7 @@ button.cal-day.on:hover {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--muted);
 }
@@ -1106,7 +1230,7 @@ button.cal-day.on:hover {
 
 .stepper li.on::before,
 .stepper li.done::before {
-  background: var(--ink);
+  background: var(--red);
 }
 
 .stepper .num {
@@ -1121,7 +1245,7 @@ button.cal-day.on:hover {
 
 button.option-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 12px;
   align-items: center;
   width: 100%;
@@ -1140,13 +1264,18 @@ button.option-row:hover {
   background: var(--paper);
 }
 
-button.option-row .hint {
-  font-size: 14px;
-  font-weight: 400;
-  white-space: nowrap;
+button.option-row .option-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
-button.option-row .icon {
+button.option-row .hint {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+button.option-row > .icon {
   color: var(--muted);
 }
 
@@ -1282,17 +1411,49 @@ button.name-button .icon {
 /* ---------- Résultats ---------- */
 
 .day-panel {
-  margin: 20px 0 32px;
-  padding: 20px;
-  border: 2px solid var(--ink);
-  border-radius: var(--r);
+  position: relative;
+  margin: 24px 0 32px;
+  padding: 24px 20px 20px;
+  background: var(--yellow);
+  border-radius: 4px 4px 18px 4px;
+}
+
+/* L'aimant qui tient le post-it */
+.day-panel::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.18);
 }
 
 .day-panel .label {
   margin: 0 0 4px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--red);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--yellow-ink);
+}
+
+.day-panel .people-verdicts,
+.day-panel .people-verdicts li {
+  border-color: rgba(23, 24, 28, 0.14);
+}
+
+.day-panel .verdict.free {
+  color: var(--free-ink);
+}
+
+.day-panel .verdict.busy {
+  color: var(--busy-ink);
+}
+
+.day-panel .verdict.partial {
+  color: var(--yellow-ink);
 }
 
 .day-panel h2 {
@@ -1312,8 +1473,11 @@ button.name-button .icon {
 
 .decided-panel {
   color: #fff;
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--free-ink);
+}
+
+.decided-panel::before {
+  background: var(--yellow);
 }
 
 .decided-panel h2,
@@ -1322,7 +1486,17 @@ button.name-button .icon {
 }
 
 .decided-panel .label {
-  color: #ff8f85;
+  color: var(--yellow);
+}
+
+.decided-panel .btn.whatsapp {
+  color: var(--ink);
+  background: #fff;
+  border-color: #fff;
+}
+
+.decided-panel .btn.whatsapp .icon {
+  color: #128c4a;
 }
 
 .people-verdicts {
@@ -1344,7 +1518,7 @@ button.name-button .icon {
 }
 
 .verdict {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -1370,9 +1544,9 @@ button.name-button .icon {
   flex-direction: column;
   gap: 12px;
   margin-top: 16px;
-  padding: 14px;
-  background: var(--paper);
-  border-radius: var(--r-sm);
+  padding: 16px;
+  background: var(--blue-soft);
+  border-radius: var(--r);
 }
 
 .waiting p {
@@ -1749,8 +1923,16 @@ details.howto ol {
   color: var(--red);
 }
 
+.stat.done .stat-num {
+  color: var(--free-ink);
+}
+
+.stat.people .stat-num {
+  color: var(--blue);
+}
+
 .stat-label {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.25;
   color: var(--muted);
 }
@@ -1974,7 +2156,7 @@ button.c-text:hover {
 }
 
 .c-text span {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.35;
   color: var(--muted);
 }

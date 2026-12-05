@@ -49,7 +49,10 @@ export default function DefisPage() {
       </section>
 
       <Link href="/grands-defis" className="feature" style={{ borderBottom: "1px solid var(--line)" }}>
-        <span>
+        <span className="tile-icon blue" aria-hidden>
+          <Icon name="calendar" size={26} />
+        </span>
+        <span className="feature-text">
           <strong>Défis sur plusieurs jours</strong>
           <span>Une semaine du oui, un calendrier de l&apos;Avent en famille…</span>
         </span>

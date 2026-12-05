@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AvatarStack } from "@/components/Avatar";
 import { Icon } from "@/components/Icon";
 import { MonthCalendar, type CalDay } from "@/components/MonthCalendar";
 import { RecentList } from "@/components/RecentList";
@@ -32,14 +33,19 @@ export default function Home() {
         <p>Chacun coche ses jours libres sur son téléphone. Tribu entoure le meilleur jour.</p>
       </section>
 
-      <div className="showcase" aria-label="Exemple : le repas de Noël">
-        <div className="showcase-head">
-          <strong>Repas de Noël</strong>
-          <span className="muted small">7 personnes</span>
+      <div className="fridge" aria-label="Exemple : le repas de Noël">
+        <span className="magnet left" aria-hidden />
+        <span className="magnet right" aria-hidden />
+        <div className="paper">
+          <div className="showcase-head">
+            <strong>Repas de Noël</strong>
+            <AvatarStack names={["Mamie", "Papi", "Léa", "Hugo", "Tonton Marc", "Inès", "Sam"]} max={4} />
+          </div>
+          <MonthCalendar start="2026-12-19" end="2026-12-30" day={sampleDay} />
         </div>
-        <MonthCalendar start="2026-12-19" end="2026-12-30" day={sampleDay} />
-        <p className="showcase-note">
-          Le <strong>samedi 26</strong>, tout le monde peut venir.
+        <p className="postit">
+          Samedi 26
+          <small>les 7 peuvent venir</small>
         </p>
       </div>
 
@@ -54,7 +60,10 @@ export default function Home() {
       <section className="section">
         <h2 style={{ marginBottom: 12 }}>Aussi dans Tribu</h2>
         <Link href="/defis" className="feature">
-          <span>
+          <span className="tile-icon green" aria-hidden>
+            <Icon name="dice" size={26} />
+          </span>
+          <span className="feature-text">
             <strong>Des défis à faire en famille</strong>
             <span>Un petit défi par jour, 70 idées toutes simples à cocher ensemble.</span>
           </span>
@@ -63,7 +72,10 @@ export default function Home() {
           </span>
         </Link>
         <Link href="/grands-defis" className="feature">
-          <span>
+          <span className="tile-icon blue" aria-hidden>
+            <Icon name="calendar" size={26} />
+          </span>
+          <span className="feature-text">
             <strong>Défis sur plusieurs jours</strong>
             <span>Une semaine du oui, un calendrier de l&apos;Avent en famille…</span>
           </span>

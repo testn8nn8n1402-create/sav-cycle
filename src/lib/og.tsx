@@ -12,6 +12,9 @@ const INK = "#17181c";
 const RED = "#d9302c";
 const GREEN = "#18864b";
 const PAPER = "#f4f4f1";
+const SKY = "#d8e8f6";
+const YELLOW = "#ffe57a";
+const BLUE = "#2563a8";
 const MUTED = "#686a71";
 
 let fonts: Promise<{ name: string; data: Buffer; weight: 500 | 700; style: "normal" }[]> | null = null;
@@ -47,20 +50,28 @@ interface CalendarPicture {
   circled: string | null;
   /** Jours libres (verts) */
   green?: string[];
+  /** Post-it collé sur le calendrier (ex. « Samedi 26 », « 6 sur 7 peuvent venir ») */
+  note?: { title: string; sub: string } | null;
+}
+
+function Magnet({ left, color }: { left: number; color: string }) {
+  return <div style={{ display: "flex", position: "absolute", top: -14, left, width: 34, height: 34, borderRadius: 999, background: color }} />;
 }
 
 /** Une page de calendrier : les semaines de la période, au plus 5. */
-function Calendar({ start, end, circled, green = [] }: CalendarPicture) {
+function Calendar({ start, end, circled, green = [], note = null }: CalendarPicture) {
   const first = addDays(start, -((weekday(start) + 6) % 7));
   const weeks = Math.min(5, Math.ceil((eachDay(first, end).length) / 7));
   const days = eachDay(first, addDays(first, weeks * 7 - 1));
   const cell = 62;
   return (
-    <div style={{ display: "flex", flexDirection: "column", padding: 26, background: "#fff", borderRadius: 26, border: `3px solid ${INK}` }}>
+    <div style={{ display: "flex", position: "relative", flexDirection: "column", padding: 26, background: "#fff", borderRadius: 10 }}>
+      <Magnet left={36} color={RED} />
+      <Magnet left={cell * 7 + 6 * 6 - 10} color={BLUE} />
       <div style={{ display: "flex", fontSize: 30, fontWeight: 700, marginBottom: 14, textTransform: "capitalize" }}>{formatMonthYear(start)}</div>
-      <div style={{ display: "flex", flexWrap: "wrap", width: cell * 7 + 6 * 6, gap: 6 }}>
+      <div style={{ display: "flex", position: "relative", flexWrap: "wrap", width: cell * 7 + 6 * 6, gap: 6 }}>
         {["L", "M", "M", "J", "V", "S", "D"].map((d, i) => (
-          <div key={i} style={{ display: "flex", width: cell, justifyContent: "center", fontSize: 22, color: i === 6 ? RED : MUTED }}>
+          <div key={i} style={{ display: "flex", width: cell, height: 30, justifyContent: "center", fontSize: 22, color: i === 6 ? RED : MUTED }}>
             {d}
           </div>
         ))}
@@ -87,24 +98,44 @@ function Calendar({ start, end, circled, green = [] }: CalendarPicture) {
               }}
             >
               {String(Number(d.slice(8)))}
-              {d === circled && (
-                <div
-                  style={{
-                    position: "absolute",
-                    left: -12,
-                    top: -10,
-                    width: cell + 24,
-                    height: cell + 20,
-                    borderRadius: 999,
-                    border: `6px solid ${RED}`,
-                    transform: "rotate(-8deg)",
-                  }}
-                />
-              )}
             </div>
           );
         })}
+        {/* Le cercle au feutre, dessiné par-dessus toutes les cases */}
+        {circled && days.includes(circled) && (
+          <div
+            style={{
+              display: "flex",
+              position: "absolute",
+              left: (days.indexOf(circled) % 7) * (cell + 6) - 12,
+              top: 36 + Math.floor(days.indexOf(circled) / 7) * (cell + 6) - 10,
+              width: cell + 24,
+              height: cell + 20,
+              borderRadius: 999,
+              border: `6px solid ${RED}`,
+              transform: "rotate(-8deg)",
+            }}
+          />
+        )}
       </div>
+      {note && (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            position: "absolute",
+            right: -30,
+            bottom: -40,
+            padding: "16px 22px 18px",
+            background: YELLOW,
+            borderRadius: "4px 4px 22px 4px",
+            transform: "rotate(-3deg)",
+          }}
+        >
+          <div style={{ display: "flex", fontSize: 32, fontWeight: 700 }}>{note.title}</div>
+          <div style={{ display: "flex", fontSize: 24, fontWeight: 500, color: "#7a4100" }}>{note.sub}</div>
+        </div>
+      )}
     </div>
   );
 }
@@ -121,12 +152,12 @@ export async function renderCard({ title, line, action, picture }: Card): Promis
   const size = title.length > 34 ? 60 : title.length > 22 ? 70 : 80;
   return new ImageResponse(
     (
-      <div style={{ display: "flex", width: "100%", height: "100%", background: PAPER, color: INK, fontFamily: "Familjen", padding: 56, gap: 48 }}>
+      <div style={{ display: "flex", width: "100%", height: "100%", background: SKY, color: INK, fontFamily: "Familjen", padding: 56, gap: 48 }}>
         <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "space-between" }}>
           <Brand />
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             <div style={{ display: "flex", fontSize: size, fontWeight: 700, lineHeight: 1.02, letterSpacing: -2.5 }}>{title}</div>
-            <div style={{ display: "flex", fontSize: 34, fontWeight: 500, lineHeight: 1.25, color: "#3d3f46" }}>{line}</div>
+            <div style={{ display: "flex", fontSize: 34, fontWeight: 500, lineHeight: 1.25, color: "#2f3138" }}>{line}</div>
           </div>
           <div style={{ display: "flex" }}>
             <div style={{ display: "flex", padding: "14px 26px", borderRadius: 14, background: INK, color: "#fff", fontSize: 30, fontWeight: 700 }}>{action}</div>
@@ -151,7 +182,9 @@ export function calendarPicture(p: CalendarPicture) {
 /** Le tableau d'autocollants des défis : un rang par thème, une case par défi. */
 export function stickerPicture(rows: { color: string; done: number }[]) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: 30, background: "#fff", borderRadius: 26, border: `3px solid ${INK}` }}>
+    <div style={{ display: "flex", position: "relative", flexDirection: "column", gap: 14, padding: 30, background: "#fff", borderRadius: 10 }}>
+      <Magnet left={30} color={RED} />
+      <Magnet left={440} color={BLUE} />
       {rows.slice(0, 7).map((r, i) => (
         <div key={i} style={{ display: "flex", gap: 8 }}>
           <div style={{ display: "flex", width: 10, height: 38, marginRight: 6, borderRadius: 5, background: r.color }} />

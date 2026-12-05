@@ -14,6 +14,8 @@ interface Preset {
   id: PresetId;
   label: string;
   hint: string;
+  icon: string;
+  color: string;
   build: (today: string) => {
     title: string;
     windowStart: string;
@@ -35,6 +37,8 @@ const maxDay = (a: string, b: string) => (a > b ? a : b);
 const PRESETS: Preset[] = [
   {
     id: "noel",
+    icon: "tree",
+    color: "green",
     hint: "24, 25 décembre…",
     label: "Noël",
     build: (today) => {
@@ -52,6 +56,8 @@ const PRESETS: Preset[] = [
   },
   {
     id: "nouvelan",
+    icon: "sparkle",
+    color: "blue",
     hint: "le 31 au soir",
     label: "Nouvel An",
     build: (today) => {
@@ -69,6 +75,8 @@ const PRESETS: Preset[] = [
   },
   {
     id: "repas",
+    icon: "fork",
+    color: "yellow",
     hint: "un midi, le week-end",
     label: "Repas de famille",
     build: (today) => ({
@@ -83,6 +91,8 @@ const PRESETS: Preset[] = [
   },
   {
     id: "anniv",
+    icon: "cake",
+    color: "pink",
     hint: "un soir",
     label: "Anniversaire",
     build: (today) => ({
@@ -97,6 +107,8 @@ const PRESETS: Preset[] = [
   },
   {
     id: "weekend",
+    icon: "home",
+    color: "blue",
     hint: "deux jours",
     label: "Week-end ensemble",
     build: (today) => ({
@@ -111,6 +123,8 @@ const PRESETS: Preset[] = [
   },
   {
     id: "autre",
+    icon: "plus",
+    color: "",
     hint: "à vous de dire",
     label: "Autre",
     build: (today) => ({
@@ -235,8 +249,13 @@ export function CreateEventForm() {
           <div className="option-list">
             {PRESETS.map((p) => (
               <button key={p.id} type="button" className="option-row" onClick={() => choosePreset(p.id)}>
-                <span>{p.label}</span>
-                <span className="hint">{p.hint}</span>
+                <span className={`tile-icon ${p.color}`} aria-hidden>
+                  <Icon name={p.icon} size={26} />
+                </span>
+                <span className="option-text">
+                  <span>{p.label}</span>
+                  <span className="hint">{p.hint}</span>
+                </span>
                 <Icon name="chevron" size={18} />
               </button>
             ))}

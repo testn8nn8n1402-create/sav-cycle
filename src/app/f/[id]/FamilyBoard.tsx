@@ -331,11 +331,11 @@ export function FamilyBoard({ id }: { id: string }) {
           <span className="stat-num">{view.streak}</span>
           <span className="stat-label">{view.streak > 1 ? "jours de suite" : "jour de suite"}</span>
         </div>
-        <div className="stat">
+        <div className="stat done">
           <span className="stat-num">{view.total}</span>
           <span className="stat-label">{view.total > 1 ? "défis réussis" : "défi réussi"}</span>
         </div>
-        <div className="stat">
+        <div className="stat people">
           <span className="stat-num">{members.length}</span>
           <span className="stat-label">dans la famille</span>
         </div>
