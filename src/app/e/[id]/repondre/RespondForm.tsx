@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { Avatar } from "@/components/Avatar";
+import { DateTile } from "@/components/DateTile";
 import { useCallback, useEffect, useState } from "react";
 import { api, meKey, readLocal, takeAdminToken, writeLocal } from "@/lib/client";
 import { platform } from "@/lib/platform";
@@ -215,7 +217,10 @@ export function RespondForm({ id }: { id: string }) {
     return (
       <main className="container narrow">
         <section className="hero simple">
-          <p className="kicker">{view.event.organizerName} vous invite</p>
+          <p className="kicker">
+            <Avatar name={view.event.organizerName} size="sm" />
+            {view.event.organizerName} vous invite
+          </p>
           <h1>{s.title}</h1>
           <p>
             Dites quels jours vous pouvez venir, entre le {formatDayLong(s.windowStart)} et le {formatDayLong(s.windowEnd)}. Ça prend une
@@ -226,10 +231,8 @@ export function RespondForm({ id }: { id: string }) {
           <h2>Qui êtes-vous ?</h2>
           {placeholders.length > 0 && !typing && (
             <>
-              <p className="muted" style={{ margin: 0 }}>
-                Touchez votre prénom :
-              </p>
-              <div className="stack" style={{ gap: 10 }}>
+              <p className="muted">Touchez votre prénom :</p>
+              <div className="name-list">
                 {placeholders.map((p) => (
                   <button
                     key={p.id}
@@ -241,32 +244,45 @@ export function RespondForm({ id }: { id: string }) {
                       setIdentityDone(true);
                     }}
                   >
+                    <Avatar name={p.name} />
                     {p.name}
+                    <span className="go" aria-hidden>
+                      ›
+                    </span>
                   </button>
                 ))}
-                <button type="button" className="ghost" onClick={() => setTyping(true)}>
-                  Je ne suis pas dans la liste
-                </button>
               </div>
+              <button type="button" className="ghost" onClick={() => setTyping(true)}>
+                Je ne suis pas dans la liste
+              </button>
             </>
           )}
           {(placeholders.length === 0 || typing) && (
-            <>
-              <input
-                type="text"
-                placeholder="Votre prénom (ou « Famille Martin »)"
-                value={name}
-                maxLength={40}
-                autoFocus
-                onChange={(e) => {
-                  setName(e.target.value);
-                  setClaimId(null);
-                }}
-              />
-              <button type="button" disabled={!name.trim()} onClick={() => setIdentityDone(true)}>
-                Continuer →
+            <form
+              className="stack"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (name.trim()) setIdentityDone(true);
+              }}
+            >
+              <label className="field">
+                Votre prénom
+                <input
+                  type="text"
+                  placeholder="Ex. Sam, ou « Famille Martin »"
+                  value={name}
+                  maxLength={40}
+                  autoFocus
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    setClaimId(null);
+                  }}
+                />
+              </label>
+              <button type="submit" className="big" disabled={!name.trim()}>
+                Continuer
               </button>
-            </>
+            </form>
           )}
         </div>
       </main>
@@ -283,7 +299,7 @@ export function RespondForm({ id }: { id: string }) {
           <h1>Merci {name} !</h1>
           <p>Vos réponses sont envoyées à {view.event.organizerName}. Vous pouvez fermer cette page.</p>
           <Link href={`/e/${id}`} className="btn big">
-            Voir le jour choisi
+            Voir le meilleur jour
           </Link>
           <button type="button" className="ghost" onClick={() => setSaved(false)}>
             Modifier mes réponses
@@ -296,22 +312,25 @@ export function RespondForm({ id }: { id: string }) {
   return (
     <main className="container narrow">
       <section className="hero simple">
-        <p className="kicker">{forId ? `Vous répondez pour ${name}` : `Bonjour ${name} 👋`}</p>
+        <p className="kicker">
+          <Avatar name={name} size="sm" />
+          {forId ? `Vous répondez pour ${name}` : `Bonjour ${name} 👋`}
+        </p>
         <h1>{s.title}</h1>
         <p>Pour chaque jour, touchez Oui, Peut-être ou Non.</p>
       </section>
 
       {message && <p className={message.ok ? "success" : "error"}>{message.text}</p>}
 
-      <div className="card stack">
-        <div className="row" style={{ justifyContent: "space-between" }}>
-          <h2 style={{ margin: 0 }}>Pouvez-vous venir ?</h2>
+      <section className="stack">
+        <div className="section-head">
+          <h2>Pouvez-vous venir ?</h2>
           <button
             type="button"
             className="small secondary"
             onClick={() => setAnswers((a) => Object.fromEntries(days.map((d) => [d, a[d] ?? "oui"])))}
           >
-            Oui à tous les autres jours
+            Oui partout
           </button>
         </div>
         <div className="day-list">
@@ -319,11 +338,14 @@ export function RespondForm({ id }: { id: string }) {
             const fromCalendar = current?.sources.length ? current.days[d]?.status : null;
             return (
               <div key={d} className={`day-row ${answers[d] ? `a-${answers[d]}` : ""}`}>
-                <div className="day-name">
-                  <strong>{capitalize(formatDayLong(d))}</strong>
-                  {s.idealDates.includes(d) && <span className="hint">🎯 jour souhaité</span>}
-                  {fromCalendar === "busy" && !answers[d] && <span className="hint">📅 occupé dans votre agenda</span>}
-                  {fromCalendar === "partial" && !answers[d] && <span className="hint">📅 un rendez-vous ce jour-là</span>}
+                <div className="day-head">
+                  <DateTile day={d} />
+                  <div className="day-name">
+                    <strong>{capitalize(formatDayLong(d))}</strong>
+                    {s.idealDates.includes(d) && <span className="hint">🎯 le jour souhaité</span>}
+                    {fromCalendar === "busy" && !answers[d] && <span className="hint">📅 occupé dans votre agenda</span>}
+                    {fromCalendar === "partial" && !answers[d] && <span className="hint">📅 un rendez-vous ce jour-là</span>}
+                  </div>
                 </div>
                 <div className="answer-buttons" role="group" aria-label={formatDayShort(d)}>
                   {ANSWERS.map((a) => (
@@ -342,24 +364,22 @@ export function RespondForm({ id }: { id: string }) {
             );
           })}
         </div>
-        <p className="muted small" style={{ margin: 0 }}>
-          {current?.sources.length
-            ? "Les jours sans réponse suivent votre agenda."
-            : "Les jours sans réponse comptent comme « Oui »."}{" "}
-          {answeredCount}/{days.length} jour(s) répondu(s).
-        </p>
-      </div>
+      </section>
 
       <div className="sticky-save">
         <button type="button" className="big" disabled={busy} onClick={save}>
           {busy ? "Envoi…" : "Envoyer mes réponses"}
         </button>
+        <span className="hint">
+          {answeredCount}/{days.length} jours répondus ·{" "}
+          {current?.sources.length ? "les autres suivent votre agenda" : "les jours sans réponse comptent comme « Oui »"}
+        </span>
       </div>
 
       <details className="card more">
-        <summary>📅 Vous avez un agenda sur votre téléphone ? Importez-le (facultatif)</summary>
+        <summary>📅 Importer mon agenda (facultatif)</summary>
         <div className="stack" style={{ marginTop: 12 }}>
-          <p className="muted small" style={{ margin: 0 }}>
+          <p className="muted small">
             Tribu regarde seulement si vous êtes occupé, jamais le contenu de vos rendez-vous.
           </p>
           <div className="tabs">
@@ -442,7 +462,7 @@ export function RespondForm({ id }: { id: string }) {
                 Agendas importés :
               </span>
               {current.sources.map((src) => (
-                <div key={src.id} className="row small">
+                <div key={src.id} className="source-row small">
                   <span>
                     📅 {src.label} · le {new Date(src.syncedAt).toLocaleDateString("fr-FR")}
                   </span>

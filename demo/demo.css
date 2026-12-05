@@ -1,83 +1,96 @@
+/* Bandeau « Démo » : discret, en haut. */
 .demo-bar {
-  background: #1f1640;
+  background: #2a2420;
   color: #fff;
-  font-size: 0.9rem;
-  padding: 0.5rem 1rem;
+  font-size: 0.86rem;
+  padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+  padding-top: max(8px, env(safe-area-inset-top));
 }
 .demo-bar-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem 0.8rem;
-  max-width: 1100px;
+  gap: 8px;
+  max-width: 640px;
   margin: 0 auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.demo-bar-row::-webkit-scrollbar {
+  display: none;
 }
 .demo-bar strong {
-  background: #ffd166;
-  color: #1f1640;
+  flex: none;
+  background: #ffc845;
+  color: #2a2420;
   border-radius: 999px;
-  padding: 0.1rem 0.6rem;
-  font-size: 0.8rem;
+  padding: 2px 10px;
+  font-size: 0.74rem;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 .demo-bar a {
+  flex: none;
   color: #fff;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 999px;
-  padding: 0.2rem 0.7rem;
+  padding: 4px 12px;
+  font-weight: 700;
   white-space: nowrap;
 }
 .demo-bar a:hover {
   background: rgba(255, 255, 255, 0.25);
 }
-.demo-bar-text {
-  opacity: 0.8;
-}
 .demo-bar .demo-bar-more {
+  flex: none;
   margin-left: auto;
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 50%;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
   color: #fff;
-  padding: 0.2rem 0.7rem;
-  font-size: 0.85rem;
-  min-height: 0;
+  font-size: 0.95rem;
   box-shadow: none;
 }
+.demo-bar .demo-bar-more[aria-expanded="true"] {
+  width: auto;
+  padding: 0 12px;
+  border-radius: 999px;
+}
 .demo-bar-info {
-  max-width: 1100px;
-  margin: 0.5rem auto 0.2rem;
+  max-width: 640px;
+  margin: 10px auto 4px;
   line-height: 1.45;
 }
 .demo-bar-info p {
-  margin: 0 0 0.5rem;
-  opacity: 0.9;
+  margin: 0 0 8px;
+  opacity: 0.92;
+}
+.demo-bar-info button.secondary {
+  background: #fff;
+  color: #2a2420;
 }
 .demo-examples {
-  margin-top: 1.5rem;
-}
-.demo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
+  margin-top: 4px;
 }
 .demo-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(20, 12, 40, 0.8);
+  background: rgba(42, 36, 32, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  padding: 1rem;
+  padding: 16px;
 }
 .demo-overlay-box {
   background: #fff;
   border-radius: 20px;
-  padding: 1rem;
+  padding: 16px;
   width: min(360px, 100%);
-  box-sizing: border-box;
   max-height: 95vh;
   overflow: auto;
   text-align: center;
@@ -93,18 +106,8 @@
 }
 .demo-overlay-box p {
   font-size: 0.9rem;
-  color: #555;
+  color: #6e625a;
 }
-
-@media (max-width: 560px) {
-  .demo-bar {
-    font-size: 0.82rem;
-  }
-  .demo-bar-text {
-    display: none;
-  }
-}
-
 .demo-home > main:first-child {
-  padding-bottom: 0.5rem;
+  padding-bottom: 0;
 }

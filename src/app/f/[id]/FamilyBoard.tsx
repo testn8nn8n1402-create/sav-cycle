@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { Avatar, AvatarStack } from "@/components/Avatar";
 import { CopyButton } from "@/components/CopyButton";
 import { api, meKey, readLocal, rememberRecent, takeAdminToken, whatsappLink, writeLocal } from "@/lib/client";
 import { platform } from "@/lib/platform";
@@ -19,16 +20,25 @@ interface Shown {
   title: string;
   how: string;
   time: string | null;
+  packId: string | null;
+}
+
+/** Couleurs du thème, transmises au CSS par des variables. */
+function packStyle(packId: string | null): React.CSSProperties {
+  const p = packId ? getPack(packId) : undefined;
+  const color = p?.color ?? "#D99A00";
+  const soft = p?.soft ?? "#FFF3CC";
+  return { "--pack": color, "--pack-soft": soft } as React.CSSProperties;
 }
 
 function shownChallenge(id: string, ideas: Idea[]): Shown | null {
   if (id.startsWith(IDEA_PREFIX)) {
     const idea = ideas.find((i) => i.id === id.slice(IDEA_PREFIX.length));
     if (!idea) return null;
-    return { id, emoji: "💡", title: idea.text, how: `Proposé par ${idea.from}${idea.to ? ` pour ${idea.to}` : ""}`, time: null };
+    return { id, emoji: "💡", title: idea.text, how: `Proposé par ${idea.from}${idea.to ? ` pour ${idea.to}` : ""}`, time: null, packId: null };
   }
   const c = getFamilyChallenge(id);
-  return c ? { id, emoji: c.emoji, title: c.title, how: c.how, time: c.time } : null;
+  return c ? { id, emoji: c.emoji, title: c.title, how: c.how, time: c.time, packId: c.packId } : null;
 }
 
 function doneLine(c: Completion, today: string): string {
@@ -143,21 +153,25 @@ export function FamilyBoard({ id }: { id: string }) {
     return (
       <main className="container narrow">
         <section className="hero simple">
-          <p className="kicker">Carnet de défis</p>
+          <p className="kicker">🎲 Carnet de défis</p>
           <h1>{board.familyName}</h1>
           <p>Chaque jour, un petit défi à faire en famille. Pour commencer, qui êtes-vous ?</p>
         </section>
         <div className="card stack">
           {members.length > 0 && !typingName && (
             <>
-              <p className="muted" style={{ margin: 0 }}>
-                Touchez votre prénom :
-              </p>
-              {members.map((m) => (
-                <button key={m} type="button" className="name-button" disabled={busy} onClick={() => join(m)}>
-                  {m}
-                </button>
-              ))}
+              <p className="muted">Touchez votre prénom :</p>
+              <div className="name-list">
+                {members.map((m) => (
+                  <button key={m} type="button" className="name-button" disabled={busy} onClick={() => join(m)}>
+                    <Avatar name={m} />
+                    {m}
+                    <span className="go" aria-hidden>
+                      ›
+                    </span>
+                  </button>
+                ))}
+              </div>
               <button type="button" className="ghost" onClick={() => setTypingName(true)}>
                 Je ne suis pas dans la liste
               </button>
@@ -171,7 +185,10 @@ export function FamilyBoard({ id }: { id: string }) {
                 void join(nameInput);
               }}
             >
-              <input type="text" placeholder="Votre prénom" value={nameInput} onChange={(e) => setNameInput(e.target.value)} maxLength={40} autoFocus />
+              <label className="field">
+                Votre prénom
+                <input type="text" placeholder="Ex. Sam" value={nameInput} onChange={(e) => setNameInput(e.target.value)} maxLength={40} autoFocus />
+              </label>
               <button type="submit" className="big" disabled={busy || !nameInput.trim()}>
                 Entrer
               </button>
@@ -199,15 +216,13 @@ export function FamilyBoard({ id }: { id: string }) {
     <div className={`card stack ${isNew ? "highlight" : ""}`}>
       {isNew && <p className="success">Votre carnet est prêt ! 👍</p>}
       <h2>{isNew ? "Maintenant, invitez la famille" : "Inviter la famille"}</h2>
-      <p className="muted" style={{ margin: 0 }}>
-        Tout le monde voit les mêmes défis et peut cocher ceux qu&apos;il a faits. Pas besoin de compte.
-      </p>
+      <p className="muted">Tout le monde voit les mêmes défis et peut cocher ceux qu&apos;il a faits. Pas besoin de compte.</p>
       <a className="btn big whatsapp" href={whatsappLink(inviteText)} target="_blank" rel="noreferrer">
-        Envoyer sur WhatsApp
+        💬 Envoyer sur WhatsApp
       </a>
       <div className="share-box">
-        <code>{link}</code>
-        <CopyButton text={link} label="Copier le lien" />
+        <code>{link.replace(/^https?:\/\//, "")}</code>
+        <CopyButton text={link} label="Copier" />
       </div>
     </div>
   );
@@ -216,7 +231,7 @@ export function FamilyBoard({ id }: { id: string }) {
     marking?.challengeId === challengeId && (
       <div className="marking stack">
         <strong>Qui a participé ?</strong>
-        <div className="row">
+        <div className="chip-row">
           {[...new Set([me, ...members])].map((m) => (
             <button
               key={m}
@@ -254,7 +269,7 @@ export function FamilyBoard({ id }: { id: string }) {
     const done = completions[s.id];
     const isOpen = open === s.id;
     return (
-      <div key={s.id} className={`challenge-row ${done ? "done" : ""}`}>
+      <div key={s.id} className={`challenge-row ${done ? "done" : ""} ${isOpen ? "open" : ""}`}>
         <button type="button" className="challenge-head" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : s.id)}>
           <span className="check" aria-hidden>
             {done ? "✓" : ""}
@@ -273,22 +288,22 @@ export function FamilyBoard({ id }: { id: string }) {
           <div className="challenge-actions stack">
             {done ? (
               <>
-                <p style={{ margin: 0 }}>{s.how}</p>
+                <p>{s.how}</p>
                 <button type="button" className="small ghost" disabled={busy} onClick={() => act({ action: "undo", challengeId: s.id })}>
-                  Ce n&apos;est pas fait finalement (annuler)
+                  Annuler : ce n&apos;est pas fait
                 </button>
               </>
             ) : marking?.challengeId === s.id ? (
               markingPanel(s.id)
             ) : (
               <>
-                {s.time && <span className="muted small">⏱️ {s.time}</span>}
+                {s.time && <span className="muted small">⏱️ Durée : {s.time}</span>}
                 <div className="row">
                   <button type="button" onClick={() => startMarking(s.id)}>
                     ✓ On l&apos;a fait !
                   </button>
                   <a className="btn whatsapp" href={whatsappLink(proposeText(s))} target="_blank" rel="noreferrer">
-                    Proposer à quelqu&apos;un
+                    💬 Proposer
                   </a>
                 </div>
               </>
@@ -299,35 +314,49 @@ export function FamilyBoard({ id }: { id: string }) {
     );
   };
 
+  const todaysPack = todays?.packId ? getPack(todays.packId) : undefined;
+
   return (
     <main className="container narrow">
-      <section className="hero simple">
-        <p className="kicker">Carnet de défis · bonjour {me} 👋</p>
+      <section className="hero simple board-hero">
+        <p className="kicker">🎲 Carnet de défis</p>
         <h1>{board.familyName}</h1>
-        <div className="stats">
-          <div className="stat">
-            <span className="stat-num">🔥 {view.streak}</span>
-            <span className="stat-label">{view.streak > 1 ? "jours de suite" : "jour de suite"}</span>
-          </div>
-          <div className="stat">
-            <span className="stat-num">✅ {view.total}</span>
-            <span className="stat-label">{view.total > 1 ? "défis réussis" : "défi réussi"}</span>
-          </div>
-          <div className="stat">
-            <span className="stat-num">👨‍👩‍👧 {members.length}</span>
-            <span className="stat-label">{members.length > 1 ? "membres" : "membre"}</span>
-          </div>
+        <div className="hello">
+          <AvatarStack names={[me, ...members.filter((m) => m !== me)]} max={5} />
+          <span>Bonjour {me} 👋</span>
         </div>
-        <p style={{ marginTop: 10 }}>{streakLine}</p>
       </section>
+
+      <div className="stats">
+        <div className="stat fire">
+          <span className="stat-num">🔥 {view.streak}</span>
+          <span className="stat-label">{view.streak > 1 ? "jours de suite" : "jour de suite"}</span>
+        </div>
+        <div className="stat">
+          <span className="stat-num">✅ {view.total}</span>
+          <span className="stat-label">{view.total > 1 ? "défis réussis" : "défi réussi"}</span>
+        </div>
+        <div className="stat">
+          <span className="stat-num">👪 {members.length}</span>
+          <span className="stat-label">dans la famille</span>
+        </div>
+      </div>
+      <p className="streak-line">{streakLine}</p>
 
       {error && <p className="error">{error}</p>}
       {cheer && <p className="success cheer">{cheer}</p>}
 
       {isNew && shareCard}
 
-      <div className="card today-card stack">
-        <p className="kicker">Le défi du jour</p>
+      <div className="card today-card stack" style={packStyle(todays?.packId ?? null)}>
+        <div className="today-top">
+          <p className="kicker">☀️ Le défi du jour</p>
+          {todays && (
+            <span className="pack-pill">
+              {todaysPack ? `${todaysPack.emoji} ${todaysPack.name}` : "💡 Idée de la famille"}
+            </span>
+          )}
+        </div>
         {!todays ? (
           <p className="big-note">Bravo, vous avez fait tous les défis de vos thèmes ! Proposez-en de nouveaux plus bas 👇</p>
         ) : (
@@ -339,25 +368,23 @@ export function FamilyBoard({ id }: { id: string }) {
             <p className="today-how">{todays.how}</p>
             {todays.time && <span className="time-chip">⏱️ {todays.time}</span>}
             {todaysDone ? (
-              <>
-                <p className="success" style={{ margin: 0 }}>
-                  ✓ {doneLine(todaysDone, today)}
-                </p>
+              <div className="today-actions">
+                <p className="success">✓ {doneLine(todaysDone, today)}</p>
                 {daily.length > 1 && (
                   <button type="button" className="ghost" onClick={() => setSkip((n) => n + 1)}>
                     Encore envie ? Un autre défi →
                   </button>
                 )}
-              </>
+              </div>
             ) : marking?.challengeId === todays.id ? (
               markingPanel(todays.id)
             ) : (
-              <div className="stack" style={{ gap: 10 }}>
+              <div className="today-actions">
                 <button type="button" className="big" onClick={() => startMarking(todays.id)}>
                   ✓ On l&apos;a fait !
                 </button>
                 <a className="btn big whatsapp" href={whatsappLink(proposeText(todays))} target="_blank" rel="noreferrer">
-                  Le proposer à quelqu&apos;un
+                  💬 Le proposer à quelqu&apos;un
                 </a>
                 {daily.length > 1 && (
                   <button type="button" className="ghost" onClick={() => setSkip((n) => n + 1)}>
@@ -370,7 +397,7 @@ export function FamilyBoard({ id }: { id: string }) {
         )}
       </div>
 
-      <div className="card stack">
+      <div className="card stack" style={packStyle(activePack?.id ?? null)}>
         <h2>Tous nos défis</h2>
         <div className="pack-tabs" role="tablist">
           {board.packIds.map((pid) => {
@@ -381,6 +408,7 @@ export function FamilyBoard({ id }: { id: string }) {
                 key={pid}
                 type="button"
                 role="tab"
+                style={packStyle(pid)}
                 aria-selected={activePack?.id === pid}
                 className={`pack-tab ${activePack?.id === pid ? "on" : ""}`}
                 onClick={() => {
@@ -396,16 +424,17 @@ export function FamilyBoard({ id }: { id: string }) {
         </div>
         {activePack && (
           <>
-            <div className="progress" aria-label={`${packDone(activePack.id)} défis faits sur 10`}>
-              <div style={{ width: `${packDone(activePack.id) * 10}%` }} />
+            <div className="pack-progress">
+              <div className="progress" aria-hidden>
+                <div style={{ width: `${packDone(activePack.id) * 10}%` }} />
+              </div>
+              <span className="progress-num">{packDone(activePack.id)}/10</span>
             </div>
-            <p className="muted small" style={{ margin: 0 }}>
-              {packDone(activePack.id) === 10
-                ? `🏆 Thème « ${activePack.name} » terminé, bravo la famille !`
-                : `${packDone(activePack.id)} sur 10 · ${activePack.tagline}`}
+            <p className="muted small">
+              {packDone(activePack.id) === 10 ? `🏆 Thème terminé, bravo la famille !` : activePack.tagline}
             </p>
             <div className="challenge-list">
-              {activePack.challenges.map((c) => challengeRow({ id: c.id, emoji: c.emoji, title: c.title, how: c.how, time: c.time }))}
+              {activePack.challenges.map((c) => challengeRow({ id: c.id, emoji: c.emoji, title: c.title, how: c.how, time: c.time, packId: c.packId }))}
             </div>
           </>
         )}
@@ -413,8 +442,8 @@ export function FamilyBoard({ id }: { id: string }) {
 
       <div className="card stack">
         <h2>💡 Les défis proposés par la famille</h2>
-        {ideas.length === 0 && <p className="muted" style={{ margin: 0 }}>Pas encore de proposition. Soyez le premier !</p>}
-        <div className="challenge-list">{ideas.map((i) => challengeRow(shownChallenge(IDEA_PREFIX + i.id, ideas)!))}</div>
+        {ideas.length === 0 && <p className="muted">Pas encore de proposition. Lancez la première !</p>}
+        {ideas.length > 0 && <div className="challenge-list">{ideas.map((i) => challengeRow(shownChallenge(IDEA_PREFIX + i.id, ideas)!))}</div>}
         <form
           className="stack propose"
           onSubmit={async (e) => {
@@ -460,8 +489,9 @@ export function FamilyBoard({ id }: { id: string }) {
             {view.leaderboard.slice(0, 10).map((l, i) => (
               <li key={l.name}>
                 <span className="medal" aria-hidden>
-                  {MEDALS[i] ?? `${i + 1}.`}
+                  {MEDALS[i] ?? `${i + 1}`}
                 </span>
+                <Avatar name={l.name} size="sm" />
                 <span className="lb-name">{l.name}</span>
                 <span className="lb-count">
                   {l.count} défi{l.count > 1 ? "s" : ""}
@@ -490,7 +520,7 @@ export function FamilyBoard({ id }: { id: string }) {
           {view.isAdmin && (
             <>
               <strong>Thèmes du carnet</strong>
-              <div className="row">
+              <div className="chip-row">
                 {PACKS.map((p) => {
                   const on = board.packIds.includes(p.id);
                   return (
@@ -513,7 +543,7 @@ export function FamilyBoard({ id }: { id: string }) {
                 <>
                   <strong>Supprimer une proposition</strong>
                   {ideas.map((i) => (
-                    <div key={i.id} className="row" style={{ justifyContent: "space-between" }}>
+                    <div key={i.id} className="idea-admin">
                       <span className="small">
                         {i.text} <span className="muted">({i.from})</span>
                       </span>
@@ -528,7 +558,7 @@ export function FamilyBoard({ id }: { id: string }) {
                 <>
                   <strong>Votre lien de créateur (à garder pour vous)</strong>
                   <div className="share-box">
-                    <code>{`${link}?admin=${adminToken}`}</code>
+                    <code>{`${link}?admin=${adminToken}`.replace(/^https?:\/\//, "")}</code>
                     <CopyButton text={`${link}?admin=${adminToken}`} />
                   </div>
                 </>

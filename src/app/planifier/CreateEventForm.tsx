@@ -137,6 +137,8 @@ interface Invitee {
 
 type Step = 1 | 2 | 3;
 
+const STEP_LABELS = ["Quoi ?", "Quand ?", "Qui ?"];
+
 export function CreateEventForm() {
   const router = useRouter();
   const today = useMemo(() => todayIn("Europe/Paris"), []);
@@ -215,11 +217,18 @@ export function CreateEventForm() {
 
   return (
     <form onSubmit={submit} className="stack">
-      <div className="stepper" aria-label={`Étape ${step} sur 3`}>
-        {[1, 2, 3].map((n) => (
-          <span key={n} className={n <= step ? "on" : ""} />
-        ))}
-      </div>
+      <ol className="stepper" aria-label={`Étape ${step} sur 3`}>
+        {STEP_LABELS.map((label, i) => {
+          const n = i + 1;
+          const state = n < step ? "done" : n === step ? "on" : "";
+          return (
+            <li key={label} className={state} aria-current={n === step ? "step" : undefined}>
+              <span className="num">{n < step ? "✓" : n}</span>
+              <span className="label">{label}</span>
+            </li>
+          );
+        })}
+      </ol>
 
       {step === 1 && (
         <div className="card stack">
@@ -255,6 +264,10 @@ export function CreateEventForm() {
           </div>
           {validWindow ? (
             <p className="summary">
+              <span aria-hidden style={{ fontSize: "1.4rem" }}>
+                🗓️
+              </span>
+              <span>
               Entre le <strong>{formatDayLong(windowStart)}</strong> et le <strong>{formatDayLong(windowEnd)}</strong>
               {ideal.length > 0 && (
                 <>
@@ -262,6 +275,7 @@ export function CreateEventForm() {
                 </>
               )}
               .
+              </span>
             </p>
           ) : (
             <p className="error">La date de fin doit être après la date de début (3 mois au maximum).</p>
@@ -293,7 +307,7 @@ export function CreateEventForm() {
               </div>
               {validWindow && (
                 <div className="stack" style={{ gap: 6 }}>
-                  <span style={{ fontWeight: 600 }}>Le jour idéal pour vous (touchez pour mettre une étoile ⭐)</span>
+                  <span style={{ fontWeight: 700, color: "var(--ink-soft)" }}>Le jour idéal pour vous (touchez pour mettre une étoile ⭐)</span>
                   <DayGrid
                     start={windowStart}
                     end={windowEnd}
@@ -330,10 +344,10 @@ export function CreateEventForm() {
           </label>
 
           <div className="stack" style={{ gap: 8 }}>
-            <span style={{ fontWeight: 600 }}>Les invités (une personne ou un couple par ligne)</span>
+            <span style={{ fontWeight: 700, color: "var(--ink-soft)" }}>Les invités (une personne ou un couple par ligne)</span>
             <p className="muted small" style={{ margin: 0 }}>
-              Touchez l&apos;étoile pour les personnes sans qui on ne fait pas la fête (les grands-parents, par exemple). Vous pourrez
-              en ajouter plus tard, et chacun peut aussi s&apos;ajouter avec le lien.
+              ⭐ = la fête ne se fait pas sans cette personne (les grands-parents, par exemple). Vous pourrez ajouter du monde plus
+              tard, et chacun peut aussi s&apos;ajouter avec le lien.
             </p>
             {invitees.map((inv, i) => (
               <div key={i} className="invitee">
@@ -355,11 +369,9 @@ export function CreateEventForm() {
                 </button>
               </div>
             ))}
-            <div>
-              <button type="button" className="ghost" onClick={() => setInvitees((l) => [...l, { name: "", star: false }])}>
-                + Ajouter une ligne
-              </button>
-            </div>
+            <button type="button" className="ghost" onClick={() => setInvitees((l) => [...l, { name: "", star: false }])}>
+              + Ajouter une personne
+            </button>
           </div>
 
           {error && <p className="error">{error}</p>}

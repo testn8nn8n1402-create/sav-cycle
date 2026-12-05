@@ -9,39 +9,45 @@ export default function DefisPage() {
     <main className="container narrow">
       <section className="hero simple">
         <h1>Des défis à faire en famille</h1>
-        <p>
-          Chaque jour, un petit défi tout simple à faire ensemble. Toute la famille coche ce qu&apos;elle a fait, et on essaie de
-          garder la série le plus longtemps possible 🔥
-        </p>
+        <p>Chaque jour, un petit défi tout simple à faire ensemble. Toute la famille coche ce qu&apos;elle a fait, et on garde la série 🔥</p>
       </section>
 
       <FamilyStart />
 
-      <section className="stack" style={{ marginTop: 8 }}>
-        <h2>Les {PACKS.length} thèmes (10 défis chacun)</h2>
-        {PACKS.map((p) => (
-          <details key={p.id} className="card more pack-preview">
-            <summary>
-              <span aria-hidden>{p.emoji}</span> <strong>{p.name}</strong>
-              <span className="muted"> · {p.tagline}</span>
-              <span className="see">Voir les 10 défis</span>
-            </summary>
-            <ol className="pack-list">
-              {p.challenges.map((c) => (
-                <li key={c.id}>
-                  <strong>
-                    {c.emoji} {c.title}
-                  </strong>{" "}
-                  <span className="muted">{c.how}</span>
-                </li>
-              ))}
-            </ol>
-          </details>
-        ))}
+      <section className="stack" style={{ marginBottom: 16 }}>
+        <h2>Les {PACKS.length} thèmes, 10 défis chacun</h2>
+        <div className="pack-grid">
+          {PACKS.map((p) => (
+            <details key={p.id} className="more pack-preview" style={{ "--pack-soft": p.soft } as React.CSSProperties}>
+              <summary>
+                <span className="pack-icon" aria-hidden>
+                  {p.emoji}
+                </span>
+                <span className="pack-name">
+                  <strong>{p.name}</strong>
+                  <small>{p.tagline}</small>
+                </span>
+              </summary>
+              <ol className="pack-list">
+                {p.challenges.map((c) => (
+                  <li key={c.id}>
+                    <span className="pl-emoji" aria-hidden>
+                      {c.emoji}
+                    </span>
+                    <span className="pl-text">
+                      <strong>{c.title}</strong>
+                      <span className="muted small">{c.how}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ))}
+        </div>
       </section>
 
-      <Link href="/grands-defis" className="big-choice" style={{ marginTop: 12 }}>
-        <span className="big-emoji" aria-hidden>
+      <Link href="/grands-defis" className="big-choice">
+        <span className="big-emoji rose" aria-hidden>
           🗓️
         </span>
         <span className="big-text">

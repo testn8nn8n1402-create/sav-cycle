@@ -10,7 +10,7 @@ const HREF: Record<RecentItem["kind"], (id: string) => string> = {
   famille: (id) => `/f/${id}`,
 };
 
-const ICON: Record<RecentItem["kind"], string> = { event: "📅", defi: "🎬", famille: "🎲" };
+const ICON: Record<RecentItem["kind"], string> = { event: "📅", defi: "🗓️", famille: "🎲" };
 
 /** « Pour reprendre là où vous en étiez » : ce qui a été ouvert sur cet appareil. */
 export function RecentList() {
@@ -19,13 +19,15 @@ export function RecentList() {
   if (items.length === 0) return null;
   return (
     <section className="card stack">
-      <h2>Vos derniers événements</h2>
+      <h2>Pour reprendre</h2>
       <div className="stack" style={{ gap: 8 }}>
         {items.map((r) => (
           <Link key={`${r.kind}-${r.id}`} href={HREF[r.kind](r.id)} className="list-link">
             <span aria-hidden>{ICON[r.kind]}</span>
             <span>{r.title}</span>
-            <span aria-hidden className="chev">›</span>
+            <span aria-hidden className="chev">
+              ›
+            </span>
           </Link>
         ))}
       </div>

@@ -42,7 +42,12 @@ export function FamilyStart() {
 
   return (
     <form onSubmit={submit} className="card highlight stack">
-      <h2>Créer le carnet de défis de ma famille</h2>
+      <div className="section-head" style={{ justifyContent: "flex-start" }}>
+        <span className="card-icon" aria-hidden>
+          ✏️
+        </span>
+        <h2>Créer le carnet de ma famille</h2>
+      </div>
       <div className="grid2">
         <label className="field">
           Votre prénom
@@ -55,7 +60,7 @@ export function FamilyStart() {
       </div>
       <details className="more">
         <summary>Choisir les thèmes ({packs.length} sur {PACKS.length})</summary>
-        <div className="row" style={{ marginTop: 10 }}>
+        <div className="chip-row" style={{ marginTop: 8 }}>
           {PACKS.map((p) => (
             <button
               key={p.id}

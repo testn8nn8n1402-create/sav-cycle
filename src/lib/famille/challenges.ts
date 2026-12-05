@@ -14,17 +14,33 @@ export interface Pack {
   emoji: string;
   name: string;
   tagline: string;
+  /** Couleur du thème (bordures, barre de progression) et sa version très claire (fonds). */
+  color: string;
+  soft: string;
   challenges: FamilyChallenge[];
 }
+
+const COLORS: Record<string, [color: string, soft: string]> = {
+  noel: ["#D9483B", "#FDE7E3"],
+  anciens: ["#B5651D", "#FCEBD9"],
+  "sans-ecrans": ["#2F7D6D", "#DFF2EC"],
+  "a-distance": ["#2F6FB0", "#E1ECF8"],
+  "fous-rires": ["#D99A00", "#FFF3CC"],
+  coeur: ["#C2457A", "#FBE3EE"],
+  dehors: ["#4C8C2B", "#E6F3DA"],
+};
 
 type Raw = [emoji: string, title: string, how: string, time: string];
 
 function pack(id: string, emoji: string, name: string, tagline: string, raw: Raw[]): Pack {
+  const [color, soft] = COLORS[id] ?? ["#C8462B", "#FDE9E1"];
   return {
     id,
     emoji,
     name,
     tagline,
+    color,
+    soft,
     challenges: raw.map(([e, title, how, time], i) => ({ id: `${id}-${i + 1}`, packId: id, emoji: e, title, how, time })),
   };
 }

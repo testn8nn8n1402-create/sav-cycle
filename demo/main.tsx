@@ -10,6 +10,8 @@ import { ChallengeDashboard } from "../src/app/d/[id]/ChallengeDashboard";
 import { ParticipateForm } from "../src/app/d/[id]/participer/ParticipateForm";
 import GrandsDefisPage from "../src/app/grands-defis/page";
 import { FamilyBoard } from "../src/app/f/[id]/FamilyBoard";
+import { BottomNav } from "../src/components/BottomNav";
+import { SiteHeader } from "../src/components/SiteHeader";
 import { handleApi } from "./api";
 import { getLocation, pathname, subscribe } from "./router";
 import { isSeeded, markSeeded, resetDemo } from "./store";
@@ -42,7 +44,6 @@ function DemoBar({ links }: { links: DemoLinks | null }) {
     <div className="demo-bar">
       <div className="demo-bar-row">
         <strong>Démo</strong>
-        <span className="demo-bar-text">Exemples :</span>
         {links && (
           <>
             <Link href={links.noel}>🎄 Noël</Link>
@@ -50,7 +51,7 @@ function DemoBar({ links }: { links: DemoLinks | null }) {
           </>
         )}
         <button type="button" className="demo-bar-more" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-          {open ? "Fermer" : "À savoir"}
+          {open ? "Fermer" : "ⓘ"}
         </button>
       </div>
       {open && (
@@ -101,31 +102,23 @@ function App() {
 
   return (
     <>
-      <header className="topbar">
-        <Link href="/" className="brand">
-          🫶 <span>Tribu</span>
-        </Link>
-        <nav className="topnav">
-          <Link href="/planifier">Trouver un jour</Link>
-          <Link href="/defis">Défis en famille</Link>
-        </nav>
-      </header>
       <DemoBar links={links} />
+      <SiteHeader />
       {ready ? (
         <div key={location.split("?")[0]} className={path === "/" ? "demo-home" : undefined}>
           <Page path={path} />
           {path === "/" && links && (
             <main className="container narrow" style={{ paddingTop: 0 }}>
               <section className="card stack demo-examples">
-                <h2>👀 Les exemples de la démo</h2>
+                <h2>👀 Exemples à essayer</h2>
                 <Link href={links.noel} className="list-link">
                   <span aria-hidden>🎄</span>
-                  <span>Noël 2026 chez Mamie : 7 invités, le meilleur jour et les solutions</span>
+                  <span>Noël chez Mamie : 7 invités et le meilleur jour</span>
                   <span aria-hidden className="chev">›</span>
                 </Link>
                 <Link href={links.famille} className="list-link">
                   <span aria-hidden>🎲</span>
-                  <span>Les défis de la famille Martin : défi du jour, série de 3 jours</span>
+                  <span>Les défis de la famille Martin</span>
                   <span aria-hidden className="chev">›</span>
                 </Link>
                 <Link href={links.yesWeek} className="list-link">
@@ -147,7 +140,8 @@ function App() {
           <p className="muted">Préparation de la démo…</p>
         </main>
       )}
-      <footer className="site">Tribu · fait pour les familles et les bandes de potes</footer>
+      <footer className="site">Tribu · fait avec ❤️ pour les familles</footer>
+      <BottomNav />
     </>
   );
 }
