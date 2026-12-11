@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESQUIVE · jeu de LIVE TikTok</title>
+<meta name="claude:search" content="Jeu interactif pour LIVE TikTok vertical : chaque commentaire des spectateurs devient une boule de neige lancée sur la tête de l'hôte, qui esquive en bougeant la tête devant sa webcam. Démo jouable à la souris ou au doigt avec un public simulé, décor de nuit d'hiver, classement des lanceurs, bouclier rempli par les likes. Genre : jeu d'esquive, crowd control, jeu de stream.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04102a;--deep:#0b1f4b;--ink:#eaf6ff;--ice:#bfe9ff;--red:#ff5470;--gold:#ffd34d;--cyan:#4fd8ff;--line:rgba(191,233,255,.22)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#123272 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 Nunito,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center;gap:28px;padding:0}
+#stage{display:block;height:min(100vh,177.78vw);aspect-ratio:9/16;background:#061232;touch-action:none;cursor:crosshair}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:#13306a;font-weight:800;cursor:pointer}
+button:hover{background:#1b3f86}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+button.on{background:var(--cyan);color:#04102a;border-color:var(--cyan)}
+button.big{min-height:56px;font-size:19px;padding:12px 22px;border-radius:16px}
+button.hot{background:var(--red);border-color:var(--red);color:#fff}
+select,input[type=number]{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0b1f4b;padding:6px 10px}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+h1,h2{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;margin:0;line-height:1.05}
+#panel{position:fixed;top:0;right:0;width:min(380px,100vw);height:100%;overflow:auto;background:rgba(6,16,42,.96);border-left:1px solid var(--line);padding:18px 18px 28px;display:none;z-index:5}
+#panel.open{display:block}
+#panel h2{font-size:24px;margin:18px 0 8px;color:var(--ice)}
+#panel p{margin:4px 0;font-size:14px;color:#b9cbe6}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.row>button{flex:1 1 auto}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin:10px 0;font-size:15px}
+.field input[type=range]{grid-column:1/-1}
+.status{font-size:14px;line-height:1.45;background:#0b1f4b;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.status b{color:var(--ice)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#56688a;margin-right:6px}
+.dot.connected{background:#3ee08f}.dot.connecting{background:var(--gold)}.dot.error{background:var(--red)}
+kbd{font:700 13px/1 Nunito,sans-serif;background:#13306a;border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+#gear{position:fixed;top:12px;left:12px;z-index:4;transition:opacity .4s}
+body.idle-ui #gear{opacity:0;pointer-events:none}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:rgba(3,10,28,.78);z-index:6;padding:20px}
+#start .card{max-width:520px;text-align:center;background:var(--deep);border:1px solid var(--line);border-radius:24px;padding:28px 26px}
+#start h1{font-size:64px}
+#start p{font-size:17px;color:#cfe0f5;margin:12px 0}
+#start .row{justify-content:center;margin-top:18px}
+#start .note{font-size:14px;color:#9fb3d3}
+#start .err{color:var(--red);font-weight:800}
+#about{display:none}
+/* Démo hébergée : le panneau devient une colonne fixe à côté du jeu. */
+body.demo #wrap{padding:16px;align-items:stretch}
+body.demo #stage{height:calc(100vh - 32px);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+body.demo #panel{position:static;display:block;height:auto;max-height:calc(100vh - 32px);width:400px;border:1px solid var(--line);border-radius:22px;background:rgba(6,16,42,.9)}
+body.demo #about{display:block}
+body.demo #gear{display:none}
+#about h1{font-size:46px}
+#about .lead{font-size:17px;color:#dbe8f8;margin:8px 0 4px}
+@media (max-width:900px){
+  body.demo{overflow:auto}
+  body.demo #wrap{flex-direction:column;align-items:center;height:auto;padding:10px}
+  body.demo #stage{height:auto;width:min(100%,calc((100vh - 20px)*.5625))}
+  body.demo #panel{width:100%;max-width:560px;max-height:none}
+}
+@media (prefers-reduced-motion:reduce){#gear{transition:none}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="stage" width="1080" height="1920" aria-label="Zone de jeu ESQUIVE"></canvas>
+  <aside id="panel" aria-label="Panneau de l'hôte">
+    <section id="about">
+      <h1>ESQUIVE</h1>
+      <p class="lead">Chaque commentaire du LIVE devient une boule de neige qui porte le pseudo de son auteur et vise la tête de l’hôte. L’hôte esquive en bougeant la tête devant sa webcam.</p>
+      <p>Dans cette démo, la souris ou le doigt remplace la webcam et un public simulé commente. Sur le stream, ta propre tête sert de manette.</p>
+    </section>
+
+    <h2>Statut</h2>
+    <div class="status" id="status"></div>
+
+    <h2>Partie</h2>
+    <div class="row">
+      <button id="b-toggle">Démarrer / Pause</button>
+      <button id="b-next">Manche suivante</button>
+    </div>
+    <div class="row">
+      <button id="b-mute">Son : activé</button>
+      <button id="b-reset">Remettre le classement à zéro</button>
+    </div>
+
+    <h2>Spectateurs</h2>
+    <div class="row" id="sources">
+      <button data-source="bridge">Mon LIVE</button>
+      <button data-source="tikfinity">TikFinity</button>
+      <button data-source="sim">Simulation</button>
+      <button data-source="none">Aucun</button>
+    </div>
+    <div class="field">
+      <label for="sim">Public simulé</label><output id="sim-out"></output>
+      <input id="sim" type="range" min="0" max="400" step="10">
+    </div>
+
+    <h2>Tester un événement</h2>
+    <div class="row">
+      <button data-test="chat">Commentaire</button>
+      <button data-test="like">100 likes</button>
+      <button data-test="follow">Abonnement</button>
+      <button data-test="share">Partage</button>
+    </div>
+    <div class="row">
+      <button data-test="g1">Cadeau 1</button>
+      <button data-test="g10">Cadeau 10</button>
+      <button data-test="g100">Cadeau 100</button>
+      <button data-test="g500">Cadeau 500</button>
+    </div>
+
+    <h2>Contrôle de l'hôte</h2>
+    <div class="row" id="controls">
+      <button data-control="camera">Webcam</button>
+      <button data-control="pointer">Souris / doigt</button>
+    </div>
+    <div class="field cam-only">
+      <label for="zoom">Zoom caméra</label><output id="zoom-out"></output>
+      <input id="zoom" type="range" min="0.4" max="1" step="0.02">
+    </div>
+    <div class="field cam-only">
+      <label for="offset">Position verticale</label><output id="offset-out"></output>
+      <input id="offset" type="range" min="-500" max="400" step="10">
+    </div>
+
+    <h2>Réglages</h2>
+    <div class="field"><label for="duration">Durée d'une manche (s)</label><input id="duration" type="number" min="20" max="180" step="5"></div>
+    <div class="field"><label for="hp">Vies de l'hôte</label><input id="hp" type="number" min="1" max="10"></div>
+    <div class="field"><label for="likes">Likes pour un bouclier</label><input id="likes" type="number" min="20" max="10000" step="10"></div>
+    <div class="field">
+      <label for="namesrc">Nom affiché</label>
+      <select id="namesrc"><option value="nickname">Pseudo</option><option value="handle">@identifiant</option></select>
+    </div>
+    <div class="field"><label for="hide">Masquer les noms</label><input id="hide" type="checkbox"></div>
+    <div class="field"><label for="auto">Enchaîner les manches seul</label><input id="auto" type="checkbox"></div>
+
+    <h2>Raccourcis</h2>
+    <p><kbd>Espace</kbd> démarrer / pause · <kbd>N</kbd> manche suivante · <kbd>M</kbd> son · <kbd>H</kbd> panneau · <kbd>D</kbd> zone de touche · <kbd>F</kbd> plein écran · <kbd>Maj</kbd>+<kbd>R</kbd> classement à zéro · flèches : bouger la tête en mode souris</p>
+  </aside>
+</div>
+
+<button id="gear" aria-controls="panel">Réglages (H)</button>
+
+<div id="start">
+  <div class="card">
+    <h1>ESQUIVE</h1>
+    <p>Ton public lance des boules de neige en commentant. Toi, tu esquives avec ta tête.</p>
+    <div class="row">
+      <button class="big hot" id="go-camera">Démarrer avec la webcam</button>
+      <button class="big" id="go-pointer">Jouer à la souris</button>
+    </div>
+    <p class="note" id="start-note">Reste assis : pencher la tête d’un côté ou se baisser suffit pour esquiver.</p>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
