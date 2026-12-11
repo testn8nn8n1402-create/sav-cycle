@@ -1,0 +1,18 @@
+{
+  "name": "la-banquise-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LA BANQUISE : jeu de LIVE TikTok où chaque spectateur devient un pingouin qu'il garde au chaud en tapant l'écran.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "tiktok-live-connector": "^2.5.0",
+    "ws": "^8.18.0"
+  }
+}

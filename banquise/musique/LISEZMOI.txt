@@ -1,0 +1,11 @@
+Dossier musique de LA BANQUISE
+
+Le mode « Mes fichiers » lit en boucle (ordre aléatoire) les fichiers audio
+posés ici : .mp3, .ogg, .wav, .m4a, .aac, .flac, .opus.
+
+Mets-y uniquement des morceaux dont la licence couvre la diffusion en LIVE sur TikTok
+(ta propre musique, ou une bibliothèque dont la licence le précise noir sur blanc).
+
+Les tubes du moment (classements, sons viraux TikTok) ne sont PAS autorisés en LIVE :
+TikTok coupe le son ou arrête le LIVE, et des récidives peuvent suspendre l'accès au LIVE.
+Sans fichier ici, le jeu joue sa propre musique originale, sans droits d'auteur.

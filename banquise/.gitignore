@@ -1,0 +1,4 @@
+node_modules/
+musique/*
+!musique/LISEZMOI.txt
+pseudo.txt

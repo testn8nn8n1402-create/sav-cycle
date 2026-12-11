@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA BANQUISE · jeu de LIVE TikTok</title>
+<meta name="claude:search" content="Jeu de LIVE TikTok vertical où chaque spectateur qui entre devient un pingouin portant sa photo sur une banquise. Taper l'écran (liker) réchauffe son pingouin et ses voisins ; la nuit polaire fait geler ceux qui ont froid, et les autres peuvent les sauver. Démo jouable avec une foule simulée, fissures à retenir en tapant, musique originale générée. Genre : jeu de foule coopératif, survie, jeu de stream.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04102a;--deep:#0b1f4b;--ink:#eaf6ff;--ice:#bfe9ff;--red:#ff5470;--gold:#ffd34d;--warm:#ffb35c;--line:rgba(191,233,255,.22)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#123272 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 Nunito,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center;gap:28px}
+#stage{display:block;height:min(100vh,177.78vw);aspect-ratio:9/16;background:#061232;touch-action:manipulation}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:#13306a;font-weight:800;cursor:pointer}
+button:hover{background:#1b3f86}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+button.on{background:var(--warm);color:#1d1205;border-color:var(--warm)}
+button.big{min-height:56px;font-size:19px;padding:12px 22px;border-radius:16px}
+button.hot{background:var(--warm);border-color:var(--warm);color:#1d1205}
+select,input[type=number]{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0b1f4b;padding:6px 10px}
+input[type=range]{width:100%;accent-color:var(--warm)}
+h1,h2{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;margin:0;line-height:1.05}
+#panel{position:fixed;top:0;right:0;width:min(390px,100vw);height:100%;overflow:auto;background:rgba(6,16,42,.96);border-left:1px solid var(--line);padding:18px 18px 28px;display:none;z-index:5}
+#panel.open{display:block}
+#panel h2{font-size:24px;margin:18px 0 8px;color:var(--ice)}
+#panel p{margin:4px 0;font-size:14px;color:#b9cbe6}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.row>button{flex:1 1 auto}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin:10px 0;font-size:15px}
+.field input[type=range]{grid-column:1/-1}
+.status{font-size:14px;line-height:1.45;background:#0b1f4b;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.status b{color:var(--ice)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#56688a;margin-right:6px}
+.dot.connected{background:#3ee08f}.dot.connecting{background:var(--gold)}.dot.error{background:var(--red)}
+.warn{font-size:14px;line-height:1.45;border-left:4px solid var(--warm);padding:6px 10px;background:rgba(255,179,92,.08);border-radius:0 10px 10px 0}
+kbd{font:700 13px/1 Nunito,sans-serif;background:#13306a;border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+#gear{position:fixed;top:12px;left:12px;z-index:4;transition:opacity .4s}
+body.idle-ui #gear{opacity:0;pointer-events:none}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:rgba(3,10,28,.78);z-index:6;padding:20px}
+#start .card{max-width:520px;text-align:center;background:var(--deep);border:1px solid var(--line);border-radius:24px;padding:28px 26px}
+#start h1{font-size:60px}
+#start p{font-size:17px;color:#cfe0f5;margin:12px 0}
+#start .row{justify-content:center;margin-top:18px}
+#about{display:none}
+body.demo #wrap{padding:16px;align-items:stretch}
+body.demo #stage{height:calc(100vh - 32px);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45);cursor:pointer}
+body.demo #panel{position:static;display:block;height:auto;max-height:calc(100vh - 32px);width:410px;border:1px solid var(--line);border-radius:22px;background:rgba(6,16,42,.9)}
+body.demo #about{display:block}
+body.demo #gear{display:none}
+#about h1{font-size:44px}
+#about .lead{font-size:17px;color:#dbe8f8;margin:8px 0 4px}
+@media (max-width:900px){
+  body.demo{overflow:auto}
+  body.demo #wrap{flex-direction:column;align-items:center;height:auto;padding:10px}
+  body.demo #stage{height:auto;width:min(100%,calc((100vh - 20px)*.5625))}
+  body.demo #panel{width:100%;max-width:560px;max-height:none}
+}
+@media (prefers-reduced-motion:reduce){#gear{transition:none}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="stage" width="1080" height="1920" aria-label="La banquise et ses pingouins"></canvas>
+  <aside id="panel" aria-label="Panneau de l'hôte">
+    <section id="about">
+      <h1>LA BANQUISE</h1>
+      <p class="lead">Chaque spectateur qui entre dans le LIVE devient un pingouin avec sa photo. Taper l’écran le réchauffe, lui et ses voisins. Quand la nuit polaire tombe, ceux qui ont froid gèlent, et les autres peuvent les sauver.</p>
+      <p><b>Dans cette démo, tape sur le jeu</b> : chaque tap compte comme des likes pour ton pingouin, marqué « Toi ». Une foule simulée joue autour.</p>
+    </section>
+
+    <h2>Statut</h2>
+    <div class="status" id="status"></div>
+
+    <h2>Partie</h2>
+    <div class="row">
+      <button id="b-skip">Passer au jour / à la nuit</button>
+      <button id="b-clear">Vider la banquise</button>
+    </div>
+
+    <h2>Spectateurs</h2>
+    <div class="row">
+      <button data-source="bridge">Mon LIVE</button>
+      <button data-source="tikfinity">TikFinity</button>
+      <button data-source="sim">Simulation</button>
+      <button data-source="none">Aucun</button>
+    </div>
+    <div class="field">
+      <label for="sim">Foule simulée</label><output id="sim-out"></output>
+      <input id="sim" type="range" min="0" max="400" step="10">
+    </div>
+
+    <h2>Musique</h2>
+    <div class="row">
+      <button data-music="gen">Originale</button>
+      <button data-music="files">Mes fichiers</button>
+      <button data-music="off">Coupée</button>
+    </div>
+    <div class="field">
+      <label for="vol">Volume</label><output id="vol-out"></output>
+      <input id="vol" type="range" min="0" max="1" step="0.05">
+    </div>
+    <div class="field"><label for="sfx">Bruitages</label><input id="sfx" type="checkbox"></div>
+    <p class="warn">« Originale » est composée en direct par le jeu : aucun droit d’auteur. « Mes fichiers » lit le dossier <code>musique/</code> en boucle : mets-y seulement des morceaux dont la licence couvre le LIVE. Avec des tubes du moment, TikTok coupe le son ou le LIVE.</p>
+
+    <h2>Tester un événement</h2>
+    <div class="row">
+      <button data-test="join">Arrivée</button>
+      <button data-test="like">15 likes</button>
+      <button data-test="follow">Abonnement</button>
+      <button data-test="share">Partage</button>
+    </div>
+    <div class="row">
+      <button data-test="g1">Cadeau 1</button>
+      <button data-test="g100">Cadeau 100</button>
+      <button data-test="g500">Cadeau 500</button>
+    </div>
+
+    <h2>Réglages</h2>
+    <div class="field"><label for="day">Durée du jour (s)</label><input id="day" type="number" min="15" max="120" step="5"></div>
+    <div class="field"><label for="night">Durée de la nuit (s)</label><input id="night" type="number" min="30" max="240" step="5"></div>
+    <div class="field"><label for="photos">Photos de profil</label><input id="photos" type="checkbox"></div>
+    <div class="field">
+      <label for="namesrc">Nom affiché</label>
+      <select id="namesrc"><option value="nickname">Pseudo</option><option value="handle">@identifiant</option></select>
+    </div>
+    <div class="field"><label for="hide">Masquer les noms</label><input id="hide" type="checkbox"></div>
+
+    <h2>Raccourcis</h2>
+    <p><kbd>H</kbd> panneau · <kbd>N</kbd> passer au jour / à la nuit · <kbd>M</kbd> musique · <kbd>F</kbd> plein écran</p>
+  </aside>
+</div>
+
+<button id="gear" aria-controls="panel">Réglages (H)</button>
+
+<div id="start">
+  <div class="card">
+    <h1>LA BANQUISE</h1>
+    <p id="start-text">Tes spectateurs deviennent des pingouins. Ils les gardent au chaud en tapant l’écran. Le jeu tourne tout seul, de jour comme de nuit.</p>
+    <div class="row"><button class="big hot" id="go">Lancer la banquise</button></div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
