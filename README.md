@@ -133,17 +133,49 @@ curl -X POST https://ton-app.ch/api/weekly \
 
 ---
 
-## Passer en prix réels
+## Passer en prix réels (sans API payante)
 
-Le seul endroit à remplacer est la **source des prix** :
+L'app lit les prix via `engine/pricing.ts` → `packPrice()`, qui regarde d'abord
+un **snapshot de prix réels** (`lib/data/priceSnapshot.ts`) puis retombe sur les
+prix de démonstration. **Remplir ce snapshot = avoir des prix réels.** Rien
+d'autre ne change (planner, optimiseur, email, UI).
 
-1. `lib/data/products.ts` → remplace `refPriceChf` + `availableAt` par des
-   données issues de ta source (scraper des catalogues en ligne, flux
-   partenaire, saisie manuelle hebdo…).
-2. `lib/engine/pricing.ts` → si tu as des prix réels **par enseigne**, remplace
-   la dérivation `refPrice × priceIndex` par une table `prix[productId][chain]`.
+### La vraie méthode
 
-Le reste (planner, optimiseur, email, UI) ne change pas.
+Aucune API payante n'est nécessaire. On récupère les prix là où ils sont publiés :
+
+| Enseigne | Source de prix | Technique |
+|---|---|---|
+| **Migros / Coop** | boutique en ligne | appeler les **endpoints JSON internes** du shop (repérés via l'onglet Réseau du navigateur) → prix structurés |
+| **Aldi / Lidl** | prospectus hebdo (PDF/image) | une **IA de vision open source** (Llama-Vision / Qwen-VL via **Ollama**, local, gratuit) lit le prospectus → `{nom, prix}` |
+| **Denner / Volg / Spar** | peu/pas en ligne | partiel ou saisie manuelle |
+
+> ℹ️ L'IA ne « navigue » pas toute seule : **le fetch reste une requête HTTP**.
+> L'IA sert à **lire** les prospectus et surtout à **faire correspondre** un
+> article scrapé (« Barilla Spaghetti 500g ») à nos produits génériques
+> (« pasta »).
+
+### Le script
+
+`scripts/refresh-prices.mjs` fait tout le pipeline (fetch → IA → normalisation →
+écriture du snapshot). Il est **documenté et prêt à remplir** — il faut encore
+brancher les vraies sources (`fetchMigros`, `fetchCoop`, prospectus).
+
+```bash
+# Sur un serveur / en local (réseau ouvert). Pour l'IA locale : ollama serve
+node scripts/refresh-prices.mjs
+```
+
+Branche-le en cron hebdo pour rafraîchir les prix automatiquement.
+
+### ⚠️ Contraintes réelles
+
+- **Pas « tous » les commerces** : Migros/Coop oui, discounters partiel, le
+  reste peu ou pas.
+- **Réseau du sandbox Claude** : il bloque migros.ch/coop.ch — le scraping ne
+  peut pas tourner *ici*, seulement sur ton serveur / en local.
+- **CGU** : ces sites interdisent le scraping massif. Reste raisonnable (usage
+  perso, délais entre requêtes) ; à grande échelle, il faut un vrai accord.
 
 ---
 
