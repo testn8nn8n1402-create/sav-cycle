@@ -7,10 +7,12 @@ import type {
   Diet,
 } from "@/lib/types";
 import { WEEKDAYS } from "@/lib/types";
-import { RECIPES, getRecipe } from "@/lib/data/recipes";
+import { RECIPES } from "@/lib/data/recipes";
 import { getProduct } from "@/lib/data/products";
 import { packPrice } from "@/lib/engine/pricing";
 import { CHAINS } from "@/lib/data/chains";
+import { buildShoppingList } from "@/lib/engine/shoppingList";
+import { buildStoreScenario } from "@/lib/engine/optimizer";
 
 // --- Compatibilité régime -------------------------------------------------
 export function dietOk(recipe: Recipe, diet: Diet): boolean {
@@ -73,66 +75,120 @@ export interface PlanOptions {
   seed?: number;
 }
 
-// Sélectionne les recettes de la semaine en respectant équipement, régime,
-// allergies et temps de prépa, en privilégiant les cuisines préférées et en
-// essayant de tenir le budget. Évite les répétitions rapprochées.
-export function generateWeekPlan(profile: Profile, opts: PlanOptions = {}): WeekPlan {
-  const rng = mulberry32(opts.seed ?? 1);
+// Repas principaux planifiés (midi + soir). Le petit-déjeuner est géré dans
+// l'aperçu interactif ; ici on reste sur le type MealSlot midi/soir.
+export function slotsFor(profile: Profile): MealSlot[] {
+  return profile.mealsPerDay >= 2 ? ["midi", "soir"] : ["soir"];
+}
 
-  const candidates = RECIPES.filter(
+// Recettes compatibles avec le profil (régime, équipement, allergies, temps).
+export function candidateRecipes(profile: Profile): Recipe[] {
+  return RECIPES.filter(
     (r) =>
       dietOk(r, profile.diet) &&
       equipmentOk(r, profile) &&
       allergyOk(r, profile.allergies) &&
       r.prepMinutes <= profile.maxPrepMinutes,
   );
+}
 
-  if (candidates.length === 0) {
-    return { meals: [], estimatedCostChf: 0 };
+// Coût RÉEL d'une semaine : conditionnements arrondis + enseigne la moins chère.
+// C'est ce coût (et non une moyenne par portion) qui pilote le respect du budget.
+export function weekCostChf(meals: PlannedMeal[]): number {
+  if (meals.length === 0) return 0;
+  const list = buildShoppingList({ meals, estimatedCostChf: 0 });
+  const scenario = buildStoreScenario(list);
+  return scenario.split ? scenario.split.totalChf : scenario.primary.subtotalChf;
+}
+
+function roundRobin(recipes: Recipe[], n: number): string[] {
+  const ids: string[] = [];
+  for (let i = 0; i < n; i++) ids.push(recipes[i % recipes.length].id);
+  return ids;
+}
+
+function idsToMeals(ids: string[], profile: Profile): PlannedMeal[] {
+  const slots = slotsFor(profile);
+  const meals: PlannedMeal[] = [];
+  let k = 0;
+  for (const day of WEEKDAYS)
+    for (const slot of slots)
+      meals.push({ day, slot, recipeId: ids[k++], servings: profile.householdSize });
+  return meals;
+}
+
+// Répartit un multiset d'ids pour éviter deux fois le même plat deux repas de suite.
+function spreadIds(ids: string[]): string[] {
+  const count = new Map<string, number>();
+  ids.forEach((id) => count.set(id, (count.get(id) ?? 0) + 1));
+  const uniq = [...new Set(ids)];
+  const out: string[] = [];
+  while (out.length < ids.length) {
+    uniq.sort((a, b) => (count.get(b) ?? 0) - (count.get(a) ?? 0));
+    let pick = uniq.find((id) => (count.get(id) ?? 0) > 0 && id !== out[out.length - 1]);
+    if (!pick) pick = uniq.find((id) => (count.get(id) ?? 0) > 0)!;
+    out.push(pick);
+    count.set(pick, (count.get(pick) ?? 0) - 1);
   }
+  return out;
+}
+
+// Budget minimum réaliste : les K plats les moins chers, cuisinés en batch sur
+// la semaine (le midi = reste de la veille). En dessous, rien n'est cohérent.
+export function minWeeklyBudget(profile: Profile): number {
+  const cands = candidateRecipes(profile);
+  const slots = slotsFor(profile);
+  const n = WEEKDAYS.length * slots.length;
+  if (cands.length === 0 || n === 0) return 0;
+  const cheap = [...cands].sort((a, b) => recipeCostPerServing(a) - recipeCostPerServing(b));
+  const k = Math.min(cheap.length, n, 3);
+  const ids = roundRobin(cheap.slice(0, k), n);
+  return Math.ceil(weekCostChf(idsToMeals(ids, profile)));
+}
+
+// Plan déterministe (moteur "règles"), cohérent avec le budget :
+// on part des plats les moins chers en batch, puis on introduit autant de
+// plats différents que le budget le permet (le budget pilote la variété).
+export function generateWeekPlan(profile: Profile, opts: PlanOptions = {}): WeekPlan {
+  const rng = mulberry32(opts.seed ?? 1);
+  const cands = candidateRecipes(profile);
+  if (cands.length === 0) return { meals: [], estimatedCostChf: 0 };
+
+  const slots = slotsFor(profile);
+  const n = WEEKDAYS.length * slots.length;
+  const budget = Math.max(profile.weeklyBudgetChf, minWeeklyBudget(profile));
+
+  const cheap = [...cands].sort((a, b) => recipeCostPerServing(a) - recipeCostPerServing(b));
+  const kMin = Math.min(cheap.length, n, 3);
+  let ids = roundRobin(cheap.slice(0, kMin), n);
 
   const preferred = new Set(profile.cuisines);
-  const slots: MealSlot[] = profile.mealsPerDay >= 2 ? ["midi", "soir"] : ["soir"];
-  if (profile.mealsPerDay === 3) slots.unshift("midi"); // (midi, midi, soir) — simplifié
+  const pool = [...cands]
+    .map((r) => ({ r, k: (preferred.has(r.cuisine) ? 1.5 : 0) + rng() }))
+    .sort((a, b) => b.k - a.k);
 
-  // Budget cible par portion pour rester sous le budget hebdo.
-  const totalServings = WEEKDAYS.length * slots.length * profile.householdSize;
-  const targetPerServing = totalServings > 0 ? profile.weeklyBudgetChf / totalServings : Infinity;
-
-  // Score d'une recette : cuisine préférée + respect du budget + variété de slot.
-  function score(r: Recipe, slot: MealSlot, usedCount: number): number {
-    let s = rng() * 0.5; // bruit pour varier
-    if (preferred.has(r.cuisine)) s += 2;
-    if (r.slot && r.slot.includes(slot)) s += 1;
-    const cost = recipeCostPerServing(r);
-    if (cost <= targetPerServing) s += 1.2;
-    else s -= (cost - targetPerServing) / Math.max(targetPerServing, 1);
-    s -= usedCount * 1.5; // pénalise les répétitions
-    return s;
+  for (const { r } of pool) {
+    if (ids.includes(r.id)) continue;
+    const counts = new Map<string, number>();
+    ids.forEach((id) => counts.set(id, (counts.get(id) ?? 0) + 1));
+    let slot = -1;
+    let rep = 1;
+    ids.forEach((id, i) => {
+      const c = counts.get(id) ?? 0;
+      if (c > rep) {
+        rep = c;
+        slot = i;
+      }
+    });
+    if (slot < 0) break; // déjà tout distinct
+    const old = ids[slot];
+    ids[slot] = r.id;
+    if (weekCostChf(idsToMeals(ids, profile)) > budget) ids[slot] = old;
   }
 
-  const useCount = new Map<string, number>();
-  const meals: PlannedMeal[] = [];
-  let lastId = "";
-
-  for (const day of WEEKDAYS) {
-    for (const slot of slots) {
-      const ranked = candidates
-        .filter((r) => r.id !== lastId) // pas deux fois d'affilée
-        .map((r) => ({ r, s: score(r, slot, useCount.get(r.id) ?? 0) }))
-        .sort((a, b) => b.s - a.s);
-      const pick = (ranked[0] ?? { r: candidates[0] }).r;
-      useCount.set(pick.id, (useCount.get(pick.id) ?? 0) + 1);
-      lastId = pick.id;
-      meals.push({ day, slot, recipeId: pick.id, servings: profile.householdSize });
-    }
-  }
-
-  const estimatedCostChf =
-    Math.round(
-      meals.reduce((sum, m) => sum + recipeCostPerServing(getRecipe(m.recipeId)) * m.servings, 0) * 100,
-    ) / 100;
-
+  ids = spreadIds(ids);
+  const meals = idsToMeals(ids, profile);
+  const estimatedCostChf = Math.round(weekCostChf(meals) * 100) / 100;
   return { meals, estimatedCostChf };
 }
 
