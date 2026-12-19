@@ -1,0 +1,271 @@
+N° facture;N° ligne;Date d'expédition;Transporteur;N° de suivi;Référence expéditeur;Prestation;Libellé;Poids (kg);Montant HT;TVA;Devise
+PA-202609;1;28.08.2026;PostAlpine;PA480124366CH;#0987;Colis Eco;Affranchissement colis;2,40;8,90;0,72;CHF
+PA-202609;2;31.08.2026;PostAlpine;PA480124403CH;#0995;Colis Eco;Affranchissement colis;1,10;7,00;0,57;CHF
+PA-202609;3;02.09.2026;PostAlpine;PA480120074CH;#1004;Colis Eco;Affranchissement colis;1,30;7,00;0,57;CHF
+PA-202609;4;03.09.2026;PostAlpine;PA480120037CH;#1001;Colis Eco;Affranchissement colis;2,15;8,90;0,72;CHF
+PA-202609;5;04.09.2026;PostAlpine;PA480120111CH;#1006;Colis Eco;Affranchissement colis;4,34;8,90;0,72;CHF
+PA-202609;6;06.09.2026;PostAlpine;PA480120148CH;#1007;Colis Eco;Affranchissement colis;1,90;7,00;0,57;CHF
+PA-202609;7;06.09.2026;PostAlpine;PA480120185CH;#1008;Colis Eco;Affranchissement colis;4,50;8,90;0,72;CHF
+PA-202609;8;08.09.2026;PostAlpine;PA480120222CH;#1012;Colis Eco;Affranchissement colis;2,00;7,00;0,57;CHF
+PA-202609;9;08.09.2026;PostAlpine;PA480120259CH;#1013;Colis Eco;Affranchissement colis;5,95;11,50;0,93;CHF
+PA-202609;10;08.09.2026;PostAlpine;PA480120296CH;#1013;Colis Eco;Affranchissement colis;3,35;8,90;0,72;CHF
+PA-202609;11;09.09.2026;PostAlpine;PA480120333CH;#1014;Colis Eco;Affranchissement colis;2,15;8,90;0,72;CHF
+PA-202609;12;09.09.2026;PostAlpine;PA480120370CH;#1015;Colis Eco;Affranchissement colis;1,05;7,00;0,57;CHF
+PA-202609;13;10.09.2026;PostAlpine;;#0991;Colis Eco;Avoir supplément zone éloignée;;-4,50;-0,36;CHF
+PA-202609;14;11.09.2026;PostAlpine;PA480120407CH;#1017;Colis Eco;Affranchissement colis;0,90;7,00;0,57;CHF
+PA-202609;15;11.09.2026;PostAlpine;PA480120481CH;#1020;Colis Eco;Affranchissement colis;3,30;8,90;0,72;CHF
+PA-202609;16;11.09.2026;PostAlpine;PA480120518CH;#1020;Colis Eco;Affranchissement colis;2,90;8,90;0,72;CHF
+PA-202609;17;11.09.2026;PostAlpine;PA480120555CH;#1022;Colis Eco;Affranchissement colis;1,35;7,00;0,57;CHF
+PA-202609;18;12.09.2026;PostAlpine;PA480120444CH;#1019;Colis Eco;Affranchissement colis;3,40;8,90;0,72;CHF
+PA-202609;19;13.09.2026;PostAlpine;PA480120592CH;#1024;Colis Eco;Affranchissement colis;4,70;8,90;0,72;CHF
+PA-202609;20;14.09.2026;PostAlpine;PA480120703CH;#1027;Colis Eco;Affranchissement colis;4,22;8,90;0,72;CHF
+PA-202609;21;15.09.2026;PostAlpine;PA480120629CH;#1025;Colis Eco;Affranchissement colis;0,75;7,00;0,57;CHF
+PA-202609;22;15.09.2026;PostAlpine;PA480120666CH;#1026;Colis Eco;Affranchissement colis;0,60;7,00;0,57;CHF
+PA-202609;23;16.09.2026;PostAlpine;PA480120740CH;#1028;Colis Eco;Affranchissement colis;2,95;8,90;0,72;CHF
+PA-202609;24;16.09.2026;PostAlpine;PA480120740CH;#1028;Colis Eco;Supplément zone éloignée;2,95;5,80;0,47;CHF
+PA-202609;25;16.09.2026;PostAlpine;PA480120814CH;#1030;Colis Eco;Affranchissement colis;2,20;8,90;0,72;CHF
+PA-202609;26;16.09.2026;PostAlpine;PA480120851CH;#1032;Colis Eco;Affranchissement colis;2,90;8,90;0,72;CHF
+PA-202609;27;18.09.2026;PostAlpine;PA480120888CH;#1033;Colis Eco;Affranchissement colis;1,00;7,00;0,57;CHF
+PA-202609;28;19.09.2026;PostAlpine;PA480120925CH;#1036;Colis Eco;Affranchissement colis;1,15;7,00;0,57;CHF
+PA-202609;29;20.09.2026;PostAlpine;PA480121036CH;#1040;Colis Eco;Affranchissement colis;2,25;8,90;0,72;CHF
+PA-202609;30;20.09.2026;PostAlpine;PA480121073CH;#1040;Colis Eco;Affranchissement colis;2,20;8,90;0,72;CHF
+PA-202609;31;21.09.2026;PostAlpine;PA480120962CH;#1038;Colis Eco;Affranchissement colis;2,65;8,90;0,72;CHF
+PA-202609;32;21.09.2026;PostAlpine;PA480121110CH;#1041;Colis Eco;Affranchissement colis;0,90;7,00;0,57;CHF
+PA-202609;33;21.09.2026;PostAlpine;PA480121147CH;#1042;Colis Eco;Affranchissement colis;2,30;8,90;0,72;CHF
+PA-202609;34;22.09.2026;PostAlpine;PA480120999CH;#1039;Colis Eco;Affranchissement colis;1,00;7,00;0,57;CHF
+PA-202609;35;23.09.2026;PostAlpine;PA480121184CH;#1044;Colis Eco;Affranchissement colis;2,90;8,90;0,72;CHF
+PA-202609;36;25.09.2026;PostAlpine;PA480121221CH;#1045;Colis Eco;Affranchissement colis;7,00;11,50;0,93;CHF
+PA-202609;37;25.09.2026;PostAlpine;PA480121258CH;#1046;Colis International;Affranchissement colis;1,90;16,90;0,00;CHF
+PA-202609;38;25.09.2026;PostAlpine;PA480121295CH;#1049;Colis Eco;Affranchissement colis;5,80;11,50;0,93;CHF
+PA-202609;39;25.09.2026;PostAlpine;PA480121332CH;#1050;Colis Eco;Affranchissement colis;1,20;7,00;0,57;CHF
+PA-202609;40;26.09.2026;PostAlpine;PA480120888CH;#1033;Colis Eco;Retour expéditeur;1,00;7,00;0,57;CHF
+PA-202609;41;27.09.2026;PostAlpine;PA480121369CH;#1054;Colis Eco;Affranchissement colis;1,10;7,00;0,57;CHF
+PA-202609;42;29.09.2026;PostAlpine;PA480121443CH;#1057;Colis Eco;Affranchissement colis;4,70;8,90;0,72;CHF
+PA-202609;43;30.09.2026;PostAlpine;PA480121406CH;#1056;Colis Eco;Affranchissement colis;6,85;11,50;0,93;CHF
+PA-202609;44;30.09.2026;PostAlpine;PA480121480CH;#1058;Colis Eco;Affranchissement colis;0,60;7,00;0,57;CHF
+PA-202610;1;02.10.2026;PostAlpine;PA480121517CH;#1059;Colis Eco;Affranchissement colis;4,70;8,90;0,72;CHF
+PA-202610;2;02.10.2026;PostAlpine;PA480121554CH;#1061;Colis Eco;Affranchissement colis;2,70;8,90;0,72;CHF
+PA-202610;3;02.10.2026;PostAlpine;PA480121591CH;#1063;Colis Eco;Affranchissement colis;2,20;8,90;0,72;CHF
+PA-202610;4;02.10.2026;PostAlpine;PA480121591CH;#1063;Colis Eco;Affranchissement colis;2,20;8,90;0,72;CHF
+PA-202610;5;03.10.2026;PostAlpine;PA480121628CH;#1065;Colis Eco;Affranchissement colis;2,72;8,90;0,72;CHF
+PA-202610;6;05.10.2026;PostAlpine;PA480121665CH;#1066;Colis Eco;Affranchissement colis;1,20;7,00;0,57;CHF
+PA-202610;7;05.10.2026;PostAlpine;PA480121739CH;#1069;Colis Eco;Affranchissement colis;3,20;8,90;0,72;CHF
+PA-202610;8;06.10.2026;PostAlpine;PA480121702CH;#1067;Colis Eco;Affranchissement colis;0,42;7,00;0,57;CHF
+PA-202610;9;06.10.2026;PostAlpine;PA480121813CH;#1071;Colis Eco;Affranchissement colis;2,32;8,90;0,72;CHF
+PA-202610;10;06.10.2026;PostAlpine;PA480121813CH;#1071;Colis Eco;Supplément zone éloignée;2,32;5,80;0,47;CHF
+PA-202610;11;06.10.2026;PostAlpine;PA480121850CH;#1072;Colis Eco;Affranchissement colis;0,60;7,00;0,57;CHF
+PA-202610;12;06.10.2026;PostAlpine;PA480121850CH;#1072;Colis Eco;Supplément zone éloignée;0,60;5,80;0,47;CHF
+PA-202610;13;07.10.2026;PostAlpine;PA480121776CH;#1070;Colis Eco;Affranchissement colis;1,70;7,00;0,57;CHF
+PA-202610;14;08.10.2026;PostAlpine;PA480121887CH;#1076;Colis Eco;Affranchissement colis;2,90;8,90;0,72;CHF
+PA-202610;15;10.10.2026;PostAlpine;PA480121924CH;#1079;Colis Eco;Affranchissement colis;1,70;7,00;0,57;CHF
+PA-202610;16;10.10.2026;PostAlpine;PA480121924CH;#1079;Colis Eco;Supplément zone éloignée;1,70;5,80;0,47;CHF
+PA-202610;17;11.10.2026;PostAlpine;PA480121998CH;#1081;Colis Eco;Affranchissement colis;0,45;7,00;0,57;CHF
+PA-202610;18;12.10.2026;PostAlpine;PA480121961CH;#1080;Colis Eco;Affranchissement colis;0,90;7,00;0,57;CHF
+PA-202610;19;12.10.2026;PostAlpine;PA480121998CH;;Colis Eco;Correction d'adresse;0,45;9,00;0,73;CHF
+PA-202610;20;13.10.2026;PostAlpine;PA480122035CH;#1083;Colis Eco;Affranchissement colis;0,90;7,00;0,57;CHF
+PA-202610;21;14.10.2026;PostAlpine;PA480122072CH;#1084;Colis Eco;Affranchissement colis;1,50;N/A;;CHF
+PA-202610;22;14.10.2026;PostAlpine;PA999999999CH;;Colis Eco;Correction d'adresse;;9,00;0,73;CHF
+PA-202610;23;15.10.2026;PostAlpine;PA480122109CH;#1085;Colis Eco;Affranchissement colis;3,10;8,90;0,72;CHF
+PA-202610;24;17.10.2026;PostAlpine;PA480122146CH;#1089;Colis Eco;Affranchissement colis;1,10;7,00;0,57;CHF
+PA-202610;25;17.10.2026;PostAlpine;PA480122183CH;#1090;Colis Eco;Affranchissement colis;7,20;11,50;0,93;CHF
+PA-202610;26;17.10.2026;PostAlpine;PA480122257CH;#1093;Colis Eco;Affranchissement colis;0,90;7,00;0,57;CHF
+PA-202610;27;18.10.2026;PostAlpine;PA480122331CH;#1095;Colis Eco;Affranchissement colis;0,45;7,00;0,57;CHF
+PA-202610;28;19.10.2026;PostAlpine;PA480122220CH;#1092;Colis Eco;Affranchissement colis;0,57;7,00;0,57;CHF
+PA-202610;29;20.10.2026;PostAlpine;PA480121850CH;#1072;Colis Eco;Avoir supplément zone éloignée;0,60;-5,80;-0,47;CHF
+PA-202610;30;20.10.2026;PostAlpine;PA480122294CH;#1094;Colis Eco;Affranchissement colis;0,57;7,00;0,57;CHF
+PA-202610;31;22.10.2026;PostAlpine;PA480122368CH;#1098;Colis Eco;Affranchissement colis;1,14;7,00;0,57;CHF
+PA-202610;32;23.10.2026;PostAlpine;PA480122405CH;#1100;Colis Eco;Affranchissement colis;2,10;8,90;0,72;CHF
+PA-202610;33;23.10.2026;PostAlpine;PA480122442CH;#1101;Colis Eco;Affranchissement colis;1,12;7,00;0,57;CHF
+PA-202610;34;23.10.2026;PostAlpine;PA480122516CH;#1103;Colis International;Affranchissement colis;1,00;16,90;0,00;CHF
+PA-202610;35;24.10.2026;PostAlpine;PA480122479CH;#1102;Colis Eco;Affranchissement colis;4,00;8,90;0,72;CHF
+PA-202610;36;24.10.2026;PostAlpine;PA480122553CH;#1104;Colis Eco;Affranchissement colis;1,10;7,00;0,57;CHF
+PA-202610;37;25.10.2026;PostAlpine;PA480122146CH;#1089;Colis Eco;Retour expéditeur;1,10;7,00;0,57;CHF
+PA-202610;38;25.10.2026;PostAlpine;PA480122257CH;#1093;Colis Eco;Retour expéditeur;0,90;7,00;0,57;CHF
+PA-202610;39;25.10.2026;PostAlpine;PA480122627CH;#1107;Colis Eco;Affranchissement colis;3,50;8,90;0,72;CHF
+PA-202610;40;25.10.2026;PostAlpine;PA480122627CH;#1107;Colis Eco;Supplément zone éloignée;3,50;5,80;0,47;CHF
+PA-202610;41;26.10.2026;PostAlpine;PA480122590CH;#1106;Colis Eco;Affranchissement colis;1,35;7,00;0,57;CHF
+PA-202610;42;28.10.2026;PostAlpine;PA480122664CH;#1111;Colis Eco;Affranchissement colis;2,90;8,90;0,72;CHF
+PA-202610;43;28.10.2026;PostAlpine;PA480122701CH;#1111;Colis Eco;Affranchissement colis;2,20;8,90;0,72;CHF
+PA-202610;44;28.10.2026;PostAlpine;PA480122738CH;#1114;Colis Eco;Affranchissement colis;3,10;8,90;0,72;CHF
+PA-202610;45;29.10.2026;PostAlpine;PA480122775CH;#1115;Colis Eco;Affranchissement colis;2,65;8,90;0,72;CHF
+PA-202610;46;29.10.2026;PostAlpine;PA480122812CH;#1116;Colis Eco;Affranchissement colis;0,42;7,00;0,57;CHF
+PA-202610;47;30.10.2026;PostAlpine;PA480122849CH;#1118;Colis Eco;Affranchissement colis;1,90;7,00;0,57;CHF
+PA-202611;1;01.11.2026;PostAlpine;PA480122886CH;#1119;Colis Eco;Affranchissement colis;2,90;8,90;0,72;CHF
+PA-202611;2;02.11.2026;PostAlpine;PA480122923CH;#1122;Colis Eco;Affranchissement colis;0,75;7,00;0,57;CHF
+PA-202611;3;03.11.2026;PostAlpine;PA480122960CH;#1125;Colis Eco;Affranchissement colis;4,40;8,90;0,72;CHF
+PA-202611;4;05.11.2026;PostAlpine;PA480122997CH;#1127;Colis Eco;Affranchissement colis;6,15;11,50;0,93;CHF
+PA-202611;5;08.11.2026;PostAlpine;PA480123034CH;#1133;Colis Eco;Affranchissement colis;1,05;7,00;0,57;CHF
+PA-202611;6;08.11.2026;PostAlpine;PA480123034CH;;Colis Eco;Correction d'adresse;1,05;9,00;0,73;CHF
+PA-202611;7;10.11.2026;PostAlpine;PA480123071CH;#1138;Colis Eco;Affranchissement colis;0,75;7,00;0,57;CHF
+PA-202611;8;10.11.2026;PostAlpine;PA480123108CH;#1139;Colis Eco;Affranchissement colis;1,90;7,00;0,57;CHF
+PA-202611;9;10.11.2026;PostAlpine;PA480123145CH;#1141;Colis Eco;Affranchissement colis;2,90;8,90;0,72;CHF
+PA-202611;10;10.11.2026;PostAlpine;PA480123145CH;#1141;Colis Eco;Supplément zone éloignée;2,90;5,80;0,47;CHF
+PA-202611;11;11.11.2026;PostAlpine;PA480122960CH;#1125;Colis Eco;Retour expéditeur;4,40;8,90;0,72;CHF
+PA-202611;12;12.11.2026;PostAlpine;PA480123182CH;#1142;Colis Eco;Affranchissement colis;1,42;7,00;0,57;CHF
+PA-202611;13;14.11.2026;PostAlpine;PA480123219CH;#1144;Colis Eco;Affranchissement colis;3,30;8,90;0,72;CHF
+PA-202611;14;14.11.2026;PostAlpine;PA480123256CH;#1144;Colis Eco;Affranchissement colis;1,70;7,00;0,57;CHF
+PA-202611;15;14.11.2026;PostAlpine;PA480123293CH;#1144;Colis Eco;Affranchissement colis;2,90;8,90;0,72;CHF
+PA-202611;16;14.11.2026;PostAlpine;PA480123367CH;#1147;Colis Eco;Affranchissement colis;3,40;8,90;0,72;CHF
+PA-202611;17;15.11.2026;PostAlpine;PA480123330CH;#1146;Colis Eco;Affranchissement colis;2,20;8,90;0,72;CHF
+PA-202611;18;15.11.2026;PostAlpine;PA480123404CH;#1148;Colis Eco;Affranchissement colis;3,30;8,90;0,72;CHF
+PA-202611;19;16.11.2026;PostAlpine;PA480123478CH;#1151;Colis Eco;Affranchissement colis;1,50;7,00;0,57;CHF
+PA-202611;20;17.11.2026;PostAlpine;PA480123441CH;#1150;Colis Eco;Affranchissement colis;1,90;7,00;0,57;CHF
+PA-202611;21;18.11.2026;PostAlpine;PA480123515CH;#1152;Colis Eco;Affranchissement colis;1,90;7,00;0,57;CHF
+PA-202611;22;18.11.2026;PostAlpine;PA480123552CH;#1153;Colis Eco;Affranchissement colis;2,60;8,90;0,72;CHF
+PA-202611;23;18.11.2026;PostAlpine;PA480123589CH;#1153;Colis Eco;Affranchissement colis;3,80;8,90;0,72;CHF
+PA-202611;24;19.11.2026;PostAlpine;PA480123626CH;#1154;Colis Eco;Affranchissement colis;0,90;7,00;0,57;CHF
+PA-202611;25;19.11.2026;PostAlpine;PA480123663CH;#1155;Colis Eco;Affranchissement colis;2,15;8,90;0,72;CHF
+PA-202611;26;19.11.2026;PostAlpine;PA480123700CH;#1155;Colis Eco;Affranchissement colis;2,00;7,00;0,57;CHF
+PA-202611;27;19.11.2026;PostAlpine;PA480123737CH;#1157;Colis Eco;Affranchissement colis;2,20;8,90;0,72;CHF
+PA-202611;28;19.11.2026;PostAlpine;PA480123811CH;#1159;Colis Eco;Affranchissement colis;4,30;8,90;0,72;CHF
+PA-202611;29;20.11.2026;PostAlpine;PA480123811CH;;Colis Eco;Correction d'adresse;4,30;9,00;0,73;CHF
+PA-202611;30;21.11.2026;PostAlpine;PA480123848CH;#1161;Colis Eco;Affranchissement colis;1,80;7,00;0,57;CHF
+PA-202611;31;21.11.2026;PostAlpine;PA480123848CH;#1161;Colis Eco;Supplément zone éloignée;1,80;5,80;0,47;CHF
+PA-202611;32;22.11.2026;PostAlpine;PA480123034CH;#1133;Colis Eco;Avoir correction d'adresse;1,05;-9,00;-0,73;CHF
+PA-202611;33;22.11.2026;PostAlpine;PA480123885CH;#1162;Colis Eco;Affranchissement colis;1,70;7,00;0,57;CHF
+PA-202611;34;23.11.2026;PostAlpine;PA480123922CH;#1163;Colis Eco;Affranchissement colis;1,70;7,00;0,57;CHF
+PA-202611;35;24.11.2026;PostAlpine;PA480123441CH;#1150;Colis Eco;Indemnisation colis endommagé;1,90;-65,00;-5,27;CHF
+PA-202611;36;24.11.2026;PostAlpine;PA480123959CH;#1165;Colis Eco;Affranchissement colis;0,60;7,00;0,57;CHF
+PA-202611;37;25.11.2026;PostAlpine;PA480123996CH;#1167;Colis International;Affranchissement colis;1,10;16,90;0,00;CHF
+PA-202611;38;25.11.2026;PostAlpine;PA480124033CH;#1170;Colis Eco;Affranchissement colis;0,60;7,00;0,57;CHF
+PA-202611;39;26.11.2026;PostAlpine;PA480124070CH;#1173;Colis Eco;Affranchissement colis;1,90;7,00;0,57;CHF
+VX-202609;1;03.09.2026;Velocis Express;VX7104000053;1002;Express 24h;Transport express;4,10;13,80;1,12;CHF
+VX-202609;2;03.09.2026;Velocis Express;VX7104000053;1002;Express 24h;Surcharge carburant;4,10;1,04;0,08;CHF
+VX-202609;3;03.09.2026;Velocis Express;VX7104000053;;Express 24h;Livraison samedi;4,10;8,00;0,65;CHF
+VX-202609;4;05.09.2026;Velocis Express;VX7104000106;1005;Express 24h;Transport express;3,10;13,80;1,12;CHF
+VX-202609;5;05.09.2026;Velocis Express;VX7104000106;1005;Express 24h;Surcharge carburant;3,10;1,04;0,08;CHF
+VX-202609;6;13.09.2026;Velocis Express;VX7104000159;1021;Express 24h;Transport express;1,70;12,40;1,00;CHF
+VX-202609;7;13.09.2026;Velocis Express;VX7104000159;1021;Express 24h;Surcharge carburant;1,70;0,93;0,08;CHF
+VX-202609;8;13.09.2026;Velocis Express;VX7104000212;1023;Express 24h;Transport express;1,70;12,40;1,00;CHF
+VX-202609;9;13.09.2026;Velocis Express;VX7104000212;1023;Express 24h;Surcharge carburant;1,70;0,93;0,08;CHF
+VX-202609;10;18.09.2026;Velocis Express;VX7104000265;1031;Express 24h;Transport express;1,00;12,40;1,00;CHF
+VX-202609;11;18.09.2026;Velocis Express;VX7104000265;1031;Express 24h;Surcharge carburant;1,00;0,93;0,08;CHF
+VX-202609;12;18.09.2026;Velocis Express;VX7104000318;1035;Express 24h;Transport express;2,50;13,80;1,12;CHF
+VX-202609;13;18.09.2026;Velocis Express;VX7104000318;1035;Express 24h;Surcharge carburant;2,50;1,04;0,08;CHF
+VX-202609;14;24.09.2026;Velocis Express;VX7104000371;1043;Express 24h;Transport express;1,50;12,40;1,00;CHF
+VX-202609;15;24.09.2026;Velocis Express;VX7104000371;1043;Express 24h;Surcharge carburant;1,50;0,93;0,08;CHF
+VX-202609;16;27.09.2026;Velocis Express;VX7104000424;1052;Express 24h;Transport express;4,40;13,80;1,12;CHF
+VX-202609;17;27.09.2026;Velocis Express;VX7104000424;1052;Express 24h;Surcharge carburant;4,40;1,04;0,08;CHF
+VX-202610;1;02.10.2026;Velocis Express;VX7104000477;1060;Express 24h;Transport express;2,50;13,80;1,12;CHF
+VX-202610;2;02.10.2026;Velocis Express;VX7104000477;1060;Express 24h;Surcharge carburant;2,50;1,04;0,08;CHF
+VX-202610;3;03.10.2026;Velocis Express;VX7104000530;1064;Express 24h;Transport express;1,00;12,40;1,00;CHF
+VX-202610;4;03.10.2026;Velocis Express;VX7104000530;1064;Express 24h;Surcharge carburant;1,00;0,93;0,08;CHF
+VX-202610;5;09.10.2026;Velocis Express;9,87654E+11;;Express 24h;Transport express;1,50;12,40;1,00;CHF
+VX-202610;6;10.10.2026;Velocis Express;VX7104000583;1O77;Express 24h;Transport express;0,90;12,40;1,00;CHF
+VX-202610;7;10.10.2026;Velocis Express;VX7104000583;1O77;Express 24h;Surcharge carburant;0,90;0,93;0,08;CHF
+VX-202610;8;14.10.2026;Velocis Express;VX7104000636;1087;Express 24h;Transport express;2,20;13,80;1,12;CHF
+VX-202610;9;14.10.2026;Velocis Express;VX7104000636;1087;Express 24h;Surcharge carburant;2,20;1,04;0,08;CHF
+VX-202610;10;20.10.2026;Velocis Express;VX7104000742;1097;Express 24h;Transport express;0,60;12,40;1,00;CHF
+VX-202610;11;20.10.2026;Velocis Express;VX7104000742;1097;Express 24h;Surcharge carburant;0,60;0,93;0,08;CHF
+VX-202610;12;21.10.2026;Velocis Express;VX7104000689;1096;Express 24h;Transport express;1,90;12,40;1,00;CHF
+VX-202610;13;21.10.2026;Velocis Express;VX7104000689;1096;Express 24h;Surcharge carburant;1,90;0,93;0,08;CHF
+VX-202610;14;22.10.2026;Velocis Express;VX7104000795;1099;Express 24h;Transport express;2,90;13,80;1,12;CHF
+VX-202610;15;22.10.2026;Velocis Express;VX7104000795;1099;Express 24h;Surcharge carburant;2,90;1,035;0,08;CHF
+VX-202610;16;26.10.2026;Velocis Express;VX7104000848;1108;Express 24h;Transport express;3,10;13,80;1,12;CHF
+VX-202610;17;26.10.2026;Velocis Express;VX7104000848;1108;Express 24h;Surcharge carburant;3,10;1,04;0,08;CHF
+VX-202610;18;26.10.2026;Velocis Express;VX7104000901;1109;Express 24h;Transport express;1,50;12,40;1,00;CHF
+VX-202610;19;26.10.2026;Velocis Express;VX7104000901;1109;Express 24h;Surcharge carburant;1,50;0,93;0,08;CHF
+VX-202610;20;29.10.2026;Velocis Express;VX7104000954;1113;Express 24h;Transport express;4,85;13,80;1,12;CHF
+VX-202610;21;29.10.2026;Velocis Express;VX7104000954;1113;Express 24h;Surcharge carburant;4,85;1,04;0,08;CHF
+VX-202611;1;01.11.2026;Velocis Express;VX7104001007;1120;Express 24h;Transport express;1,22;12,40;1,00;CHF
+VX-202611;2;01.11.2026;Velocis Express;VX7104001007;1120;Express 24h;Surcharge carburant;1,22;0,93;0,08;CHF
+VX-202611;3;04.11.2026;Velocis Express;VX7104001060;1126;Express 24h;Transport express;1,50;12,40;1,00;CHF
+VX-202611;4;04.11.2026;Velocis Express;VX7104001060;1126;Express 24h;Surcharge carburant;1,50;0,93;0,08;CHF
+VX-202611;5;05.11.2026;Velocis Express;VX7104001113;1128;Express 24h;Transport express;4,90;13,80;1,12;CHF
+VX-202611;6;05.11.2026;Velocis Express;VX7104001113;1128;Express 24h;Surcharge carburant;4,90;1,04;0,08;CHF
+VX-202611;7;07.11.2026;Velocis Express;VX7104001166;1135;Express 24h;Transport express;4,90;13,80;1,12;CHF
+VX-202611;8;07.11.2026;Velocis Express;VX7104001166;1135;Express 24h;Surcharge carburant;4,90;1,04;0,08;CHF
+VX-202611;9;12.11.2026;Velocis Express;VX7104001060;1126;Express 24h;Retour expéditeur;1,50;12,40;1,00;CHF
+VX-202611;10;20.11.2026;Velocis Express;VX7104001219;1156;Express 24h;Transport express;0,42;12,40;1,00;CHF
+VX-202611;11;20.11.2026;Velocis Express;VX7104001219;1156;Express 24h;Surcharge carburant;0,42;0,93;0,08;CHF
+VX-202611;12;20.11.2026;Velocis Express;VX7104001219;1156;Express 24h;Supplément haute saison;0,42;1,20;0,10;CHF
+VX-202611;13;20.11.2026;Velocis Express;VX7104001272;1160;Express 24h;Transport express;3,80;13,80;1,12;CHF
+VX-202611;14;20.11.2026;Velocis Express;VX7104001272;1160;Express 24h;Surcharge carburant;3,80;1,04;0,08;CHF
+VX-202611;15;20.11.2026;Velocis Express;VX7104001272;1160;Express 24h;Supplément haute saison;3,80;1,20;0,10;CHF
+VX-202611;16;24.11.2026;Velocis Express;VX7104001325;1168;Express 24h;Transport express;2,29;13,80;1,12;CHF
+VX-202611;17;24.11.2026;Velocis Express;VX7104001325;1168;Express 24h;Surcharge carburant;2,29;1,04;0,08;CHF
+VX-202611;18;24.11.2026;Velocis Express;VX7104001325;1168;Express 24h;Supplément haute saison;2,29;1,20;0,10;CHF
+VX-202611;19;24.11.2026;Velocis Express;VX7104001378;1169;Express 24h;Transport express;2,85;13,80;1,12;CHF
+VX-202611;20;24.11.2026;Velocis Express;VX7104001378;1169;Express 24h;Surcharge carburant;2,85;1,04;0,08;CHF
+VX-202611;21;24.11.2026;Velocis Express;VX7104001378;1169;Express 24h;Supplément haute saison;2,85;1,20;0,10;CHF
+VX-202611;22;25.11.2026;Velocis Express;VX7104001431;1171;Express 24h;Transport express;1,00;12,40;1,00;CHF
+VX-202611;23;25.11.2026;Velocis Express;VX7104001431;1171;Express 24h;Surcharge carburant;1,00;0,93;0,08;CHF
+VX-202611;24;25.11.2026;Velocis Express;VX7104001431;;Express 24h;Livraison samedi;1,00;8,00;0,65;CHF
+VX-202611;25;25.11.2026;Velocis Express;VX7104001431;1171;Express 24h;Supplément haute saison;1,00;1,20;0,10;CHF
+VX-202611;26;26.11.2026;Velocis Express;VX7104001484;1172;Express 24h;Transport express;2,90;13,80;1,12;CHF
+VX-202611;27;26.11.2026;Velocis Express;VX7104001484;1172;Express 24h;Surcharge carburant;2,90;1,04;0,08;CHF
+VX-202611;28;26.11.2026;Velocis Express;VX7104001484;1172;Express 24h;Supplément haute saison;2,90;1,20;0,10;CHF
+EC-202609;1;02.09.2026;EuroColis;EC310552000091;#1003;International Standard;Fret international;2,00;11,20;0,00;EUR
+EC-202609;2;02.09.2026;EuroColis;EC310552000091;#1003;International Standard;Surcharge carburant;2,00;0,67;0,00;EUR
+EC-202609;3;02.09.2026;EuroColis;EC310552000182;#1003;International Standard;Fret international;2,25;14,60;0,00;EUR
+EC-202609;4;02.09.2026;EuroColis;EC310552000182;#1003;International Standard;Surcharge carburant;2,25;0,88;0,00;EUR
+EC-202609;5;06.09.2026;EuroColis;EC310552000273;#1009;International Standard;Fret international;0,75;11,20;0,00;EUR
+EC-202609;6;06.09.2026;EuroColis;EC310552000273;#1009;International Standard;Surcharge carburant;0,75;0,67;0,00;EUR
+EC-202609;7;06.09.2026;EuroColis;EC310552000455;#1011;International Standard;Fret international;0,75;11,20;0,00;EUR
+EC-202609;8;06.09.2026;EuroColis;EC310552000455;#1011;International Standard;Surcharge carburant;0,75;0,67;0,00;EUR
+EC-202609;9;07.09.2026;EuroColis;EC310552000364;#1010;International Standard;Fret international;4,25;14,60;0,00;EUR
+EC-202609;10;07.09.2026;EuroColis;EC310552000364;#1010;International Standard;Surcharge carburant;4,25;0,88;0,00;EUR
+EC-202609;11;10.09.2026;EuroColis;EC310552000546;#1018;International Standard;Fret international;2,90;14,60;0,00;EUR
+EC-202609;12;10.09.2026;EuroColis;EC310552000546;#1018;International Standard;Surcharge carburant;2,90;0,88;0,00;EUR
+EC-202609;13;19.09.2026;EuroColis;EC310552000637;#1034;International Standard;Fret international;1,90;11,20;0,00;EUR
+EC-202609;14;19.09.2026;EuroColis;EC310552000637;#1034;International Standard;Surcharge carburant;1,90;0,67;0,00;EUR
+EC-202609;15;24.09.2026;EuroColis;EC310552000819;#1048;International Standard;Fret international;0,75;11,20;0,00;EUR
+EC-202609;16;24.09.2026;EuroColis;EC310552000819;#1048;International Standard;Surcharge carburant;0,75;0,67;0,00;EUR
+EC-202609;17;25.09.2026;EuroColis;EC310552000728;#1047;International Standard;Fret international;4,20;14,60;0,00;EUR
+EC-202609;18;25.09.2026;EuroColis;EC310552000728;#1047;International Standard;Surcharge carburant;4,20;0,88;0,00;EUR
+EC-202609;19;29.09.2026;EuroColis;EC310552000910;#1053;International Standard;Fret international;0,60;11,20;0,00;EUR
+EC-202609;20;29.09.2026;EuroColis;EC310552000910;#1053;International Standard;Surcharge carburant;0,60;0,67;0,00;EUR
+EC-202609;21;30.09.2026;EuroColis;EC310552001001;#1055;International Standard;Fret international;4,10;14,60;0,00;EUR
+EC-202609;22;30.09.2026;EuroColis;EC310552001001;#1055;International Standard;Surcharge carburant;4,10;0,88;0,00;EUR
+EC-202610;1;07.10.2026;EuroColis;EC310552001092;#1073;International Standard;Fret international;0,42;11,20;0,00;EUR
+EC-202610;2;07.10.2026;EuroColis;EC310552001092;#1073;International Standard;Surcharge carburant;0,42;0,67;0,00;EUR
+EC-202610;3;09.10.2026;EuroColis;EC310552001183;#1075;International Standard;Fret international;1,00;11,20;0,00;EUR
+EC-202610;4;09.10.2026;EuroColis;EC310552001183;#1075;International Standard;Surcharge carburant;1,00;0,67;0,00;EUR
+EC-202610;5;09.10.2026;EuroColis;EC310552001274;#1078;International Standard;Fret international;1,10;11,20;0,00;EUR
+EC-202610;6;09.10.2026;EuroColis;EC310552001274;#1078;International Standard;Surcharge carburant;1,10;0,67;0,00;EUR
+EC-202610;7;12.10.2026;EuroColis;EC310552001365;#1082;International Standard;Fret international;2,80;14,60;0,00;EUR
+EC-202610;8;12.10.2026;EuroColis;EC310552001365;#1082;International Standard;Surcharge carburant;2,80;0,88;0,00;EUR
+EC-202610;9;12.10.2026;EuroColis;EC310552001456;#1082;International Standard;Fret international;1,95;11,20;0,00;EUR
+EC-202610;10;12.10.2026;EuroColis;EC310552001456;#1082;International Standard;Surcharge carburant;1,95;0,67;0,00;EUR
+EC-202610;11;13.10.2026;EuroColis;EC310552001547;#1086;International Standard;Fret international;3,55;14,60;0,00;EUR
+EC-202610;12;13.10.2026;EuroColis;EC310552001547;#1086;International Standard;Surcharge carburant;3,55;0,88;0,00;EUR
+EC-202610;13;14.10.2026;EuroColis;EC310552001638;#1088;International Standard;Fret international;2,40;14,60;0,00;EUR
+EC-202610;14;14.10.2026;EuroColis;EC310552001638;#1088;International Standard;Surcharge carburant;2,40;0,88;0,00;EUR
+EC-202610;15;14.10.2026;EuroColis;EC310552001638;#1088;International Standard;Droits de douane;2,40;23,40;0,00;EUR
+EC-202610;16;14.10.2026;EuroColis;EC310552001638;#1088;International Standard;TVA à l'importation;2,40;18,75;0,00;EUR
+EC-202610;17;16.10.2026;EuroColis;EC310552001729;#1091;International Standard;Fret international;0,69;11,20;0,00;EUR
+EC-202610;18;16.10.2026;EuroColis;EC310552001729;#1091;International Standard;Surcharge carburant;0,69;0,67;0,00;EUR
+EC-202610;19;27.10.2026;EuroColis;EC310552001911;#1112;International Standard;Fret international;0,42;11,20;0,00;EUR
+EC-202610;20;27.10.2026;EuroColis;EC310552001911;#1112;International Standard;Surcharge carburant;0,42;0,67;0,00;EUR
+EC-202610;21;28.10.2026;EuroColis;EC310552001820;#1110;International Standard;Fret international;1,10;11,20;0,00;EUR
+EC-202610;22;28.10.2026;EuroColis;EC310552001820;#1110;International Standard;Surcharge carburant;1,10;0,67;0,00;EUR
+EC-202610;23;31.10.2026;EuroColis;EC310552002002;#1117;International Standard;Fret international;1,50;11,20;0,00;EUR
+EC-202610;24;31.10.2026;EuroColis;EC310552002002;#1117;International Standard;Surcharge carburant;1,50;0,67;0,00;EUR
+EC-202610;25;31.10.2026;EuroColis;EC310552002093;#1121;International Standard;Fret international;6,40;19,80;0,00;EUR
+EC-202610;26;31.10.2026;EuroColis;EC310552002093;#1121;International Standard;Surcharge carburant;6,40;1,19;0,00;EUR
+EC-202610;27;31.10.2026;EuroColis;EC310552002093;#1121;International Standard;Supplément zone éloignée;6,40;7,50;0,00;EUR
+EC-202611;1;02.11.2026;EuroColis;EC310552002184;#1123;International Standard;Fret international;3,45;14,60;0,00;EUR
+EC-202611;2;02.11.2026;EuroColis;EC310552002184;#1123;International Standard;Surcharge carburant;3,45;0,88;0,00;EUR
+EC-202611;3;03.11.2026;EuroColis;EC310552002275;#1124;International Standard;Fret international;1,85;11,20;0,00;EUR
+EC-202611;4;03.11.2026;EuroColis;EC310552002275;#1124;International Standard;Surcharge carburant;1,85;0,67;0,00;EUR
+EC-202611;5;05.11.2026;EuroColis;EC310552002366;#1131;International Standard;Fret international;2,90;14,60;0,00;EUR
+EC-202611;6;05.11.2026;EuroColis;EC310552002366;#1131;International Standard;Surcharge carburant;2,90;0,88;0,00;EUR
+EC-202611;7;05.11.2026;EuroColis;EC310552002366;#1131;International Standard;Droits de douane;2,90;23,40;0,00;EUR
+EC-202611;8;05.11.2026;EuroColis;EC310552002366;#1131;International Standard;TVA à l'importation;2,90;18,75;0,00;EUR
+EC-202611;9;07.11.2026;EuroColis;EC310552002457;#1132;International Standard;Fret international;5,50;19,80;0,00;EUR
+EC-202611;10;07.11.2026;EuroColis;EC310552002457;#1132;International Standard;Surcharge carburant;5,50;1,19;0,00;EUR
+EC-202611;11;07.11.2026;EuroColis;EC310552002548;#1134;International Standard;Fret international;1,00;11,20;0,00;EUR
+EC-202611;12;07.11.2026;EuroColis;EC310552002548;#1134;International Standard;Surcharge carburant;1,00;0,67;0,00;EUR
+EC-202611;13;13.11.2026;EuroColis;EC310552002639;#1143;International Standard;Fret international;1,70;11,20;0,00;EUR
+EC-202611;14;13.11.2026;EuroColis;EC310552002639;#1143;International Standard;Surcharge carburant;1,70;0,67;0,00;EUR
+EC-202611;15;13.11.2026;EuroColis;EC310552002639;#1143;International Standard;Supplément zone éloignée;1,70;7,50;0,00;EUR
+EC-202611;16;13.11.2026;EuroColis;EC310552002730;#1145;International Standard;Fret international;1,65;11,20;0,00;EUR
+EC-202611;17;13.11.2026;EuroColis;EC310552002730;#1145;International Standard;Surcharge carburant;1,65;0,67;0,00;EUR
+EC-202611;18;13.11.2026;EuroColis;EC310552002730;#1145;International Standard;Supplément zone éloignée;1,65;7,50;0,00;EUR
+EC-202611;19;15.11.2026;EuroColis;EC310552002821;#1149;International Standard;Fret international;5,50;19,80;0,00;EUR
+EC-202611;20;15.11.2026;EuroColis;EC310552002821;#1149;International Standard;Surcharge carburant;5,50;1,19;0,00;EUR
+EC-202611;21;22.11.2026;EuroColis;EC310552002912;#1164;International Standard;Fret international;2,80;14,60;0,00;EUR
+EC-202611;22;22.11.2026;EuroColis;EC310552002912;#1164;International Standard;Surcharge carburant;2,80;0,88;0,00;EUR
+EC-202611;23;25.11.2026;EuroColis;EC310552003003;#1166;International Standard;Fret international;3,50;14,60;0,00;EUR
+EC-202611;24;25.11.2026;EuroColis;EC310552003003;#1166;International Standard;Surcharge carburant;3,50;0,88;0,00;EUR
+PA-202610;47;30.10.2026;PostAlpine;PA480122849CH;#1118;Colis Eco;Affranchissement colis;1,90;7,00;0,57;CHF

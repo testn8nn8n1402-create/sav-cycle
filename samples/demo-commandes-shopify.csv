@@ -1,0 +1,305 @@
+Name,Email,Financial Status,Paid at,Fulfillment Status,Fulfilled at,Currency,Subtotal,Shipping,Taxes,Total,Discount Amount,Shipping Method,Created at,Lineitem quantity,Lineitem name,Lineitem price,Lineitem sku,Shipping Name,Shipping Zip,Shipping Country,Cancelled at,Tracking Number
+#1001,client1001@example.invalid,paid,2026-09-01 10:08:57 +0200,fulfilled,2026-09-03 15:00:00 +0200,CHF,113.00,0.00,8.47,113.00,0.00,Standard (2-3 jours),2026-09-01 10:08:17 +0200,1,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1001,6900,CH,,PA480120037CH
+#1001,client1001@example.invalid,,,,,,,,,,,,2026-09-01 10:08:17 +0200,1,Plaid en laine,89.00,PLD-LAI,,,,,
+#1002,client1002@example.invalid,paid,2026-09-01 07:52:59 +0200,fulfilled,2026-09-03 15:00:00 +0200,CHF,183.00,14.90,14.83,197.90,0.00,Express 24h,2026-09-01 07:52:19 +0200,2,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1002,8001,CH,,
+#1002,client1002@example.invalid,,,,,,,,,,,,2026-09-01 07:52:19 +0200,1,Lampe de bureau,119.00,LMP-BUR,,,,,
+#1003,client1003@example.invalid,paid,2026-09-02 13:49:20 +0200,fulfilled,2026-09-02 15:00:00 +0200,EUR,179.00,0.00,0.00,179.00,0.00,International,2026-09-02 13:48:40 +0200,3,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1003,75011,FR,,"EC310552000091, EC310552000182"
+#1003,client1003@example.invalid,,,,,,,,,,,,2026-09-02 13:48:40 +0200,2,Assiette en céramique,29.00,PLT-CER,,,,,
+#1003,client1003@example.invalid,,,,,,,,,,,,2026-09-02 13:48:40 +0200,1,Coussin en lin,49.00,COU-LIN,,,,,
+#1004,client1004@example.invalid,paid,2026-09-02 13:49:03 +0200,fulfilled,2026-09-02 15:00:00 +0200,CHF,63.90,7.90,5.38,71.80,0.00,Standard (2-3 jours),2026-09-02 13:48:23 +0200,1,Carnet ligné A5,14.90,CAR-A5,Client démo 1004,3011,CH,,PA480120074CH
+#1004,client1004@example.invalid,,,,,,,,,,,,2026-09-02 13:48:23 +0200,1,Coussin en lin,49.00,COU-LIN,,,,,
+#1005,client1005@example.invalid,paid,2026-09-03 21:35:20 +0200,fulfilled,2026-09-05 15:00:00 +0200,CHF,178.00,14.90,14.45,192.90,0.00,Express 24h,2026-09-03 21:34:40 +0200,2,Plaid en laine,89.00,PLD-LAI,Client démo 1005,2000,CH,,
+#1006,client1006@example.invalid,paid,2026-09-03 12:04:03 +0200,fulfilled,2026-09-04 15:00:00 +0200,CHF,95.80,0.00,7.18,95.80,0.00,Standard (2-3 jours),2026-09-03 12:03:23 +0200,2,Savon artisanal,8.90,SAV-ART,Client démo 1006,1205,CH,,PA480120111CH
+#1006,client1006@example.invalid,,,,,,,,,,,,2026-09-03 12:03:23 +0200,2,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1007,client1007@example.invalid,paid,2026-09-04 12:49:27 +0200,fulfilled,2026-09-06 15:00:00 +0200,CHF,58.00,7.90,4.94,65.90,0.00,Standard (2-3 jours),2026-09-04 12:48:47 +0200,2,Assiette en céramique,29.00,PLT-CER,Client démo 1007,6900,CH,,PA480120148CH
+#1008,client1008@example.invalid,paid,2026-09-04 16:05:26 +0200,fulfilled,2026-09-06 15:00:00 +0200,CHF,188.00,0.00,14.09,188.00,0.00,Standard (2-3 jours),2026-09-04 16:04:46 +0200,1,Lampe de bureau,119.00,LMP-BUR,Client démo 1008,2000,CH,,PA480120185CH
+#1008,client1008@example.invalid,,,,,,,,,,,,2026-09-04 16:04:46 +0200,1,Vase en verre soufflé,69.00,VAS-VER,,,,,
+#1009,client1009@example.invalid,paid,2026-09-05 13:33:35 +0200,fulfilled,2026-09-06 15:00:00 +0200,EUR,24.00,12.90,0.00,36.90,0.00,International,2026-09-05 13:32:55 +0200,1,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1009,75011,FR,,EC310552000273
+#1010,client1010@example.invalid,paid,2026-09-05 15:52:16 +0200,fulfilled,2026-09-07 15:00:00 +0200,EUR,209.50,0.00,0.00,209.50,0.00,International,2026-09-05 15:51:36 +0200,1,Plaid en laine,89.00,PLD-LAI,Client démo 1010,10117,DE,,EC310552000364
+#1010,client1010@example.invalid,,,,,,,,,,,,2026-09-05 15:51:36 +0200,2,Planche en bois d'olivier,54.00,PLA-OLI,,,,,
+#1010,client1010@example.invalid,,,,,,,,,,,,2026-09-05 15:51:36 +0200,1,Thé vert bio 100 g,12.50,THE-VRT,,,,,
+#1011,client1011@example.invalid,paid,2026-09-06 10:18:07 +0200,fulfilled,2026-09-06 15:00:00 +0200,EUR,24.00,12.90,0.00,36.90,0.00,International,2026-09-06 10:17:27 +0200,1,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1011,10117,DE,,EC310552000455
+#1012,client1012@example.invalid,paid,2026-09-06 14:13:32 +0200,fulfilled,2026-09-08 15:00:00 +0200,CHF,75.90,7.90,6.28,83.80,0.00,Standard (2-3 jours),2026-09-06 14:12:52 +0200,1,Assiette en céramique,29.00,PLT-CER,Client démo 1012,1003,CH,,PA480120222CH
+#1012,client1012@example.invalid,,,,,,,,,,,,2026-09-06 14:12:52 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,,,,,
+#1012,client1012@example.invalid,,,,,,,,,,,,2026-09-06 14:12:52 +0200,1,Carnet ligné A5,14.90,CAR-A5,,,,,
+#1013,client1013@example.invalid,paid,2026-09-07 13:16:09 +0200,fulfilled,2026-09-08 15:00:00 +0200,CHF,405.00,0.00,30.35,405.00,0.00,Standard (2-3 jours),2026-09-07 13:15:29 +0200,3,Lampe de bureau,119.00,LMP-BUR,Client démo 1013,8001,CH,,"PA480120259CH, PA480120296CH"
+#1013,client1013@example.invalid,,,,,,,,,,,,2026-09-07 13:15:29 +0200,2,Tasse en grès émaillé,24.00,MUG-GRS,,,,,
+#1014,client1014@example.invalid,paid,2026-09-07 19:47:36 +0200,fulfilled,2026-09-09 15:00:00 +0200,CHF,116.40,0.00,8.72,116.40,0.00,Standard (2-3 jours),2026-09-07 19:46:56 +0200,1,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1014,1205,CH,,PA480120333CH
+#1014,client1014@example.invalid,,,,,,,,,,,,2026-09-07 19:46:56 +0200,1,Plaid en laine,89.00,PLD-LAI,,,,,
+#1014,client1014@example.invalid,,,,,,,,,,,,2026-09-07 19:46:56 +0200,1,Carnet ligné A5,14.90,CAR-A5,,,,,
+#1015,client1015@example.invalid,paid,2026-09-08 12:42:20 +0200,fulfilled,2026-09-09 15:00:00 +0200,CHF,38.90,7.90,3.51,46.80,0.00,Standard (2-3 jours),2026-09-08 12:41:40 +0200,1,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1015,3011,CH,,PA480120370CH
+#1015,client1015@example.invalid,,,,,,38.90,7.90,,,,,2026-09-08 12:41:40 +0200,1,Carnet ligné A5,14.90,CAR-A5,,,,,
+#1016,client1016@example.invalid,paid,2026-09-08 08:43:44 +0200,fulfilled,2026-09-08 15:00:00 +0200,CHF,138.00,0.00,10.34,138.00,0.00,Retrait en boutique,2026-09-08 08:43:04 +0200,2,Vase en verre soufflé,69.00,VAS-VER,Client démo 1016,8001,CH,,
+#1017,client1017@example.invalid,paid,2026-09-09 20:42:41 +0200,fulfilled,2026-09-11 15:00:00 +0200,CHF,32.00,7.90,2.99,39.90,0.00,Standard (2-3 jours),2026-09-09 20:42:01 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1017,3011,CH,,PA480120407CH
+#1018,client1018@example.invalid,paid,2026-09-09 20:28:22 +0200,fulfilled,2026-09-10 15:00:00 +0200,EUR,119.00,12.90,0.00,131.90,0.00,International,2026-09-09 20:27:42 +0200,1,Lampe de bureau,119.00,LMP-BUR,Client démo 1018,1010,AT,,EC310552000546
+#1019,client1019@example.invalid,paid,2026-09-10 15:39:58 +0200,fulfilled,2026-09-12 15:00:00 +0200,CHF,93.00,0.00,6.97,93.00,0.00,Standard (2-3 jours),2026-09-10 15:39:18 +0200,1,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1019,1205,CH,,PA480120444CH
+#1019,client1019@example.invalid,,,,,,,,,,,,2026-09-10 15:39:18 +0200,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1020,client1020@example.invalid,paid,2026-09-10 10:13:24 +0200,fulfilled,2026-09-11 15:00:00 +0200,CHF,277.00,0.00,20.76,277.00,0.00,Standard (2-3 jours),2026-09-10 10:12:44 +0200,1,Plaid en laine,89.00,PLD-LAI,Client démo 1020,3011,CH,,"PA480120481CH, PA480120518CH"
+#1020,client1020@example.invalid,,,,,,,,,,,,2026-09-10 10:12:44 +0200,1,Lampe de bureau,119.00,LMP-BUR,,,,,
+#1020,client1020@example.invalid,,,,,,,,,,,,2026-09-10 10:12:44 +0200,1,Vase en verre soufflé,69.00,VAS-VER,,,,,
+#1021,client1021@example.invalid,paid,2026-09-11 11:54:51 +0200,fulfilled,2026-09-13 15:00:00 +0200,CHF,89.00,14.90,7.79,103.90,0.00,Express 24h,2026-09-11 11:54:11 +0200,1,Plaid en laine,89.00,PLD-LAI,Client démo 1021,6900,CH,,
+#1022,client1022@example.invalid,paid,2026-09-11 09:13:01 +0200,fulfilled,2026-09-11 15:00:00 +0200,CHF,56.00,7.90,4.79,63.90,0.00,Standard (2-3 jours),2026-09-11 09:12:21 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1022,2000,CH,,PA480120555CH
+#1022,client1022@example.invalid,,,,,,,,,,,,2026-09-11 09:12:21 +0200,1,Tasse en grès émaillé,24.00,MUG-GRS,,,,,
+#1023,client1023@example.invalid,paid,2026-09-12 10:43:04 +0200,fulfilled,2026-09-13 15:00:00 +0200,CHF,65.50,14.90,6.02,80.40,0.00,Express 24h,2026-09-12 10:42:24 +0200,1,Assiette en céramique,29.00,PLT-CER,Client démo 1023,1205,CH,,
+#1023,client1023@example.invalid,,,,,,,,,,,,2026-09-12 10:42:24 +0200,1,Tasse en grès émaillé,24.00,MUG-GRS,,,,,
+#1023,client1023@example.invalid,,,,,,,,,,,,2026-09-12 10:42:24 +0200,1,Thé vert bio 100 g,12.50,THE-VRT,,,,,
+#1024,client1024@example.invalid,paid,2026-09-12 08:43:56 +0200,fulfilled,2026-09-13 15:00:00 +0200,CHF,110.00,0.00,8.24,110.00,0.00,Standard (2-3 jours),2026-09-12 08:43:16 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1024,1205,CH,,PA480120592CH
+#1024,client1024@example.invalid,,,,,,,,,,,,2026-09-12 08:43:16 +0200,2,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1025,client1025@example.invalid,paid,2026-09-13 13:27:23 +0200,fulfilled,2026-09-15 15:00:00 +0200,CHF,24.00,7.90,2.39,31.90,0.00,Standard (2-3 jours),2026-09-13 13:26:43 +0200,1,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1025,8001,CH,,PA480120629CH
+#1026,client1026@example.invalid,paid,2026-09-13 18:05:21 +0200,fulfilled,2026-09-15 15:00:00 +0200,CHF,25.00,7.90,2.47,32.90,0.00,Standard (2-3 jours),2026-09-13 18:04:41 +0200,2,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1026,6900,CH,,PA480120666CH
+#1027,client1027@example.invalid,paid,2026-09-14 14:55:03 +0200,fulfilled,2026-09-14 15:00:00 +0200,CHF,181.90,0.00,13.63,181.90,0.00,Standard (2-3 jours),2026-09-14 14:54:23 +0200,1,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1027,6900,CH,,PA480120703CH
+#1027,client1027@example.invalid,,,,,,,,,,,,2026-09-14 14:54:23 +0200,1,Savon artisanal,8.90,SAV-ART,,,,,
+#1027,client1027@example.invalid,,,,,,,,,,,,2026-09-14 14:54:23 +0200,1,Lampe de bureau,119.00,LMP-BUR,,,,,
+#1028,client1028@example.invalid,paid,2026-09-14 07:57:28 +0200,fulfilled,2026-09-16 15:00:00 +0200,CHF,142.00,0.00,10.64,142.00,0.00,Standard (2-3 jours),2026-09-14 07:56:48 +0200,1,Assiette en céramique,29.00,PLT-CER,Client démo 1028,6900,CH,,PA480120740CH
+#1028,client1028@example.invalid,,,,,,,,,,,,2026-09-14 07:56:48 +0200,1,Tasse en grès émaillé,24.00,MUG-GRS,,,,,
+#1028,client1028@example.invalid,,,,,,,,,,,,2026-09-14 07:56:48 +0200,1,Plaid en laine,89.00,PLD-LAI,,,,,
+#1029,client1029@example.invalid,paid,2026-09-15 14:25:26 +0200,fulfilled,2026-09-16 15:00:00 +0200,CHF,32.00,7.90,2.99,39.90,0.00,Standard (2-3 jours),2026-09-15 14:24:46 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1029,1205,CH,,PA480120777CH
+#1030,client1030@example.invalid,paid,2026-09-15 19:03:47 +0200,fulfilled,2026-09-16 15:00:00 +0200,CHF,39.00,7.90,3.51,46.90,0.00,Standard (2-3 jours),2026-09-15 19:03:07 +0200,1,Kit jardin d'herbes,39.00,JAR-HRB,Client démo 1030,6900,CH,,PA480120814CH
+#1031,client1031@example.invalid,paid,2026-09-16 20:05:25 +0200,fulfilled,2026-09-18 15:00:00 +0200,CHF,49.00,14.90,4.79,63.90,0.00,Express 24h,2026-09-16 20:04:45 +0200,1,Coussin en lin,49.00,COU-LIN,Client démo 1031,3011,CH,,
+#1032,client1032@example.invalid,paid,2026-09-16 16:02:31 +0200,fulfilled,2026-09-16 15:00:00 +0200,CHF,88.00,0.00,6.59,88.00,0.00,Standard (2-3 jours),2026-09-16 16:01:51 +0200,1,Coussin en lin,49.00,COU-LIN,Client démo 1032,6900,CH,,PA480120851CH
+#1032,client1032@example.invalid,,,,,,,,,,,,2026-09-16 16:01:51 +0200,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1033,client1033@example.invalid,paid,2026-09-17 19:13:50 +0200,fulfilled,2026-09-18 15:00:00 +0200,CHF,49.00,7.90,4.26,56.90,0.00,Standard (2-3 jours),2026-09-17 19:13:10 +0200,1,Coussin en lin,49.00,COU-LIN,Client démo 1033,1003,CH,,PA480120888CH
+#1034,client1034@example.invalid,paid,2026-09-17 16:07:41 +0200,fulfilled,2026-09-19 15:00:00 +0200,EUR,58.00,12.90,0.00,70.90,0.00,International,2026-09-17 16:07:01 +0200,2,Assiette en céramique,29.00,PLT-CER,Client démo 1034,20121,IT,,EC310552000637
+#1035,client1035@example.invalid,paid,2026-09-18 16:01:41 +0200,fulfilled,2026-09-18 15:00:00 +0200,CHF,101.00,14.90,8.68,115.90,0.00,Express 24h,2026-09-18 16:01:01 +0200,1,Vase en verre soufflé,69.00,VAS-VER,Client démo 1035,1003,CH,,
+#1035,client1035@example.invalid,,,,,,,,,,,,2026-09-18 16:01:01 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,,,,,
+#1036,client1036@example.invalid,paid,2026-09-18 15:35:40 +0200,fulfilled,2026-09-19 15:00:00 +0200,CHF,61.50,7.90,5.20,69.40,0.00,Standard (2-3 jours),2026-09-18 15:35:00 +0200,1,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1036,6900,CH,,PA480120925CH
+#1036,client1036@example.invalid,,,,,,,,,,,,2026-09-18 15:35:00 +0200,1,Coussin en lin,49.00,COU-LIN,,,,,
+#1037,client1037@example.invalid,refunded,2026-09-19 21:38:09 +0200,unfulfilled,,CHF,58.00,7.90,4.94,65.90,0.00,Standard (2-3 jours),2026-09-19 21:37:29 +0200,2,Assiette en céramique,29.00,PLT-CER,Client démo 1037,2000,CH,2026-09-20 09:00:00 +0200,
+#1038,client1038@example.invalid,paid,2026-09-19 07:14:42 +0200,fulfilled,2026-09-21 15:00:00 +0200,CHF,66.40,7.90,5.57,74.30,0.00,Standard (2-3 jours),2026-09-19 07:14:02 +0200,1,Kit jardin d'herbes,39.00,JAR-HRB,Client démo 1038,8001,CH,,PA480120962CH
+#1038,client1038@example.invalid,,,,,,,,,,,,2026-09-19 07:14:02 +0200,1,Carnet ligné A5,14.90,CAR-A5,,,,,
+#1038,client1038@example.invalid,,,,,,,,,,,,2026-09-19 07:14:02 +0200,1,Thé vert bio 100 g,12.50,THE-VRT,,,,,
+#1039,client1039@example.invalid,paid,2026-09-20 07:28:06 +0200,fulfilled,2026-09-22 15:00:00 +0200,CHF,49.00,7.90,4.26,56.90,0.00,Standard (2-3 jours),2026-09-20 07:27:26 +0200,1,Coussin en lin,49.00,COU-LIN,Client démo 1039,1003,CH,,PA480120999CH
+#1040,client1040@example.invalid,paid,2026-09-20 08:34:51 +0200,fulfilled,2026-09-20 15:00:00 +0200,CHF,205.00,0.00,15.36,205.00,0.00,Standard (2-3 jours),2026-09-20 08:34:11 +0200,1,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1040,1205,CH,,"PA480121036CH, PA480121073CH"
+#1040,client1040@example.invalid,,,,,,,,,,,,2026-09-20 08:34:11 +0200,1,Planche en bois d'olivier,54.00,PLA-OLI,,,,,
+#1040,client1040@example.invalid,,,,,,,,,,,,2026-09-20 08:34:11 +0200,2,Coussin en lin,49.00,COU-LIN,,,,,
+#1040,client1040@example.invalid,,,,,,,,,,,,2026-09-20 08:34:11 +0200,1,Assiette en céramique,29.00,PLT-CER,,,,,
+#1041,client1041@example.invalid,paid,2026-09-21 19:46:17 +0200,fulfilled,2026-09-21 15:00:00 +0200,CHF,32.00,7.90,2.99,39.90,0.00,Standard (2-3 jours),2026-09-21 19:45:37 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1041,1003,CH,,PA480121110CH
+#1042,client1042@example.invalid,paid,2026-09-21 08:41:56 +0200,fulfilled,2026-09-21 15:00:00 +0200,CHF,128.90,0.00,9.66,128.90,0.00,Standard (2-3 jours),2026-09-21 08:41:16 +0200,2,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1042,1003,CH,,PA480121147CH
+#1042,client1042@example.invalid,,,,,,,,,,,,2026-09-21 08:41:16 +0200,1,Plaid en laine,89.00,PLD-LAI,,,,,
+#1042,client1042@example.invalid,,,,,,,,,,,,2026-09-21 08:41:16 +0200,1,Carnet ligné A5,14.90,CAR-A5,,,,,
+#1043,client1043@example.invalid,paid,2026-09-22 21:18:27 +0200,fulfilled,2026-09-24 15:00:00 +0200,CHF,64.00,14.90,5.91,78.90,0.00,Express 24h,2026-09-22 21:17:47 +0200,2,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1043,3011,CH,,
+#1044,client1044@example.invalid,paid,2026-09-22 08:41:39 +0200,fulfilled,2026-09-23 15:00:00 +0200,CHF,119.00,0.00,8.92,119.00,0.00,Standard (2-3 jours),2026-09-22 08:40:59 +0200,1,Lampe de bureau,119.00,LMP-BUR,Client démo 1044,6900,CH,,PA480121184CH
+#1045,client1045@example.invalid,paid,2026-09-23 07:40:33 +0200,fulfilled,2026-09-25 15:00:00 +0200,CHF,276.00,0.00,20.68,276.00,0.00,Standard (2-3 jours),2026-09-23 07:39:53 +0200,1,Plaid en laine,89.00,PLD-LAI,Client démo 1045,6900,CH,,PA480121221CH
+#1045,client1045@example.invalid,,,,,,,,,,,,2026-09-23 07:39:53 +0200,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1045,client1045@example.invalid,,,,,,,,,,,,2026-09-23 07:39:53 +0200,1,Assiette en céramique,29.00,PLT-CER,,,,,
+#1045,client1045@example.invalid,,,,,,,,,,,,2026-09-23 07:39:53 +0200,1,Lampe de bureau,119.00,LMP-BUR,,,,,
+#1046,client1046@example.invalid,paid,2026-09-23 21:23:42 +0200,fulfilled,2026-09-25 15:00:00 +0200,EUR,69.00,12.90,0.00,81.90,0.00,International,2026-09-23 21:23:02 +0200,1,Vase en verre soufflé,69.00,VAS-VER,Client démo 1046,1010,AT,,PA480121258CH
+#1047,client1047@example.invalid,paid,2026-09-24 15:25:20 +0200,fulfilled,2026-09-25 15:00:00 +0200,EUR,221.90,0.00,0.00,221.90,0.00,International,2026-09-24 15:24:40 +0200,2,Plaid en laine,89.00,PLD-LAI,Client démo 1047,69002,FR,,EC310552000728
+#1047,client1047@example.invalid,,,,,,,,,,,,2026-09-24 15:24:40 +0200,1,Assiette en céramique,29.00,PLT-CER,,,,,
+#1047,client1047@example.invalid,,,,,,,,,,,,2026-09-24 15:24:40 +0200,1,Carnet ligné A5,14.90,CAR-A5,,,,,
+#1048,client1048@example.invalid,paid,2026-09-24 09:39:39 +0200,fulfilled,2026-09-24 15:00:00 +0200,EUR,27.40,12.90,0.00,40.30,0.00,International,2026-09-24 09:38:59 +0200,1,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1048,1010,AT,,EC310552000819
+#1048,client1048@example.invalid,,,,,,,,,,,,2026-09-24 09:38:59 +0200,1,Carnet ligné A5,14.90,CAR-A5,,,,,
+#1049,client1049@example.invalid,paid,2026-09-25 14:17:05 +0200,fulfilled,2026-09-25 15:00:00 +0200,CHF,286.00,0.00,21.43,286.00,0.00,Standard (2-3 jours),2026-09-25 14:16:25 +0200,1,Coussin en lin,49.00,COU-LIN,Client démo 1049,8001,CH,,PA480121295CH
+#1049,client1049@example.invalid,,,,,,,,,,,,2026-09-25 14:16:25 +0200,1,Assiette en céramique,29.00,PLT-CER,,,,,
+#1049,client1049@example.invalid,,,,,,,,,,,,2026-09-25 14:16:25 +0200,1,Lampe de bureau,119.00,LMP-BUR,,,,,
+#1049,client1049@example.invalid,,,,,,,,,,,,2026-09-25 14:16:25 +0200,1,Plaid en laine,89.00,PLD-LAI,,,,,
+#1050,client1050@example.invalid,paid,2026-09-25 17:47:32 +0200,fulfilled,2026-09-25 15:00:00 +0200,CHF,48.00,7.90,4.19,55.90,0.00,Standard (2-3 jours),2026-09-25 17:46:52 +0200,2,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1050,3011,CH,,PA480121332CH
+#1051,client1051@example.invalid,paid,2026-09-26 13:16:09 +0200,fulfilled,2026-09-28 15:00:00 +0200,CHF,17.80,7.90,1.93,25.70,0.00,Standard (2-3 jours),2026-09-26 13:15:29 +0200,2,Savon artisanal,8.90,SAV-ART,Client démo 1051,1003,CH,,PA480121332CH
+#1052,client1052@example.invalid,paid,2026-09-26 12:06:18 +0200,fulfilled,2026-09-27 15:00:00 +0200,CHF,259.00,14.90,20.52,273.90,0.00,Express 24h,2026-09-26 12:05:38 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1052,6900,CH,,
+#1052,client1052@example.invalid,,,,,,,,,,,,2026-09-26 12:05:38 +0200,2,Plaid en laine,89.00,PLD-LAI,,,,,
+#1052,client1052@example.invalid,,,,,,,,,,,,2026-09-26 12:05:38 +0200,1,Coussin en lin,49.00,COU-LIN,,,,,
+#1053,client1053@example.invalid,paid,2026-09-27 20:27:42 +0200,fulfilled,2026-09-29 15:00:00 +0200,EUR,14.90,12.90,0.00,27.80,0.00,International,2026-09-27 20:27:02 +0200,1,Carnet ligné A5,14.90,CAR-A5,Client démo 1053,75011,FR,,EC310552000910
+#1054,client1054@example.invalid,paid,2026-09-27 13:16:52 +0200,fulfilled,2026-09-27 15:00:00 +0200,CHF,29.00,7.90,2.76,36.90,0.00,Standard (2-3 jours),2026-09-27 13:16:12 +0200,1,Assiette en céramique,29.00,PLT-CER,Client démo 1054,1003,CH,,PA480121369CH
+#1055,client1055@example.invalid,paid,2026-09-28 09:48:07 +0200,fulfilled,2026-09-30 15:00:00 +0200,EUR,78.00,12.90,0.00,90.90,0.00,International,2026-09-28 09:47:27 +0200,2,Kit jardin d'herbes,39.00,JAR-HRB,Client démo 1055,1010,AT,,EC310552001001
+#1056,client1056@example.invalid,paid,2026-09-28 14:55:59 +0200,fulfilled,2026-09-30 15:00:00 +0200,CHF,209.50,0.00,15.70,209.50,0.00,Standard (2-3 jours),2026-09-28 14:55:19 +0200,1,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1056,8001,CH,,PA480121406CH
+#1056,client1056@example.invalid,,,,,,,,,,,,2026-09-28 14:55:19 +0200,1,Lampe de bureau,119.00,LMP-BUR,,,,,
+#1056,client1056@example.invalid,,,,,,,,,,,,2026-09-28 14:55:19 +0200,2,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1057,client1057@example.invalid,paid,2026-09-29 18:25:22 +0200,fulfilled,2026-09-29 15:00:00 +0200,CHF,202.00,0.00,15.14,202.00,0.00,Standard (2-3 jours),2026-09-29 18:24:42 +0200,2,Vase en verre soufflé,69.00,VAS-VER,Client démo 1057,1003,CH,,PA480121443CH
+#1057,client1057@example.invalid,,,,,,,,,,,,2026-09-29 18:24:42 +0200,2,Bougie parfumée cèdre,32.00,BGI-CDR,,,,,
+#1058,client1058@example.invalid,paid,2026-09-29 17:42:51 +0200,fulfilled,2026-09-30 15:00:00 +0200,CHF,14.90,7.90,1.71,22.80,0.00,Standard (2-3 jours),,1,Carnet ligné A5,14.90,CAR-A5,Client démo 1058,2000,CH,,PA480121480CH
+#1059,client1059@example.invalid,paid,2026-09-30 10:04:32 +0200,fulfilled,2026-10-02 15:00:00 +0200,CHF,107.80,0.00,8.08,107.80,0.00,Standard (2-3 jours),2026-09-30 10:03:52 +0200,2,Kit jardin d'herbes,39.00,JAR-HRB,Client démo 1059,6900,CH,,PA480121517CH
+#1059,client1059@example.invalid,,,,,,,,,,,,2026-09-30 10:03:52 +0200,2,Carnet ligné A5,14.90,CAR-A5,,,,,
+#1060,client1060@example.invalid,paid,2026-09-30 17:21:52 +0200,fulfilled,2026-10-02 15:00:00 +0200,CHF,53.90,14.90,5.16,68.80,0.00,Express 24h,2026-09-30 17:21:12 +0200,1,Carnet ligné A5,14.90,CAR-A5,Client démo 1060,6900,CH,,
+#1060,client1060@example.invalid,,,,,,,,,,,,2026-09-30 17:21:12 +0200,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1061,client1061@example.invalid,paid,2026-10-01 09:15:06 +0200,fulfilled,2026-10-02 15:00:00 +0200,CHF,108.00,0.00,8.09,108.00,0.00,Standard (2-3 jours),2026-10-01 09:14:26 +0200,2,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1061,6900,CH,,PA480121554CH
+#1062,client1062@example.invalid,paid,2026-10-01 11:23:36 +0200,fulfilled,2026-10-01 15:00:00 +0200,CHF,192.00,0.00,14.39,192.00,0.00,Retrait en boutique,2026-10-01 11:22:56 +0200,1,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1062,6900,CH,,
+#1062,client1062@example.invalid,,,,,,,,,,,,2026-10-01 11:22:56 +0200,2,Vase en verre soufflé,69.00,VAS-VER,,,,,
+#1063,client1063@example.invalid,paid,2026-10-02 07:41:17 +0200,fulfilled,2026-10-02 15:00:00 +0200,CHF,39.00,7.90,3.51,46.90,0.00,Standard (2-3 jours),2026-10-02 07:40:37 +0200,1,Kit jardin d'herbes,39.00,JAR-HRB,Client démo 1063,6900,CH,,PA480121591CH
+#1064,client1064@example.invalid,paid,2026-10-02 08:22:05 +0200,fulfilled,2026-10-03 15:00:00 +0200,CHF,49.00,14.90,4.79,63.90,0.00,Express 24h,2026-10-02 08:21:25 +0200,1,Coussin en lin,49.00,COU-LIN,Client démo 1064,1205,CH,,
+#1065,client1065@example.invalid,paid,2026-10-03 17:28:25 +0200,fulfilled,2026-10-03 15:00:00 +0200,CHF,145.90,0.00,10.93,145.90,0.00,Standard (2-3 jours),2026-10-03 17:27:45 +0200,1,Plaid en laine,89.00,PLD-LAI,Client démo 1065,1205,CH,,PA480121628CH
+#1065,client1065@example.invalid,,,,,,,,,,,,2026-10-03 17:27:45 +0200,2,Tasse en grès émaillé,24.00,MUG-GRS,,,,,
+#1065,client1065@example.invalid,,,,,,,,,,,,2026-10-03 17:27:45 +0200,1,Savon artisanal,8.90,SAV-ART,,,,,
+#1066,client1066@example.invalid,paid,2026-10-03 14:28:40 +0200,fulfilled,2026-10-05 15:00:00 +0200,CHF,46.90,7.90,4.11,54.80,0.00,Standard (2-3 jours),2026-10-03 14:28:00 +0200,1,Carnet ligné A5,14.90,CAR-A5,Client démo 1066,3011,CH,,PA480121665CH
+#1066,client1066@example.invalid,,,,,,,,,,,,2026-10-03 14:28:00 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,,,,,
+#1067,client1067@example.invalid,paid,2026-10-04 14:29:20 +0200,fulfilled,2026-10-06 15:00:00 +0200,CHF,8.90,7.90,1.26,16.80,0.00,Standard (2-3 jours),2026-10-04 14:28:40 +0200,1,Savon artisanal,8.90,SAV-ART,Client démo 1067,1205,CH,,PA480121702CH
+#1068,client1068@example.invalid,paid,2026-10-04 11:19:03 +0200,fulfilled,2026-10-04 15:00:00 +0200,CHF,32.00,0.00,2.40,32.00,0.00,Retrait en boutique,2026-10-04 11:18:23 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1068,1003,CH,,
+#1069,client1069@example.invalid,paid,2026-10-05 18:06:25 +0200,fulfilled,2026-10-05 15:00:00 +0200,CHF,144.00,0.00,10.79,144.00,0.00,Standard (2-3 jours),2026-10-05 18:05:45 +0200,2,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1069,8001,CH,,PA480121739CH
+#1069,client1069@example.invalid,,,,,,,,,,,,2026-10-05 18:05:45 +0200,1,Lampe de bureau,119.00,LMP-BUR,,,,,
+#1070,client1070@example.invalid,paid,2026-10-05 20:26:57 +0200,fulfilled,2026-10-07 15:00:00 +0200,CHF,89.00,0.00,6.67,89.00,0.00,Standard (2-3 jours),2026-10-05 20:26:17 +0200,1,Plaid en laine,89.00,PLD-LAI,Client démo 1070,2000,CH,,PA480121776CH
+#1071,client1071@example.invalid,paid,2026-10-06 16:55:18 +0200,fulfilled,2026-10-06 15:00:00 +0200,CHF,47.90,7.90,4.18,55.80,0.00,Standard (2-3 jours),2026-10-06 16:54:38 +0200,1,Savon artisanal,8.90,SAV-ART,Client démo 1071,6900,CH,,PA480121813CH
+#1071,client1071@example.invalid,,,,,,,,,,,,2026-10-06 16:54:38 +0200,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1072,client1072@example.invalid,paid,2026-10-06 07:34:22 +0200,fulfilled,2026-10-06 15:00:00 +0200,CHF,25.00,7.90,2.47,32.90,0.00,Standard (2-3 jours),2026-10-06 07:33:42 +0200,2,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1072,8001,CH,,PA480121850CH
+#1073,client1073@example.invalid,paid,2026-10-07 14:38:28 +0200,fulfilled,2026-10-07 15:00:00 +0200,EUR,8.90,12.90,0.00,21.80,0.00,International,2026-10-07 14:37:48 +0200,1,Savon artisanal,8.90,SAV-ART,Client démo 1073,20121,IT,,EC310552001092
+#1074,client1074@example.invalid,paid,2026-10-07 16:02:27 +0200,fulfilled,2026-10-07 15:00:00 +0200,CHF,128.00,0.00,9.59,128.00,0.00,Retrait en boutique,2026-10-07 16:01:47 +0200,1,Plaid en laine,89.00,PLD-LAI,Client démo 1074,8001,CH,,
+#1074,client1074@example.invalid,,,,,,,,,,,,2026-10-07 16:01:47 +0200,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1075,client1075@example.invalid,paid,2026-10-08 11:07:35 +0200,fulfilled,2026-10-09 15:00:00 +0200,EUR,49.00,12.90,0.00,61.90,0.00,International,2026-10-08 11:06:55 +0200,1,Coussin en lin,49.00,COU-LIN,Client démo 1075,1010,AT,,EC310552001183
+#1076,client1076@example.invalid,paid,2026-10-08 09:10:04 +0200,fulfilled,2026-10-08 15:00:00 +0200,CHF,143.00,0.00,10.72,143.00,0.00,Standard (2-3 jours),2026-10-08 09:09:24 +0200,1,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1076,1205,CH,,PA480121887CH
+#1076,client1076@example.invalid,,,,,,,,,,,,2026-10-08 09:09:24 +0200,1,Plaid en laine,89.00,PLD-LAI,,,,,
+#1077,client1077@example.invalid,paid,2026-10-09 07:09:00 +0200,fulfilled,2026-10-10 15:00:00 +0200,CHF,32.00,14.90,3.51,46.90,0.00,Express 24h,2026-10-09 07:08:20 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1077,8001,CH,,
+#1078,client1078@example.invalid,paid,2026-10-09 20:51:12 +0200,fulfilled,2026-10-09 15:00:00 +0200,EUR,29.00,12.90,0.00,41.90,0.00,International,2026-10-09 20:50:32 +0200,1,Assiette en céramique,29.00,PLT-CER,Client démo 1078,1010,AT,,EC310552001274
+#1079,client1079@example.invalid,paid,2026-10-10 20:25:40 +0200,fulfilled,2026-10-10 15:00:00 +0200,CHF,98.00,0.00,7.34,98.00,0.00,Standard (2-3 jours),2026-10-10 20:25:00 +0200,2,Coussin en lin,49.00,COU-LIN,Client démo 1079,8001,CH,,PA480121924CH
+#1080,client1080@example.invalid,paid,2026-10-10 13:55:05 +0200,fulfilled,2026-10-12 15:00:00 +0200,CHF,36.50,7.90,3.33,44.40,0.00,Standard (2-3 jours),2026-10-10 13:54:25 +0200,1,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1080,1205,CH,,PA480121961CH
+#1080,client1080@example.invalid,,,,,,,,,,,,2026-10-10 13:54:25 +0200,1,Tasse en grès émaillé,24.00,MUG-GRS,,,,,
+#1081,client1081@example.invalid,paid,2026-10-11 21:48:41 +0200,fulfilled,2026-10-11 15:00:00 +0200,CHF,12.50,7.90,1.53,20.40,0.00,Standard (2-3 jours),2026-10-11 21:48:01 +0200,1,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1081,1205,CH,,PA480121998CH
+#1082,client1082@example.invalid,paid,2026-10-11 13:21:08 +0200,fulfilled,2026-10-12 15:00:00 +0200,EUR,195.00,0.00,0.00,195.00,0.00,International,2026-10-11 13:20:28 +0200,1,Vase en verre soufflé,69.00,VAS-VER,Client démo 1082,10117,DE,,"EC310552001365, EC310552001456"
+#1082,client1082@example.invalid,,,,,,,,,,,,2026-10-11 13:20:28 +0200,1,Planche en bois d'olivier,54.00,PLA-OLI,,,,,
+#1082,client1082@example.invalid,,,,,,,,,,,,2026-10-11 13:20:28 +0200,3,Tasse en grès émaillé,24.00,MUG-GRS,,,,,
+#1083,client1083@example.invalid,paid,2026-10-12 12:11:05 +0200,fulfilled,2026-10-13 15:00:00 +0200,CHF,32.00,7.90,2.99,39.90,0.00,Standard (2-3 jours),2026-10-12 12:10:25 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1083,1205,CH,,PA480122035CH
+#1084,client1084@example.invalid,paid,2026-10-12 07:57:28 +0200,fulfilled,2026-10-14 15:00:00 +0200,CHF,54.00,7.90,4.64,61.90,0.00,Standard (2-3 jours),2026-10-12 07:56:48 +0200,1,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1084,1003,CH,,PA480122072CH
+#1085,client1085@example.invalid,paid,2026-10-13 20:34:33 +0200,fulfilled,2026-10-15 15:00:00 +0200,CHF,178.00,0.00,13.34,178.00,0.00,Standard (2-3 jours),2026-10-13 20:33:53 +0200,2,Plaid en laine,89.00,PLD-LAI,Client démo 1085,6900,CH,,PA480122109CH
+#1086,client1086@example.invalid,paid,2026-10-13 19:54:24 +0200,fulfilled,2026-10-13 15:00:00 +0200,EUR,202.00,0.00,0.00,202.00,0.00,International,2026-10-13 19:53:44 +0200,1,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1086,69002,FR,,EC310552001547
+#1086,client1086@example.invalid,,,,,,,,,,,,2026-10-13 19:53:44 +0200,2,Plaid en laine,89.00,PLD-LAI,,,,,
+#1087,client1087@example.invalid,paid,2026-10-14 17:46:33 +0200,fulfilled,2026-10-14 15:00:00 +0200,CHF,39.00,14.90,4.04,53.90,0.00,Express 24h,2026-10-14 17:45:53 +0200,1,Kit jardin d'herbes,39.00,JAR-HRB,Client démo 1087,1205,CH,,
+#1088,client1088@example.invalid,paid,2026-10-14 18:58:29 +0200,fulfilled,2026-10-14 15:00:00 +0200,EUR,138.00,0.00,0.00,138.00,0.00,International,2026-10-14 18:57:49 +0200,1,Plaid en laine,89.00,PLD-LAI,Client démo 1088,1010,AT,,EC310552001638
+#1088,client1088@example.invalid,,,,,,,,,,,,2026-10-14 18:57:49 +0200,1,Coussin en lin,49.00,COU-LIN,,,,,
+#1089,client1089@example.invalid,paid,2026-10-15 09:00:43 +0200,fulfilled,2026-10-17 15:00:00 +0200,CHF,29.00,7.90,2.76,36.90,0.00,Standard (2-3 jours),2026-10-15 09:00:03 +0200,1,Assiette en céramique,29.00,PLT-CER,Client démo 1089,8001,CH,,PA480122146CH
+#1090,client1090@example.invalid,paid,2026-10-15 08:36:00 +0200,fulfilled,2026-10-17 15:00:00 +0200,CHF,266.00,0.00,19.93,266.00,0.00,Standard (2-3 jours),2026-10-15 08:35:20 +0200,1,Lampe de bureau,119.00,LMP-BUR,Client démo 1090,1205,CH,,PA480122183CH
+#1090,client1090@example.invalid,,,,,,,,,,,,2026-10-15 08:35:20 +0200,2,Planche en bois d'olivier,54.00,PLA-OLI,,,,,
+#1090,client1090@example.invalid,,,,,,,,,,,,2026-10-15 08:35:20 +0200,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1091,client1091@example.invalid,paid,2026-10-16 13:51:57 +0200,fulfilled,2026-10-16 15:00:00 +0200,EUR,30.30,12.90,0.00,43.20,0.00,International,2026-10-16 13:51:17 +0200,1,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1091,20121,IT,,EC310552001729
+#1091,client1091@example.invalid,,,,,,,,,,,,2026-10-16 13:51:17 +0200,2,Savon artisanal,8.90,SAV-ART,,,,,
+#1092,client1092@example.invalid,paid,2026-10-17 18:42:51 +0200,fulfilled,2026-10-19 15:00:00 +0200,CHF,21.40,7.90,2.20,29.30,0.00,Standard (2-3 jours),2026-10-17 18:42:11 +0200,1,Savon artisanal,8.90,SAV-ART,Client démo 1092,1205,CH,,PA480122220CH
+#1092,client1092@example.invalid,,,,,,,,,,,,2026-10-17 18:42:11 +0200,1,Thé vert bio 100 g,12.50,THE-VRT,,,,,
+#1093,client1093@example.invalid,paid,2026-10-17 16:47:42 +0200,fulfilled,2026-10-17 15:00:00 +0200,CHF,32.00,7.90,2.99,39.90,0.00,Standard (2-3 jours),2026-10-17 16:47:02 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1093,1205,CH,,PA480122257CH
+#1094,client1094@example.invalid,paid,2026-10-18 16:02:39 +0200,fulfilled,2026-10-20 15:00:00 +0200,CHF,21.40,7.90,2.20,29.30,0.00,Standard (2-3 jours),2026-10-18 16:01:59 +0200,1,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1094,2000,CH,,PA480122294CH
+#1094,client1094@example.invalid,,,,,,21.40,9.90,,,,,2026-10-18 16:01:59 +0200,1,Savon artisanal,8.90,SAV-ART,,,,,
+#1095,client1095@example.invalid,paid,2026-10-18 09:42:21 +0200,fulfilled,2026-10-18 15:00:00 +0200,CHF,12.50,7.90,1.53,20.40,0.00,Standard (2-3 jours),2026-10-18 09:41:41 +0200,1,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1095,8001,CH,,PA480122331CH
+#1096,client1096@example.invalid,paid,2026-10-19 13:33:41 +0200,fulfilled,2026-10-21 15:00:00 +0200,CHF,69.00,14.90,6.29,83.90,0.00,Express 24h,2026-10-19 13:33:01 +0200,1,Vase en verre soufflé,69.00,VAS-VER,Client démo 1096,6900,CH,,
+#1097,client1097@example.invalid,paid,2026-10-19 12:01:32 +0200,fulfilled,2026-10-20 15:00:00 +0200,CHF,25.00,14.90,2.99,39.90,0.00,Express 24h,2026-10-19 12:00:52 +0200,2,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1097,6900,CH,,
+#1098,client1098@example.invalid,paid,2026-10-20 15:52:30 +0200,fulfilled,2026-10-22 15:00:00 +0200,CHF,49.80,7.90,4.32,57.70,0.00,Standard (2-3 jours),2026-10-20 15:51:50 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1098,6900,CH,,PA480122368CH
+#1098,client1098@example.invalid,,,,,,,,,,,,2026-10-20 15:51:50 +0200,2,Savon artisanal,8.90,SAV-ART,,,,,
+#1099,client1099@example.invalid,paid,2026-10-20 10:23:35 +0200,fulfilled,2026-10-22 15:00:00 +0200,CHF,119.00,14.90,10.03,133.90,0.00,Express 24h,2026-10-20 10:22:55 +0200,1,Lampe de bureau,119.00,LMP-BUR,Client démo 1099,8001,CH,,
+#1100,client1100@example.invalid,paid,2026-10-21 12:03:41 +0200,fulfilled,2026-10-23 15:00:00 +0200,CHF,86.00,0.00,6.44,86.00,0.00,Standard (2-3 jours),2026-10-21 12:03:01 +0200,1,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1100,2000,CH,,PA480122405CH
+#1100,client1100@example.invalid,,,,,,,,,,,,2026-10-21 12:03:01 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,,,,,
+#1101,client1101@example.invalid,paid,2026-10-21 20:19:18 +0200,fulfilled,2026-10-23 15:00:00 +0200,CHF,57.90,7.90,4.93,65.80,0.00,Standard (2-3 jours),2026-10-21 20:18:38 +0200,1,Savon artisanal,8.90,SAV-ART,Client démo 1101,3011,CH,,PA480122442CH
+#1101,client1101@example.invalid,,,,,,,,,,,,2026-10-21 20:18:38 +0200,1,Coussin en lin,49.00,COU-LIN,,,,,
+#1102,client1102@example.invalid,paid,2026-10-22 10:49:40 +0200,fulfilled,2026-10-24 15:00:00 +0200,CHF,125.00,0.00,9.37,125.00,0.00,Standard (2-3 jours),2026-10-22 10:49:00 +0200,1,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1102,3011,CH,,PA480122479CH
+#1102,client1102@example.invalid,,,,,,,,,,,,2026-10-22 10:49:00 +0200,1,Bougie parfumée cèdre,32.00,BGI-CDR,,,,,
+#1102,client1102@example.invalid,,,,,,,,,,,,2026-10-22 10:49:00 +0200,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1103,client1103@example.invalid,paid,2026-10-22 19:31:11 +0200,fulfilled,2026-10-23 15:00:00 +0200,EUR,49.00,12.90,0.00,61.90,0.00,International,2026-10-22 19:30:31 +0200,1,Coussin en lin,49.00,COU-LIN,Client démo 1103,69002,FR,,PA480122516CH
+#1104,client1104@example.invalid,paid,2026-10-23 15:47:50 +0200,fulfilled,2026-10-24 15:00:00 +0200,CHF,29.00,7.90,2.76,36.90,0.00,Standard (2-3 jours),2026-10-23 15:47:10 +0200,1,Assiette en céramique,29.00,PLT-CER,Client démo 1104,3011,CH,,PA480122553CH
+#1105,client1105@example.invalid,paid,2026-10-23 13:37:16 +0200,fulfilled,2026-10-23 15:00:00 +0200,CHF,37.90,0.00,2.84,37.90,0.00,Retrait en boutique,2026-10-23 13:36:36 +0200,1,Assiette en céramique,29.00,PLT-CER,Client démo 1105,3011,CH,,
+#1105,client1105@example.invalid,,,,,,,,,,,,2026-10-23 13:36:36 +0200,1,Savon artisanal,8.90,SAV-ART,,,,,
+#1106,client1106@example.invalid,paid,2026-10-24 13:24:34 +0200,fulfilled,2026-10-26 15:00:00 +0100,CHF,53.80,7.90,4.62,61.70,0.00,Standard (2-3 jours),2026-10-24 13:23:54 +0200,1,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1106,8001,CH,,PA480122590CH
+#1106,client1106@example.invalid,,,,,,,,,,,,2026-10-24 13:23:54 +0200,2,Carnet ligné A5,14.90,CAR-A5,,,,,
+#1107,client1107@example.invalid,paid,2026-10-24 13:43:46 +0200,fulfilled,2026-10-25 15:00:00 +0100,CHF,148.80,0.00,11.15,148.80,0.00,Standard (2-3 jours),2026-10-24 13:43:06 +0200,2,Carnet ligné A5,14.90,CAR-A5,Client démo 1107,8001,CH,,PA480122627CH
+#1107,client1107@example.invalid,,,,,,,,,,,,2026-10-24 13:43:06 +0200,1,Lampe de bureau,119.00,LMP-BUR,,,,,
+#1108,client1108@example.invalid,paid,2026-10-25 08:27:45 +0100,fulfilled,2026-10-26 15:00:00 +0100,CHF,178.00,14.90,14.45,192.90,0.00,Express 24h,2026-10-25 08:27:05 +0100,2,Plaid en laine,89.00,PLD-LAI,Client démo 1108,1205,CH,,
+#1109,client1109@example.invalid,paid,2026-10-25 16:50:45 +0100,fulfilled,2026-10-26 15:00:00 +0100,CHF,64.00,14.90,5.91,78.90,0.00,Express 24h,2026-10-25 16:50:05 +0100,2,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1109,1003,CH,,
+#1110,client1110@example.invalid,paid,2026-10-26 15:15:31 +0100,fulfilled,2026-10-28 15:00:00 +0100,EUR,29.00,12.90,0.00,41.90,0.00,International,2026-10-26 15:14:51 +0100,1,Assiette en céramique,29.00,PLT-CER,Client démo 1110,20121,IT,,EC310552001820
+#1111,client1111@example.invalid,paid,2026-10-26 15:05:37 +0100,fulfilled,2026-10-28 15:00:00 +0100,CHF,158.00,0.00,11.84,158.00,0.00,Standard (2-3 jours),2026-10-26 15:04:57 +0100,1,Lampe de bureau,119.00,LMP-BUR,Client démo 1111,6900,CH,,"PA480122664CH, PA480122701CH"
+#1111,client1111@example.invalid,,,,,,,,,,,,2026-10-26 15:04:57 +0100,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1112,client1112@example.invalid,paid,2026-10-27 13:24:45 +0100,fulfilled,2026-10-27 15:00:00 +0100,EUR,8.90,12.90,0.00,21.80,0.00,International,2026-10-27 13:24:05 +0100,1,Savon artisanal,8.90,SAV-ART,Client démo 1112,20121,IT,,EC310552001911
+#1113,client1113@example.invalid,paid,2026-10-27 13:49:25 +0100,fulfilled,2026-10-29 15:00:00 +0100,CHF,217.50,14.90,17.41,232.40,0.00,Express 24h,2026-10-27 13:48:45 +0100,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1113,1003,CH,,
+#1113,client1113@example.invalid,,,,,,,,,,,,2026-10-27 13:48:45 +0100,1,Planche en bois d'olivier,54.00,PLA-OLI,,,,,
+#1113,client1113@example.invalid,,,,,,,,,,,,2026-10-27 13:48:45 +0100,1,Lampe de bureau,119.00,LMP-BUR,,,,,
+#1113,client1113@example.invalid,,,,,,,,,,,,2026-10-27 13:48:45 +0100,1,Thé vert bio 100 g,12.50,THE-VRT,,,,,
+#1114,client1114@example.invalid,paid,2026-10-28 18:23:07 +0100,fulfilled,2026-10-28 15:00:00 +0100,CHF,178.00,0.00,13.34,178.00,0.00,Standard (2-3 jours),2026-10-28 18:22:27 +0100,2,Plaid en laine,89.00,PLD-LAI,Client démo 1114,1205,CH,,PA480122738CH
+#1115,client1115@example.invalid,paid,2026-10-28 18:20:45 +0100,fulfilled,2026-10-29 15:00:00 +0100,CHF,63.00,7.90,5.31,70.90,0.00,Standard (2-3 jours),2026-10-28 18:20:05 +0100,1,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1115,1003,CH,,PA480122775CH
+#1115,client1115@example.invalid,,,,,,,,,,,,2026-10-28 18:20:05 +0100,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1116,client1116@example.invalid,paid,2026-10-29 15:58:21 +0100,fulfilled,2026-10-29 15:00:00 +0100,CHF,8.90,7.90,1.26,16.80,0.00,Standard (2-3 jours),2026-10-29 15:57:41 +0100,1,Savon artisanal,8.90,SAV-ART,Client démo 1116,8001,CH,,PA480122812CH
+#1117,client1117@example.invalid,paid,2026-10-29 14:43:44 +0100,fulfilled,2026-10-31 15:00:00 +0100,EUR,54.00,12.90,0.00,66.90,0.00,International,2026-10-29 14:43:04 +0100,1,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1117,20121,IT,,EC310552002002
+#1118,client1118@example.invalid,paid,2026-10-30 13:51:30 +0100,fulfilled,2026-10-30 15:00:00 +0100,CHF,69.00,7.90,5.76,76.90,0.00,Standard (2-3 jours),2026-10-30 13:50:50 +0100,1,Vase en verre soufflé,69.00,VAS-VER,Client démo 1118,2000,CH,,PA480122849CH
+#1119,client1119@example.invalid,paid,2026-10-30 10:55:41 +0100,fulfilled,2026-11-01 15:00:00 +0100,CHF,119.00,0.00,8.92,119.00,0.00,Standard (2-3 jours),2026-10-30 10:55:01 +0100,1,Lampe de bureau,119.00,LMP-BUR,Client démo 1119,1205,CH,,PA480122886CH
+#1120,client1120@example.invalid,paid,2026-10-31 15:12:41 +0100,fulfilled,2026-11-01 15:00:00 +0100,CHF,37.90,14.90,3.96,52.80,0.00,Express 24h,2026-10-31 15:12:01 +0100,1,Assiette en céramique,29.00,PLT-CER,Client démo 1120,1003,CH,,
+#1120,client1120@example.invalid,,,,,,,,,,,,2026-10-31 15:12:01 +0100,1,Savon artisanal,8.90,SAV-ART,,,,,
+#1121,client1121@example.invalid,paid,2026-10-31 16:54:57 +0100,fulfilled,2026-10-31 15:00:00 +0100,EUR,306.00,0.00,0.00,306.00,0.00,International,2026-10-31 16:54:17 +0100,3,Plaid en laine,89.00,PLD-LAI,Client démo 1121,10117,DE,,EC310552002093
+#1121,client1121@example.invalid,,,,,,,,,,,,2026-10-31 16:54:17 +0100,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1122,client1122@example.invalid,refunded,2026-11-01 09:09:27 +0100,unfulfilled,,CHF,24.00,7.90,2.39,31.90,0.00,Standard (2-3 jours),2026-11-01 09:08:47 +0100,1,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1122,6900,CH,2026-11-02 09:00:00 +0100,
+#1123,client1123@example.invalid,paid,2026-11-01 07:29:11 +0100,fulfilled,2026-11-02 15:00:00 +0100,EUR,92.00,12.90,0.00,104.90,0.00,International,2026-11-01 07:28:31 +0100,1,Kit jardin d'herbes,39.00,JAR-HRB,Client démo 1123,1010,AT,,EC310552002184
+#1123,client1123@example.invalid,,,,,,,,,,,,2026-11-01 07:28:31 +0100,1,Assiette en céramique,29.00,PLT-CER,,,,,
+#1123,client1123@example.invalid,,,,,,,,,,,,2026-11-01 07:28:31 +0100,1,Tasse en grès émaillé,24.00,MUG-GRS,,,,,
+#1124,client1124@example.invalid,paid,2026-11-02 21:34:54 +0100,fulfilled,2026-11-03 15:00:00 +0100,EUR,101.50,12.90,0.00,114.40,0.00,International,2026-11-02 21:34:14 +0100,1,Plaid en laine,89.00,PLD-LAI,Client démo 1124,1010,AT,,EC310552002275
+#1124,client1124@example.invalid,,,,,,,,,,,,2026-11-02 21:34:14 +0100,1,Thé vert bio 100 g,12.50,THE-VRT,,,,,
+#1125,client1125@example.invalid,paid,2026-11-02 08:12:55 +0100,fulfilled,2026-11-03 15:00:00 +0100,CHF,186.00,0.00,13.94,186.00,0.00,Standard (2-3 jours),2026-11-02 08:12:15 +0100,2,Vase en verre soufflé,69.00,VAS-VER,Client démo 1125,8001,CH,,PA480122960CH
+#1125,client1125@example.invalid,,,,,,,,,,,,2026-11-02 08:12:15 +0100,2,Tasse en grès émaillé,24.00,MUG-GRS,,,,,
+#1126,client1126@example.invalid,paid,2026-11-03 14:55:42 +0100,fulfilled,2026-11-04 15:00:00 +0100,CHF,54.00,14.90,5.16,68.90,0.00,Express 24h,2026-11-03 14:55:02 +0100,1,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1126,1003,CH,,
+#1127,client1127@example.invalid,paid,2026-11-03 08:47:23 +0100,fulfilled,2026-11-05 15:00:00 +0100,CHF,129.50,0.00,9.70,129.50,0.00,Standard (2-3 jours),2026-11-03 08:46:43 +0100,3,Kit jardin d'herbes,39.00,JAR-HRB,Client démo 1127,3011,CH,,PA480122997CH
+#1127,client1127@example.invalid,,,,,,,,,,,,2026-11-03 08:46:43 +0100,1,Thé vert bio 100 g,12.50,THE-VRT,,,,,
+#1128,client1128@example.invalid,paid,2026-11-04 19:21:57 +0100,fulfilled,2026-11-05 15:00:00 +0100,CHF,226.00,14.90,18.05,240.90,0.00,Express 24h,2026-11-04 19:21:17 +0100,1,Plaid en laine,89.00,PLD-LAI,Client démo 1128,1205,CH,,
+#1128,client1128@example.invalid,,,,,,,,,,,,2026-11-04 19:21:17 +0100,2,Planche en bois d'olivier,54.00,PLA-OLI,,,,,
+#1128,client1128@example.invalid,,,,,,,,,,,,2026-11-04 19:21:17 +0100,1,Assiette en céramique,29.00,PLT-CER,,,,,
+#1129,client1129@example.invalid,paid,2026-11-04 14:03:41 +0100,fulfilled,2026-11-04 15:00:00 +0100,CHF,48.00,0.00,3.60,48.00,0.00,Retrait en boutique,2026-11-04 14:03:01 +0100,2,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1129,2000,CH,,
+#1130,client1130@example.invalid,paid,2026-11-05 07:15:14 +0100,fulfilled,2026-11-05 15:00:00 +0100,CHF,108.00,0.00,8.09,108.00,0.00,Retrait en boutique,2026-11-05 07:14:34 +0100,2,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1130,1003,CH,,
+#1131,client1131@example.invalid,paid,2026-11-05 19:53:54 +0100,fulfilled,2026-11-05 15:00:00 +0100,EUR,119.00,12.90,0.00,131.90,0.00,International,2026-11-05 19:53:14 +0100,1,Lampe de bureau,119.00,LMP-BUR,Client démo 1131,1010,AT,,EC310552002366
+#1132,client1132@example.invalid,paid,2026-11-06 07:13:12 +0100,fulfilled,2026-11-07 15:00:00 +0100,EUR,238.00,0.00,0.00,238.00,0.00,International,2026-11-06 07:12:32 +0100,2,Lampe de bureau,119.00,LMP-BUR,Client démo 1132,10117,DE,,EC310552002457
+#1133,client1133@example.invalid,paid,2026-11-06 19:39:06 +0100,fulfilled,2026-11-08 15:00:00 +0100,CHF,44.50,7.90,3.93,52.40,0.00,Standard (2-3 jours),2026-11-06 19:38:26 +0100,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1133,6900,CH,,PA480123034CH
+#1133,client1133@example.invalid,,,,,,,,,,,,2026-11-06 19:38:26 +0100,1,Thé vert bio 100 g,12.50,THE-VRT,,,,,
+#1134,client1134@example.invalid,paid,2026-11-07 17:44:50 +0100,fulfilled,2026-11-07 15:00:00 +0100,EUR,49.00,12.90,0.00,61.90,0.00,International,2026-11-07 17:44:10 +0100,1,Coussin en lin,49.00,COU-LIN,Client démo 1134,75011,FR,,EC310552002548
+#1135,client1135@example.invalid,paid,2026-11-07 16:03:29 +0100,fulfilled,2026-11-07 15:00:00 +0100,CHF,107.00,14.90,9.13,121.90,0.00,Express 24h,2026-11-07 16:02:49 +0100,1,Assiette en céramique,29.00,PLT-CER,Client démo 1135,2000,CH,,
+#1135,client1135@example.invalid,,,,,,,,,,,,2026-11-07 16:02:49 +0100,2,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1136,client1136@example.invalid,paid,2026-11-08 21:23:23 +0100,fulfilled,2026-11-08 15:00:00 +0100,CHF,119.00,0.00,8.92,119.00,0.00,Retrait en boutique,2026-11-08 21:22:43 +0100,1,Lampe de bureau,119.00,LMP-BUR,Client démo 1136,3011,CH,,
+#1137,client1137@example.invalid,paid,2026-11-08 18:59:41 +0100,fulfilled,2026-11-08 15:00:00 +0100,CHF,95.90,0.00,7.19,95.90,0.00,Retrait en boutique,2026-11-08 18:59:01 +0100,1,Carnet ligné A5,14.90,CAR-A5,Client démo 1137,8001,CH,,
+#1137,client1137@example.invalid,,,,,,,,,,,,2026-11-08 18:59:01 +0100,1,Bougie parfumée cèdre,32.00,BGI-CDR,,,,,
+#1137,client1137@example.invalid,,,,,,,,,,,,2026-11-08 18:59:01 +0100,1,Coussin en lin,49.00,COU-LIN,,,,,
+#1138,client1138@example.invalid,paid,2026-11-09 10:11:17 +0100,fulfilled,2026-11-10 15:00:00 +0100,CHF,24.00,7.90,2.39,31.90,0.00,Standard (2-3 jours),2026-11-09 10:10:37 +0100,1,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1138,6900,CH,,PA480123071CH
+#1139,client1139@example.invalid,paid,2026-11-09 17:18:30 +0100,fulfilled,2026-11-10 15:00:00 +0100,CHF,97.00,0.00,7.27,97.00,0.00,Standard (2-3 jours),2026-11-09 17:17:50 +0100,1,Coussin en lin,49.00,COU-LIN,Client démo 1139,1205,CH,,PA480123108CH
+#1139,client1139@example.invalid,,,,,,,,,,,,2026-11-09 17:17:50 +0100,2,Tasse en grès émaillé,24.00,MUG-GRS,,,,,
+#1140,client1140@example.invalid,paid,2026-11-10 20:32:51 +0100,fulfilled,2026-11-10 15:00:00 +0100,CHF,48.00,0.00,3.60,48.00,0.00,Retrait en boutique,2026-11-10 20:32:11 +0100,2,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1140,3011,CH,,
+#1141,client1141@example.invalid,paid,2026-11-10 13:08:29 +0100,fulfilled,2026-11-10 15:00:00 +0100,CHF,88.00,0.00,6.59,88.00,0.00,Standard (2-3 jours),2026-11-10 13:07:49 +0100,1,Coussin en lin,49.00,COU-LIN,Client démo 1141,3011,CH,,PA480123145CH
+#1141,client1141@example.invalid,,,,,,,,,,,,2026-11-10 13:07:49 +0100,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1142,client1142@example.invalid,paid,2026-11-11 13:57:37 +0100,fulfilled,2026-11-12 15:00:00 +0100,CHF,72.80,7.90,6.05,80.70,0.00,Standard (2-3 jours),2026-11-11 13:56:57 +0100,1,Coussin en lin,49.00,COU-LIN,Client démo 1142,8001,CH,,PA480123182CH
+#1142,client1142@example.invalid,,,,,,72.80,7.90,,,,,2026-11-11 13:56:57 +0100,1,Savon artisanal,8.90,SAV-ART,,,,,
+#1142,client1142@example.invalid,,,,,,72.80,7.90,,,,,2026-11-11 13:56:57 +0100,1,Carnet ligné A5,14.90,CAR-A5,,,,,
+#1143,client1143@example.invalid,paid,2026-11-11 15:11:55 +0100,fulfilled,2026-11-13 15:00:00 +0100,EUR,89.00,12.90,0.00,101.90,0.00,International,2026-11-11 15:11:15 +0100,1,Plaid en laine,89.00,PLD-LAI,Client démo 1143,1010,AT,,EC310552002639
+#1144,client1144@example.invalid,paid,2026-11-12 21:59:11 +0100,fulfilled,2026-11-14 15:00:00 +0100,CHF,366.00,0.00,27.42,366.00,0.00,Standard (2-3 jours),2026-11-12 21:58:31 +0100,2,Plaid en laine,89.00,PLD-LAI,Client démo 1144,1205,CH,,"PA480123219CH, PA480123256CH, PA480123293CH"
+#1144,client1144@example.invalid,,,,,,,,,,,,2026-11-12 21:58:31 +0100,1,Lampe de bureau,119.00,LMP-BUR,,,,,
+#1144,client1144@example.invalid,,,,,,,,,,,,2026-11-12 21:58:31 +0100,1,Vase en verre soufflé,69.00,VAS-VER,,,,,
+#1145,client1145@example.invalid,paid,2026-11-12 07:33:58 +0100,fulfilled,2026-11-13 15:00:00 +0100,EUR,66.50,12.90,0.00,79.40,0.00,International,2026-11-12 07:33:18 +0100,1,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1145,20121,IT,,EC310552002730
+#1145,client1145@example.invalid,,,,,,,,,,,,2026-11-12 07:33:18 +0100,1,Thé vert bio 100 g,12.50,THE-VRT,,,,,
+#1146,client1146@example.invalid,paid,2026-11-13 20:00:03 +0100,fulfilled,2026-11-15 15:00:00 +0100,CHF,39.00,7.90,3.51,46.90,0.00,Standard (2-3 jours),2026-11-13 19:59:23 +0100,1,Kit jardin d'herbes,39.00,JAR-HRB,Client démo 1146,8001,CH,,PA480123330CH
+#1147,client1147@example.invalid,paid,2026-11-13 15:17:57 +0100,fulfilled,2026-11-14 15:00:00 +0100,CHF,148.00,0.00,11.09,148.00,0.00,Standard (2-3 jours),2026-11-13 15:17:17 +0100,2,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1147,3011,CH,,PA480123367CH
+#1147,client1147@example.invalid,,,,,,,,,,,,2026-11-13 15:17:17 +0100,1,Vase en verre soufflé,69.00,VAS-VER,,,,,
+#1147,client1147@example.invalid,,,,,,,,,,,,2026-11-13 15:17:17 +0100,1,Planche en bois d'olivier,54.00,PLA-OLI,,,,,
+#1148,client1148@example.invalid,paid,2026-11-14 09:33:18 +0100,fulfilled,2026-11-15 15:00:00 +0100,CHF,147.00,0.00,11.01,147.00,0.00,Standard (2-3 jours),2026-11-14 09:32:38 +0100,2,Assiette en céramique,29.00,PLT-CER,Client démo 1148,8001,CH,,PA480123404CH
+#1148,client1148@example.invalid,,,,,,,,,,,,2026-11-14 09:32:38 +0100,1,Plaid en laine,89.00,PLD-LAI,,,,,
+#1149,client1149@example.invalid,paid,2026-11-14 20:01:59 +0100,fulfilled,2026-11-15 15:00:00 +0100,EUR,238.00,0.00,0.00,238.00,0.00,International,2026-11-14 20:01:19 +0100,2,Lampe de bureau,119.00,LMP-BUR,Client démo 1149,75011,FR,,EC310552002821
+#1150,client1150@example.invalid,paid,2026-11-15 20:15:08 +0100,fulfilled,2026-11-17 15:00:00 +0100,CHF,69.00,7.90,5.76,76.90,0.00,Standard (2-3 jours),2026-11-15 20:14:28 +0100,1,Vase en verre soufflé,69.00,VAS-VER,Client démo 1150,3011,CH,,PA480123441CH
+#1151,client1151@example.invalid,paid,2026-11-15 19:40:40 +0100,fulfilled,2026-11-16 15:00:00 +0100,CHF,54.00,7.90,4.64,61.90,0.00,Standard (2-3 jours),2026-11-15 19:40:00 +0100,1,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1151,6900,CH,,PA480123478CH
+#1152,client1152@example.invalid,paid,2026-11-16 21:56:32 +0100,fulfilled,2026-11-18 15:00:00 +0100,CHF,69.00,7.90,5.76,76.90,0.00,Standard (2-3 jours),2026-11-16 21:55:52 +0100,1,Vase en verre soufflé,69.00,VAS-VER,Client démo 1152,2000,CH,,PA480123515CH
+#1153,client1153@example.invalid,paid,2026-11-16 07:44:01 +0100,fulfilled,2026-11-18 15:00:00 +0100,CHF,204.00,0.00,15.29,204.00,0.00,Standard (2-3 jours),2026-11-16 07:43:21 +0100,1,Coussin en lin,49.00,COU-LIN,Client démo 1153,1003,CH,,"PA480123552CH, PA480123589CH"
+#1153,client1153@example.invalid,,,,,,,,,,,,2026-11-16 07:43:21 +0100,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1153,client1153@example.invalid,,,,,,,,,,,,2026-11-16 07:43:21 +0100,4,Assiette en céramique,29.00,PLT-CER,,,,,
+#1154,client1154@example.invalid,paid,2026-11-17 10:48:28 +0100,fulfilled,2026-11-19 15:00:00 +0100,CHF,32.00,7.90,2.99,39.90,0.00,Standard (2-3 jours),2026-11-17 10:47:48 +0100,1,Bougie parfumée cèdre,32.00,BGI-CDR,Client démo 1154,6900,CH,,PA480123626CH
+#1155,client1155@example.invalid,paid,2026-11-17 19:06:38 +0100,fulfilled,2026-11-19 15:00:00 +0100,CHF,220.30,0.00,16.51,220.30,0.00,Standard (2-3 jours),2026-11-17 19:05:58 +0100,2,Plaid en laine,89.00,PLD-LAI,Client démo 1155,8001,CH,,"PA480123663CH, PA480123700CH"
+#1155,client1155@example.invalid,,,,,,,,,,,,2026-11-17 19:05:58 +0100,2,Carnet ligné A5,14.90,CAR-A5,,,,,
+#1155,client1155@example.invalid,,,,,,,,,,,,2026-11-17 19:05:58 +0100,1,Thé vert bio 100 g,12.50,THE-VRT,,,,,
+#1156,client1156@example.invalid,paid,2026-11-18 18:47:36 +0100,fulfilled,2026-11-20 15:00:00 +0100,CHF,8.90,14.90,1.78,23.80,0.00,Express 24h,2026-11-18 18:46:56 +0100,1,Savon artisanal,8.90,SAV-ART,Client démo 1156,1205,CH,,
+#1157,client1157@example.invalid,paid,2026-11-18 11:40:02 +0100,fulfilled,2026-11-19 15:00:00 +0100,CHF,93.00,0.00,6.97,93.00,0.00,Standard (2-3 jours),2026-11-18 11:39:22 +0100,1,Kit jardin d'herbes,39.00,JAR-HRB,Client démo 1157,1003,CH,,"PA480123737CH, PA480123774CH"
+#1157,client1157@example.invalid,,,,,,,,,,,,2026-11-18 11:39:22 +0100,1,Planche en bois d'olivier,54.00,PLA-OLI,,,,,
+#1158,client1158@example.invalid,paid,2026-11-19 10:28:31 +0100,fulfilled,2026-11-19 15:00:00 +0100,CHF,81.50,0.00,6.11,81.50,0.00,Retrait en boutique,2026-11-19 10:27:51 +0100,1,Vase en verre soufflé,69.00,VAS-VER,Client démo 1158,3011,CH,,
+#1158,client1158@example.invalid,,,,,,,,,,,,2026-11-19 10:27:51 +0100,1,Thé vert bio 100 g,12.50,THE-VRT,,,,,
+#1159,client1159@example.invalid,paid,2026-11-19 17:31:54 +0100,fulfilled,2026-11-19 15:00:00 +0100,CHF,208.00,0.00,15.59,208.00,0.00,Standard (2-3 jours),2026-11-19 17:31:14 +0100,1,Lampe de bureau,119.00,LMP-BUR,Client démo 1159,2000,CH,,PA480123811CH
+#1159,client1159@example.invalid,,,,,,,,,,,,2026-11-19 17:31:14 +0100,1,Plaid en laine,89.00,PLD-LAI,,,,,
+#1160,client1160@example.invalid,paid,2026-11-20 11:12:50 +0100,fulfilled,2026-11-20 15:00:00 +0100,CHF,108.00,14.90,9.21,122.90,0.00,Express 24h,2026-11-20 11:12:10 +0100,1,Vase en verre soufflé,69.00,VAS-VER,Client démo 1160,6900,CH,,
+#1160,client1160@example.invalid,,,,,,,,,,,,2026-11-20 11:12:10 +0100,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1161,client1161@example.invalid,paid,2026-11-20 13:05:26 +0100,fulfilled,2026-11-21 15:00:00 +0100,CHF,77.80,7.90,6.42,85.70,0.00,Standard (2-3 jours),2026-11-20 13:04:46 +0100,2,Carnet ligné A5,14.90,CAR-A5,Client démo 1161,6900,CH,,PA480123848CH
+#1161,client1161@example.invalid,,,,,,,,,,,,2026-11-20 13:04:46 +0100,2,Tasse en grès émaillé,24.00,MUG-GRS,,,,,
+#1162,client1162@example.invalid,paid,2026-11-21 09:45:13 +0100,fulfilled,2026-11-22 15:00:00 +0100,CHF,89.00,0.00,6.67,89.00,0.00,Standard (2-3 jours),2026-11-21 09:44:33 +0100,1,Plaid en laine,89.00,PLD-LAI,Client démo 1162,6900,CH,,PA480123885CH
+#1163,client1163@example.invalid,paid,2026-11-21 19:14:41 +0100,fulfilled,2026-11-23 15:00:00 +0100,CHF,89.00,0.00,6.67,89.00,0.00,Standard (2-3 jours),2026-11-21 19:14:01 +0100,1,Plaid en laine,89.00,PLD-LAI,Client démo 1163,8001,CH,,PA480123922CH
+#1164,client1164@example.invalid,paid,2026-11-22 10:49:05 +0100,fulfilled,2026-11-22 15:00:00 +0100,EUR,71.00,12.90,0.00,83.90,0.00,International,2026-11-22 10:48:25 +0100,1,Kit jardin d'herbes,39.00,JAR-HRB,Client démo 1164,10117,DE,,EC310552002912
+#1164,client1164@example.invalid,,,,,,,,,,,,2026-11-22 10:48:25 +0100,1,Bougie parfumée cèdre,32.00,BGI-CDR,,,,,
+#1165,client1165@example.invalid,paid,2026-11-22 13:30:19 +0100,fulfilled,2026-11-24 15:00:00 +0100,CHF,14.90,7.90,1.71,22.80,0.00,Standard (2-3 jours),2026-11-22 13:29:39 +0100,1,Carnet ligné A5,14.90,CAR-A5,Client démo 1165,1003,CH,,PA480123959CH
+#1166,client1166@example.invalid,paid,2026-11-23 08:20:43 +0100,fulfilled,2026-11-25 15:00:00 +0100,EUR,151.00,0.00,0.00,151.00,0.00,International,2026-11-23 08:20:03 +0100,1,Lampe de bureau,119.00,LMP-BUR,Client démo 1166,1010,AT,,EC310552003003
+#1166,client1166@example.invalid,,,,,,,,,,,,2026-11-23 08:20:03 +0100,1,Bougie parfumée cèdre,32.00,BGI-CDR,,,,,
+#1167,client1167@example.invalid,paid,2026-11-23 21:35:20 +0100,fulfilled,2026-11-25 15:00:00 +0100,EUR,29.00,12.90,0.00,41.90,0.00,International,2026-11-23 21:34:40 +0100,1,Assiette en céramique,29.00,PLT-CER,Client démo 1167,20121,IT,,PA480123996CH
+#1168,client1168@example.invalid,paid,2026-11-24 19:52:21 +0100,fulfilled,2026-11-24 15:00:00 +0100,CHF,99.30,14.90,8.56,114.20,0.00,Express 24h,2026-11-24 19:51:41 +0100,2,Savon artisanal,8.90,SAV-ART,Client démo 1168,1003,CH,,
+#1168,client1168@example.invalid,,,,,,,,,,,,2026-11-24 19:51:41 +0100,1,Thé vert bio 100 g,12.50,THE-VRT,,,,,
+#1168,client1168@example.invalid,,,,,,,,,,,,2026-11-24 19:51:41 +0100,1,Vase en verre soufflé,69.00,VAS-VER,,,,,
+#1169,client1169@example.invalid,paid,2026-11-24 10:45:46 +0100,fulfilled,2026-11-24 15:00:00 +0100,CHF,171.00,14.90,13.93,185.90,0.00,Express 24h,2026-11-24 10:45:06 +0100,1,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1169,8001,CH,,
+#1169,client1169@example.invalid,,,,,,,,,,,,2026-11-24 10:45:06 +0100,3,Coussin en lin,49.00,COU-LIN,,,,,
+#1170,client1170@example.invalid,paid,2026-11-25 12:15:54 +0100,fulfilled,2026-11-25 15:00:00 +0100,CHF,14.90,7.90,1.71,22.80,0.00,Standard (2-3 jours),2026-11-25 12:15:14 +0100,1,Carnet ligné A5,14.90,CAR-A5,Client démo 1170,6900,CH,,PA480124033CH
+#1171,client1171@example.invalid,paid,2026-11-25 09:40:37 +0100,fulfilled,2026-11-25 15:00:00 +0100,CHF,49.00,14.90,4.79,63.90,0.00,Express 24h,2026-11-25 09:39:57 +0100,1,Coussin en lin,49.00,COU-LIN,Client démo 1171,6900,CH,,
+#1172,client1172@example.invalid,paid,2026-11-26 12:55:15 +0100,fulfilled,2026-11-26 15:00:00 +0100,CHF,88.00,14.90,7.71,102.90,0.00,Express 24h,2026-11-26 12:54:35 +0100,1,Coussin en lin,49.00,COU-LIN,Client démo 1172,1003,CH,,
+#1172,client1172@example.invalid,,,,,,,,,,,,2026-11-26 12:54:35 +0100,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
+#1173,client1173@example.invalid,paid,2026-11-26 07:54:28 +0100,fulfilled,2026-11-26 15:00:00 +0100,CHF,69.00,7.90,5.76,76.90,0.00,Standard (2-3 jours),2026-11-26 07:53:48 +0100,1,Vase en verre soufflé,69.00,VAS-VER,Client démo 1173,1205,CH,,PA480124070CH
+#1174,client1174@example.invalid,paid,2026-11-27 07:46:00 +0100,fulfilled,2026-11-28 15:00:00 +0100,CHF,54.00,7.90,4.64,61.90,0.00,Standard (2-3 jours),2026-11-27 07:45:20 +0100,1,Planche en bois d'olivier,54.00,PLA-OLI,Client démo 1174,8001,CH,,PA480124107CH
+#1175,client1175@example.invalid,paid,2026-11-27 13:31:08 +0100,fulfilled,2026-11-29 15:00:00 +0100,CHF,143.00,0.00,10.72,143.00,0.00,Standard (2-3 jours),2026-11-27 13:30:28 +0100,1,Tasse en grès émaillé,24.00,MUG-GRS,Client démo 1175,8001,CH,,PA480124144CH
+#1175,client1175@example.invalid,,,,,,,,,,,,2026-11-27 13:30:28 +0100,1,Lampe de bureau,119.00,LMP-BUR,,,,,
+#1176,client1176@example.invalid,paid,2026-11-28 07:48:22 +0100,fulfilled,2026-11-29 15:00:00 +0100,CHF,12.50,7.90,1.53,20.40,0.00,Standard (2-3 jours),2026-11-28 07:47:42 +0100,1,Thé vert bio 100 g,12.50,THE-VRT,Client démo 1176,1003,CH,,PA480124181CH
+#1177,client1177@example.invalid,paid,2026-11-28 11:09:30 +0100,fulfilled,2026-11-28 15:00:00 +0100,CHF,14.90,7.90,1.71,22.80,0.00,Standard (2-3 jours),2026-11-28 11:08:50 +0100,1,Carnet ligné A5,14.90,CAR-A5,Client démo 1177,6900,CH,,PA480124218CH
+#1178,client1178@example.invalid,paid,2026-11-29 20:40:36 +0100,fulfilled,2026-12-01 15:00:00 +0100,CHF,53.00,7.90,4.56,60.90,0.00,Standard (2-3 jours),2026-11-29 20:39:56 +0100,1,Assiette en céramique,29.00,PLT-CER,Client démo 1178,3011,CH,,PA480124255CH
+#1178,client1178@example.invalid,,,,,,,,,,,,2026-11-29 20:39:56 +0100,1,Tasse en grès émaillé,24.00,MUG-GRS,,,,,
+#1179,client1179@example.invalid,paid,2026-11-29 19:59:19 +0100,fulfilled,2026-11-29 15:00:00 +0100,CHF,8.90,7.90,1.26,16.80,0.00,Standard (2-3 jours),2026-11-29 19:58:39 +0100,1,Savon artisanal,8.90,SAV-ART,Client démo 1179,1205,CH,,PA480124292CH
+#1180,client1180@example.invalid,paid,2026-11-30 18:23:16 +0100,fulfilled,2026-12-01 15:00:00 +0100,CHF,128.00,0.00,9.59,128.00,0.00,Standard (2-3 jours),2026-11-30 18:22:36 +0100,1,Plaid en laine,89.00,PLD-LAI,Client démo 1180,6900,CH,,PA480124329CH
+#1180,client1180@example.invalid,,,,,,,,,,,,2026-11-30 18:22:36 +0100,1,Kit jardin d'herbes,39.00,JAR-HRB,,,,,
