@@ -5,6 +5,9 @@ import { param } from '../params';
 import type { IssueText, Messages } from './fr';
 
 const pl = (n: number, one: string, many: string) => (Math.abs(n) === 1 ? one : many);
+const integer = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
+/** "3 orders", "1 order": formatted count followed by the right form. */
+const nb = (n: number, one: string, many: string) => `${integer.format(n)} ${pl(n, one, many)}`;
 const side = (issue: Issue) => (param.str(issue, 'side') === 'carrier' || issue.file === 'carrier' ? 'carrier' : 'orders');
 const quoted = (values: readonly string[]) => values.map((v) => `“${v}”`).join(', ');
 
@@ -336,6 +339,7 @@ export const en: Messages = {
     closeMenu: 'Close menu',
     skipToContent: 'Skip to content',
     mainNav: 'Main navigation',
+    footerNav: 'Footer links',
   },
   landing: {
     navHow: 'How it works',
@@ -452,7 +456,7 @@ export const en: Messages = {
     replace: 'Replace',
     remove: 'Remove',
     reading: 'Reading…',
-    fileInfo: (rows: string, columns: string, delimiter: string, encoding: string) => `${rows} rows · ${columns} columns · ${delimiter} delimiter · ${encoding}`,
+    fileInfo: (rows: number, columns: number, delimiter: string, encoding: string) => `${nb(rows, 'row', 'rows')} · ${nb(columns, 'column', 'columns')} · ${delimiter} delimiter · ${encoding}`,
     delimiterNames: { ',': '“,”', ';': '“;”', '\t': 'tab', '|': '“|”' },
     warnings: {
       EMPTY_HEADER_RENAMED: 'Unnamed columns were renamed.',
@@ -518,6 +522,7 @@ export const en: Messages = {
     rates: 'VAT rates',
     defaultRate: 'Default rate',
     rateFor: (currency: string) => `Rate for ${currency}`,
+    rateColumn: 'Rate applied',
     ratesHelp: 'Used to convert net ↔ gross when the file does not give the VAT amount. 0 % for exempt exports.',
     rateInvalid: 'Rate between 0 and 100 %, two decimals at most.',
     sideOrders: 'orders',
@@ -528,7 +533,7 @@ export const en: Messages = {
     multiRowSum: 'Amount per row: each row carries its share, to add up',
     run: 'Run the analysis',
     running: 'Analysing…',
-    done: (orders: string, lines: string) => `Analysis complete: ${orders} orders and ${lines} carrier lines.`,
+    done: (orders: number, lines: number) => `Analysis complete: ${nb(orders, 'order', 'orders')} and ${nb(lines, 'carrier line', 'carrier lines')}.`,
     seeDashboard: 'See the dashboard',
     staleNotice: 'Files or settings changed since the last analysis.',
     needFiles: 'Add both files to continue.',
@@ -544,9 +549,9 @@ export const en: Messages = {
     rerun: 'Run again',
     heroLabel: 'Uncovered shipping costs',
     heroShare: (share: string) => `${share} of the carrier costs of confirmed orders`,
-    heroOrders: (n: string) => `spread over ${n} orders whose shipping cost more than the price paid`,
+    heroOrders: (n: number) => (n === 1 ? 'on 1 order whose shipping cost more than the price paid' : `spread over ${nb(n, 'order', 'orders')} whose shipping cost more than the price paid`),
     tileOrders: 'Orders analysed',
-    tileOrdersSub: (confirmed: string) => `of which ${confirmed} confirmed`,
+    tileOrdersSub: (confirmed: number) => `of which ${integer.format(confirmed)} confirmed`,
     tileCharged: 'Shipping charged to customers',
     tileCost: 'Real carrier costs',
     tileShare: 'Share of costs not covered',
@@ -555,7 +560,8 @@ export const en: Messages = {
     tileReview: 'Orders to review',
     tileReviewSub: 'left out of confirmed totals',
     basisNote: (basis: string) => `Amounts ${basis}, confirmed orders only.`,
-    reviewNote: (n: string, charged: string, cost: string) => `${n} orders to review are left out of the totals (indicative: ${charged} charged, ${cost} of costs).`,
+    reviewNote: (n: number, charged: string, cost: string) =>
+      `${nb(n, 'order to review is', 'orders to review are')} left out of the totals (indicative: ${charged} charged, ${cost} of costs).`,
     netNote: (surplus: string, net: string) => `On other orders the shipping paid exceeds the cost by ${surplus}: net shipping result ${net}.`,
     basisNet: 'excl. VAT',
     basisGross: 'incl. VAT',
@@ -563,6 +569,8 @@ export const en: Messages = {
     month: 'Month',
     week: 'Week',
     byCarrier: 'Shipping charged and real costs by carrier',
+    byCarrierNote: 'Each order is attributed to its main carrier (the largest share of its cost).',
+    currencyNote: 'Currencies are never added up or converted: each currency has its own totals.',
     composition: 'Cost breakdown by carrier',
     compositionNote: 'Positive charges of confirmed orders. Credits deducted separately.',
     charged: 'Charged to customers',
@@ -574,7 +582,7 @@ export const en: Messages = {
     carrier: 'Carrier',
     periodCol: 'Period',
     credits: 'Credits',
-    undated: (n: string) => `${n} confirmed orders without a date are not in this chart.`,
+    undated: (n: number) => `${nb(n, 'confirmed order without a date is', 'confirmed orders without a date are')} not in this chart.`,
     statusTitle: 'Orders by status',
     signalsTitle: 'Signals to check',
     signalsNote: 'These are not proven errors: check them against the original invoices.',
@@ -622,7 +630,7 @@ export const en: Messages = {
     noResults: 'No order matches the filters.',
     export: 'Export the selection (CSV)',
     detailTitle: (ref: string) => `Order ${ref}`,
-    detailRows: (rows: string) => `Rows ${rows} of the orders file`,
+    detailRows: (rows: readonly number[]) => `${pl(rows.length, 'Row', 'Rows')} ${rows.join(', ')} of the orders file`,
     detailLines: 'Attached carrier lines',
     detailNoLines: 'No carrier line attached.',
     detailIssues: 'Checks',
@@ -648,14 +656,14 @@ export const en: Messages = {
       consistency: 'Consistency (currencies, VAT)',
       info: 'Information',
     },
-    occurrences: (n: string) => `${n} occurrences`,
+    occurrences: (n: number) => nb(n, 'occurrence', 'occurrences'),
     blocking: 'Blocking: orders left out of confirmed totals',
     nonBlocking: 'Not blocking',
     ordersConcerned: 'Orders',
     orderRows: 'Order rows',
     carrierRows: 'Carrier rows',
     whatToDo: 'What to do?',
-    showMore: (n: string) => `Show ${n} more`,
+    showMore: (n: number) => `Show ${integer.format(n)} more`,
     empty: 'No check in this category.',
     none: 'No check reported.',
     unmatchedTitle: 'Carrier lines without an order',
@@ -672,6 +680,8 @@ export const en: Messages = {
     demoLead: 'The demo files contain these cases to show how they are handled.',
     exportIssues: 'Export checks (CSV)',
     exportLines: 'Export lines (CSV)',
+    filterLabel: 'Category',
+    blockingShort: 'Blocking',
     filterAll: 'All categories',
   },
   simulator: {
@@ -696,7 +706,7 @@ export const en: Messages = {
     rowCoverage: 'Coverage rate',
     rowFree: 'Orders shipped free',
     basisOfOrders: (basis: string) => `Entered ${basis}, as in the orders file`,
-    withoutSubtotal: (n: string) => `${n} orders without a subtotal: the threshold does not apply to them.`,
+    withoutSubtotal: (n: number) => `${nb(n, 'order without a subtotal', 'orders without a subtotal')}: the threshold does not apply.`,
     conversionUnavailable: 'VAT rate missing to convert the flat rate: set it in the import settings.',
     noSubtotal: 'The order subtotal is not mapped: the free-shipping threshold cannot be simulated.',
     noOrders: 'No confirmed order in this currency.',
@@ -705,7 +715,7 @@ export const en: Messages = {
     sweepThreshold: 'Threshold (subtotal)',
     sweepBreakEven: 'Break-even',
     invalidAmount: 'Enter a positive amount.',
-    basedOn: (n: string) => `Computed on ${n} confirmed orders.`,
+    basedOn: (n: number, basis: string) => `Computed on ${nb(n, 'confirmed order', 'confirmed orders')}, amounts ${basis}.`,
   },
   privacy: {
     title: 'Privacy and data processing',

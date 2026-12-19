@@ -7,6 +7,9 @@ import { param } from '../params';
 /** French: the reference dictionary. Every other language must provide the same keys. */
 
 const pl = (n: number, one: string, many: string) => (Math.abs(n) < 2 ? one : many);
+const integer = new Intl.NumberFormat('fr-CH', { maximumFractionDigits: 0 });
+/** "3 commandes", "1 commande": formatted count followed by the right form. */
+const nb = (n: number, one: string, many: string) => `${integer.format(n)} ${pl(n, one, many)}`;
 const side = (issue: Issue) => (param.str(issue, 'side') === 'carrier' || issue.file === 'carrier' ? 'transporteur' : 'commandes');
 const quoted = (values: readonly string[]) => values.map((v) => `« ${v} »`).join(', ');
 
@@ -344,6 +347,7 @@ export const fr = {
     closeMenu: 'Fermer le menu',
     skipToContent: 'Aller au contenu',
     mainNav: 'Navigation principale',
+    footerNav: 'Liens de bas de page',
   },
   landing: {
     navHow: 'Fonctionnement',
@@ -460,7 +464,7 @@ export const fr = {
     replace: 'Remplacer',
     remove: 'Retirer',
     reading: 'Lecture…',
-    fileInfo: (rows: string, columns: string, delimiter: string, encoding: string) => `${rows} lignes · ${columns} colonnes · séparateur ${delimiter} · ${encoding}`,
+    fileInfo: (rows: number, columns: number, delimiter: string, encoding: string) => `${nb(rows, 'ligne', 'lignes')} · ${nb(columns, 'colonne', 'colonnes')} · séparateur ${delimiter} · ${encoding}`,
     delimiterNames: { ',': '« , »', ';': '« ; »', '\t': 'tabulation', '|': '« | »' } as Record<string, string>,
     warnings: {
       EMPTY_HEADER_RENAMED: 'Colonnes sans nom renommées.',
@@ -526,6 +530,7 @@ export const fr = {
     rates: 'Taux de TVA',
     defaultRate: 'Taux par défaut',
     rateFor: (currency: string) => `Taux pour ${currency}`,
+    rateColumn: 'Taux appliqué',
     ratesHelp: 'Utilisés pour convertir HT ↔ TTC quand le fichier ne donne pas le montant de TVA. 0 % pour les exportations exonérées.',
     rateInvalid: 'Taux entre 0 et 100 %, deux décimales au plus.',
     sideOrders: 'commandes',
@@ -536,7 +541,7 @@ export const fr = {
     multiRowSum: 'Montant par ligne : chaque ligne porte sa part, à additionner',
     run: 'Lancer l’analyse',
     running: 'Analyse en cours…',
-    done: (orders: string, lines: string) => `Analyse terminée : ${orders} commandes et ${lines} lignes transporteur.`,
+    done: (orders: number, lines: number) => `Analyse terminée : ${nb(orders, 'commande', 'commandes')} et ${nb(lines, 'ligne transporteur', 'lignes transporteur')}.`,
     seeDashboard: 'Voir le tableau de bord',
     staleNotice: 'Les fichiers ou les réglages ont changé depuis la dernière analyse.',
     needFiles: 'Ajoutez les deux fichiers pour continuer.',
@@ -552,9 +557,10 @@ export const fr = {
     rerun: 'Relancer l’analyse',
     heroLabel: 'Coûts de livraison non couverts',
     heroShare: (share: string) => `${share} des coûts transporteur des commandes confirmées`,
-    heroOrders: (n: string) => `répartis sur ${n} commandes dont la livraison a coûté plus que le prix payé`,
+    heroOrders: (n: number) =>
+      n === 1 ? 'sur 1 commande dont la livraison a coûté plus que le prix payé' : `répartis sur ${nb(n, 'commande', 'commandes')} dont la livraison a coûté plus que le prix payé`,
     tileOrders: 'Commandes analysées',
-    tileOrdersSub: (confirmed: string) => `dont ${confirmed} confirmées`,
+    tileOrdersSub: (confirmed: number) => `dont ${nb(confirmed, 'confirmée', 'confirmées')}`,
     tileCharged: 'Frais facturés aux clients',
     tileCost: 'Coûts transporteur réels',
     tileShare: 'Part des coûts non couverte',
@@ -563,7 +569,8 @@ export const fr = {
     tileReview: 'Commandes à vérifier',
     tileReviewSub: 'exclues des totaux confirmés',
     basisNote: (basis: string) => `Montants ${basis}, commandes confirmées uniquement.`,
-    reviewNote: (n: string, charged: string, cost: string) => `${n} commandes à vérifier sont exclues des totaux (indicatif : ${charged} facturés, ${cost} de coûts).`,
+    reviewNote: (n: number, charged: string, cost: string) =>
+      `${nb(n, 'commande à vérifier est exclue', 'commandes à vérifier sont exclues')} des totaux (indicatif : ${charged} facturés, ${cost} de coûts).`,
     netNote: (surplus: string, net: string) => `Sur d’autres commandes, les frais payés dépassent le coût de ${surplus} : résultat net de la livraison ${net}.`,
     basisNet: 'HT',
     basisGross: 'TTC',
@@ -571,6 +578,8 @@ export const fr = {
     month: 'Mois',
     week: 'Semaine',
     byCarrier: 'Frais facturés et coûts réels par transporteur',
+    byCarrierNote: 'Chaque commande est rattachée à son transporteur principal (la plus grande part de son coût).',
+    currencyNote: 'Les devises ne sont jamais additionnées ni converties : chaque devise a ses propres totaux.',
     composition: 'Composition des coûts par transporteur',
     compositionNote: 'Frais positifs des commandes confirmées. Avoirs déduits à part.',
     charged: 'Facturé aux clients',
@@ -582,7 +591,7 @@ export const fr = {
     carrier: 'Transporteur',
     periodCol: 'Période',
     credits: 'Avoirs',
-    undated: (n: string) => `${n} commandes confirmées sans date ne figurent pas dans ce graphique.`,
+    undated: (n: number) => `${nb(n, 'commande confirmée sans date ne figure', 'commandes confirmées sans date ne figurent')} pas dans ce graphique.`,
     statusTitle: 'Répartition des commandes',
     signalsTitle: 'Signaux à vérifier',
     signalsNote: 'Ce ne sont pas des erreurs prouvées : vérifiez-les sur les factures originales.',
@@ -630,7 +639,7 @@ export const fr = {
     noResults: 'Aucune commande ne correspond aux filtres.',
     export: 'Exporter la sélection (CSV)',
     detailTitle: (ref: string) => `Commande ${ref}`,
-    detailRows: (rows: string) => `Lignes ${rows} du fichier commandes`,
+    detailRows: (rows: readonly number[]) => `${pl(rows.length, 'Ligne', 'Lignes')} ${rows.join(', ')} du fichier commandes`,
     detailLines: 'Lignes transporteur rattachées',
     detailNoLines: 'Aucune ligne transporteur rattachée.',
     detailIssues: 'Contrôles',
@@ -656,14 +665,14 @@ export const fr = {
       consistency: 'Cohérence (devises, TVA)',
       info: 'Informations',
     },
-    occurrences: (n: string) => `${n} occurrences`,
+    occurrences: (n: number) => nb(n, 'occurrence', 'occurrences'),
     blocking: 'Bloquant : commandes exclues des totaux confirmés',
     nonBlocking: 'Non bloquant',
     ordersConcerned: 'Commandes',
     orderRows: 'Lignes commandes',
     carrierRows: 'Lignes transporteur',
     whatToDo: 'Que faire ?',
-    showMore: (n: string) => `Afficher ${n} de plus`,
+    showMore: (n: number) => `Afficher ${integer.format(n)} de plus`,
     empty: 'Aucun contrôle dans cette catégorie.',
     none: 'Aucun contrôle signalé.',
     unmatchedTitle: 'Lignes transporteur sans commande',
@@ -680,6 +689,8 @@ export const fr = {
     demoLead: 'Les fichiers de démonstration contiennent ces cas, pour montrer comment ils sont traités.',
     exportIssues: 'Exporter les contrôles (CSV)',
     exportLines: 'Exporter les lignes (CSV)',
+    filterLabel: 'Catégorie',
+    blockingShort: 'Bloquant',
     filterAll: 'Toutes les catégories',
   },
   simulator: {
@@ -704,7 +715,7 @@ export const fr = {
     rowCoverage: 'Taux de couverture',
     rowFree: 'Commandes livrées gratuitement',
     basisOfOrders: (basis: string) => `Saisie ${basis}, comme dans le fichier commandes`,
-    withoutSubtotal: (n: string) => `${n} commandes sans sous-total : le seuil ne s’applique pas à elles.`,
+    withoutSubtotal: (n: number) => `${nb(n, 'commande sans sous-total', 'commandes sans sous-total')} : le seuil ne s’y applique pas.`,
     conversionUnavailable: 'Taux de TVA manquant pour convertir le forfait : renseignez-le dans les réglages de l’import.',
     noSubtotal: 'Le sous-total des commandes n’est pas associé : le seuil de gratuité ne peut pas être simulé.',
     noOrders: 'Aucune commande confirmée dans cette devise.',
@@ -713,7 +724,7 @@ export const fr = {
     sweepThreshold: 'Seuil (sous-total)',
     sweepBreakEven: 'Équilibre',
     invalidAmount: 'Saisissez un montant positif.',
-    basedOn: (n: string) => `Calculé sur ${n} commandes confirmées.`,
+    basedOn: (n: number, basis: string) => `Calculé sur ${nb(n, 'commande confirmée', 'commandes confirmées')}, montants ${basis}.`,
   },
   privacy: {
     title: 'Confidentialité et traitement des données',

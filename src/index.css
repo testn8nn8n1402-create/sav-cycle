@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/*
+ * ParcelMargin design tokens: night blue (navy), white, light grey (slate) and emerald.
+ * System fonts only: nothing is loaded from another site.
+ */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --color-navy-50: #f1f4f9;
+  --color-navy-100: #dfe6f1;
+  --color-navy-200: #bfcbe0;
+  --color-navy-300: #93a6c6;
+  --color-navy-400: #637ba3;
+  --color-navy-500: #445d86;
+  --color-navy-600: #33486c;
+  --color-navy-700: #263857;
+  --color-navy-800: #1a2944;
+  --color-navy-900: #111f37;
+  --color-navy-950: #0b1a33;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-slate-900 antialiased;
+  }
+  summary {
+    @apply rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
