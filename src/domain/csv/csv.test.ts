@@ -49,6 +49,32 @@ describe('parseCsvText', () => {
     expect(parseOk('a|b\n1|2').delimiter).toBe('|');
   });
 
+  it('reads a French semicolon export with decimal commas and a final line break', () => {
+    // Typical PrestaShop / Excel FR file: no comma in the header, one decimal comma per amount.
+    const text = 'id_commande;reference;date_add;total_frais_port_ttc;devise\r\n1;XKBKNABJK;01/09/2026;7,90;EUR\r\n2;OHSATSERP;03/09/2026;0,00;EUR\r\n\r\n';
+    const table = parseOk(text);
+    expect(table.delimiter).toBe(';');
+    expect(table.headers).toEqual(['id_commande', 'reference', 'date_add', 'total_frais_port_ttc', 'devise']);
+    expect(table.rows[0]).toEqual(['1', 'XKBKNABJK', '01/09/2026', '7,90', 'EUR']);
+    expect(table.warnings).toEqual([]);
+  });
+
+  it('keeps the comma when only some text cells contain semicolons', () => {
+    const table = parseOk('ref,note,amount\n1001,red; large,7.90\n1002,plain,5.00\n');
+    expect(table.delimiter).toBe(',');
+    expect(table.rows[0]).toEqual(['1001', 'red; large', '7.90']);
+  });
+
+  it('accepts a trailing delimiter on data rows without warning', () => {
+    const table = parseOk('ref;amount\n1;7,90;\n2;5,00;\n');
+    expect(table.delimiter).toBe(';');
+    expect(table.rows).toEqual([
+      ['1', '7,90'],
+      ['2', '5,00'],
+    ]);
+    expect(table.warnings).toEqual([]);
+  });
+
   it('keeps quoted delimiters and line breaks inside a field', () => {
     const table = parseOk('ref,note\n1001,"Hello, world"\n1002,"two\nlines"\n');
     expect(table.rows).toEqual([

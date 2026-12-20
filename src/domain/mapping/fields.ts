@@ -185,7 +185,7 @@ export const CARRIER_FIELDS: readonly FieldDefinition<CarrierField>[] = [
       'amount', 'net amount', 'amount excl vat', 'amount ht', 'total', 'total ht', 'total net', 'net', 'charge',
       'charges', 'cost', 'montant', 'montant ht', 'montant net', 'montant hors taxes', 'montant ttc', 'total ttc',
       'gross amount', 'cout', 'prix', 'price', 'betrag', 'nettobetrag', 'bruttobetrag', 'betrag netto',
-      'invoice amount', 'billed amount', 'montant facture',
+      'invoice amount', 'billed amount', 'montant facture', 'net charge', 'net charge amount', 'billed charge',
     ],
     excludeWords: ['tva', 'vat', 'mwst', 'tax', 'taxe', 'weight', 'poids', 'rate', 'taux', 'quantity', 'quantite'],
   },
@@ -214,7 +214,8 @@ export const CARRIER_FIELDS: readonly FieldDefinition<CarrierField>[] = [
     required: false,
     synonyms: [
       'description', 'charge description', 'charge type', 'charge', 'type', 'libelle', 'designation', 'nature',
-      'type de frais', 'prestation detail', 'detail', 'bezeichnung', 'leistung', 'beschreibung', 'surcharge type',
+      'type de frais', 'prestation', 'libelle prestation', 'prestation detail', 'detail', 'bezeichnung', 'leistung',
+      'beschreibung', 'surcharge type',
     ],
     excludeWords: ['amount', 'montant', 'betrag', 'id', 'date'],
   },

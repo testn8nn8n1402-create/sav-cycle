@@ -122,7 +122,7 @@ const issues: Record<IssueCode, IssueText> = {
   AMBIGUOUS_CURRENCY: {
     title: 'Devise ambiguë',
     detail: (i) => `Le symbole ${quoted(param.list(i, 'values'))} peut désigner plusieurs devises (USD, CAD, AUD…).`,
-    action: 'Associez une colonne devise ou exportez les montants avec un code ISO.',
+    action: 'Associez une colonne devise, ou indiquez la devise par défaut (USD, CAD…) à l’import.',
   },
   CURRENCY_HINT_CONFLICT: {
     title: 'Devise contradictoire',
@@ -510,6 +510,12 @@ export const fr = {
     dateMdy: 'Mois/jour/année',
     defaultCurrency: 'Devise par défaut',
     defaultCurrencyHelp: 'Utilisée pour les lignes sans devise.',
+    defaultCurrencyFrom: {
+      file: 'Détectée dans les montants ou leurs en-têtes.',
+      otherFile: (other: 'orders' | 'carrier') =>
+        `Reprise du fichier ${other === 'orders' ? 'commandes' : 'transporteur'} : ce fichier n’indique pas de devise.`,
+      fallback: 'À confirmer : le fichier n’indique pas de devise.',
+    },
     carrierName: 'Nom du transporteur',
     carrierNameHelp: 'Utilisé si le fichier n’a pas de colonne transporteur.',
     dateAmbiguous: 'Ordre jour/mois impossible à déduire des valeurs : à confirmer.',
@@ -518,6 +524,7 @@ export const fr = {
     forget: 'Oublier',
     settingsTitle: 'Réglages de l’analyse',
     taxTitle: 'TVA : sur quelle base sont vos montants ?',
+    taxNoVat: 'Pas de TVA dans vos fichiers (par exemple aux États-Unis, où la taxe de vente reste séparée des prix) : choisissez « HT » des deux côtés.',
     ordersBasis: 'Frais de livraison des commandes',
     carrierBasis: 'Montants des factures transporteur',
     basisGross: 'TTC (TVA incluse)',

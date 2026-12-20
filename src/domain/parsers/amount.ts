@@ -1,5 +1,5 @@
 import { MAX_ABS_AMOUNT_MINOR } from '../money';
-import { normalizeCurrency } from './currency';
+import { DOLLAR_SIGN, normalizeCurrency } from './currency';
 import { unwrapSpreadsheetText } from './identifiers';
 
 export type DecimalSeparator = 'dot' | 'comma';
@@ -12,6 +12,11 @@ export type AmountParseResult =
       value: number;
       /** ISO currency code found inside the cell ("CHF 12.50", "12,50 €"), if any. */
       currencyHint: string | null;
+      /**
+       * Present when the cell holds a bare "$" ("$9.12"): a dollar currency, without saying which.
+       * The row's currency decides whether the amount is accepted (see resolveCurrency).
+       */
+      dollarSign?: true;
       /** True when more than two decimals were present and the value was rounded. */
       rounded: boolean;
     }
@@ -21,12 +26,12 @@ export type AmountParseResult =
 const SPACES = /[\s\u00a0\u202f\u2009]/g;
 // Apostrophes used as thousands separator in Switzerland: 1'234.50 / 1’234.50.
 const APOSTROPHES = /['’ʼ]/g;
-const CURRENCY_TOKENS = /(?:US\$|CA\$|A\$|C\$|[A-Za-z]+\.?|[€£$¥])/g;
+const CURRENCY_TOKENS = /(?:US\$|CA\$|AU\$|NZ\$|A\$|C\$|\$\s?(?:US|CA)\b|[A-Za-z]+\.?|[€£$¥])/g;
 
 /**
  * Parses an amount cell into integer minor units.
  *
- * Supported: "12.50", "12,50", "1'234.50", "1 234,50", "1,234.50", "CHF 12.50", "12,50 €",
+ * Supported: "12.50", "12,50", "1'234.50", "1 234,50", "1,234.50", "CHF 12.50", "12,50 €", "$9.12",
  * "-12.50", "(12.50)", "12.50-", "−12.50" (unicode minus), Excel text wrappers (="12.50", '12.50).
  * The decimal separator must be given (see {@link detectDecimalSeparator}) so that
  * "1,250" is never silently read as 1.25 in one row and 1250 in another.
@@ -37,16 +42,18 @@ export function parseAmount(raw: string, decimal: DecimalSeparator): AmountParse
 
   // Currency token(s) can appear before or after the number.
   let currencyHint: string | null = null;
+  let dollarSign = false;
   const tokens = s.match(CURRENCY_TOKENS) ?? [];
   if (tokens.length > 1) return { kind: 'invalid', reason: 'format' };
   if (tokens.length === 1) {
     const token = tokens[0] ?? '';
     const currency = normalizeCurrency(token);
-    if (currency.kind !== 'ok') {
-      const looksLikeCurrency = /^(?:[A-Za-z]{3}|[€£$¥])$/.test(token);
+    if (currency.kind === 'ok') currencyHint = currency.code;
+    else if (token === DOLLAR_SIGN) dollarSign = true;
+    else {
+      const looksLikeCurrency = /^(?:[A-Za-z]{3}|[€£¥])$/.test(token);
       return { kind: 'invalid', reason: looksLikeCurrency ? 'currency' : 'format' };
     }
-    currencyHint = currency.code;
     s = s.replace(token, '');
   }
 
@@ -98,7 +105,7 @@ export function parseAmount(raw: string, decimal: DecimalSeparator): AmountParse
 
   if (magnitude > MAX_ABS_AMOUNT_MINOR) return { kind: 'invalid', reason: 'too_large' };
   const value = negative && magnitude !== 0 ? -magnitude : magnitude;
-  return { kind: 'ok', value, currencyHint, rounded };
+  return dollarSign ? { kind: 'ok', value, currencyHint, dollarSign: true, rounded } : { kind: 'ok', value, currencyHint, rounded };
 }
 
 export interface DecimalDetection {

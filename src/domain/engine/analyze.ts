@@ -20,7 +20,7 @@ import { emptyCategoryAmounts, summarizeCurrency } from './summary';
 import { toComparisonBasis, type ComparisonConversion } from './tax';
 
 /** Bumped whenever a rule changes the results for the same input. */
-export const ENGINE_VERSION = '1.0.0';
+export const ENGINE_VERSION = '1.1.0';
 
 export interface AnalysisInput {
   orderRows: readonly OrderRow[];

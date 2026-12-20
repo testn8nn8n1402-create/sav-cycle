@@ -42,11 +42,15 @@ function IssueGroup({ group, result }: { group: CodeGroup; result: AnalysisResul
   return (
     <details className="group border-t border-slate-100 first:border-t-0">
       <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-3 hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
-        <SeverityBadge severity={group.severity} />
-        <span className="min-w-0 flex-1 text-sm font-medium text-slate-900">{text.title}</span>
+        {/* On phones the badge, title and count are stacked so the title keeps the full width. */}
+        <span className="flex min-w-0 flex-1 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-3">
+          <SeverityBadge severity={group.severity} />
+          <span className="min-w-0 text-sm font-medium text-slate-900 sm:flex-1">{text.title}</span>
+          <span className="text-xs text-slate-600 tabular-nums sm:hidden">{t.controls.occurrences(group.issues.length)}</span>
+        </span>
         {group.blocking && <Badge className="border-amber-200 bg-amber-50 text-amber-900 max-sm:hidden">{t.controls.blockingShort}</Badge>}
-        <span className="text-sm text-slate-600 tabular-nums">{t.controls.occurrences(group.issues.length)}</span>
-        <IconChevronDown size={16} className="text-slate-400 transition-transform group-open:rotate-180" />
+        <span className="text-sm whitespace-nowrap text-slate-600 tabular-nums max-sm:hidden">{t.controls.occurrences(group.issues.length)}</span>
+        <IconChevronDown size={16} className="shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
       </summary>
       <div className="space-y-3 px-5 pb-4">
         <p className="text-xs text-slate-600">{group.blocking ? t.controls.blocking : t.controls.nonBlocking}</p>

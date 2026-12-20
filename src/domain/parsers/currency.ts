@@ -14,6 +14,10 @@ const SYMBOLS = new Map<string, string>([
   ['CA$', 'CAD'],
   ['C$', 'CAD'],
   ['A$', 'AUD'],
+  ['AU$', 'AUD'],
+  ['NZ$', 'NZD'],
+  ['$US', 'USD'],
+  ['$CA', 'CAD'],
   ['FR', 'CHF'],
   ['FR.', 'CHF'],
   ['SFR', 'CHF'],
@@ -22,7 +26,16 @@ const SYMBOLS = new Map<string, string>([
 ]);
 
 /** "$" alone is used by USD, CAD, AUD, NZD, MXN…: never guessed. */
-const AMBIGUOUS = new Set(['$']);
+export const DOLLAR_SIGN = '$';
+const AMBIGUOUS = new Set([DOLLAR_SIGN]);
+
+/** Currencies written with a bare "$" in their home market. */
+const DOLLAR_CURRENCIES = new Set(['USD', 'CAD', 'AUD', 'NZD', 'SGD', 'HKD', 'MXN']);
+
+/** True when an amount written with a bare "$" ("$9.12") can be in this currency. */
+export function acceptsDollarSign(code: string): boolean {
+  return DOLLAR_CURRENCIES.has(code);
+}
 
 let isoCodes: Set<string> | null | undefined;
 
@@ -41,7 +54,7 @@ function knownIsoCodes(): Set<string> | null {
 export function normalizeCurrency(raw: string): CurrencyParseResult {
   const trimmed = raw.trim();
   if (trimmed === '') return { kind: 'empty' };
-  const upper = trimmed.toUpperCase();
+  const upper = trimmed.toUpperCase().replace(/\s+/g, '');
   if (AMBIGUOUS.has(upper)) return { kind: 'ambiguous', raw: trimmed };
   const mapped = SYMBOLS.get(upper);
   if (mapped) return { kind: 'ok', code: mapped };
@@ -50,6 +63,24 @@ export function normalizeCurrency(raw: string): CurrencyParseResult {
     if (known === null || known.has(upper)) return { kind: 'ok', code: upper };
   }
   return { kind: 'invalid', raw: trimmed };
+}
+
+/** Codes too close to ordinary header words to be read as a currency ("ALL charges"). */
+const HEADER_FALSE_FRIENDS = new Set(['ALL']);
+
+/**
+ * The currency named in a column header, when it names exactly one: "Betrag CHF",
+ * "Montant HT (€)", "Amount (USD)". Only symbols and upper-case ISO codes count, so ordinary
+ * words are not mistaken for codes; a bare "$" names no currency.
+ */
+export function currencyInHeader(header: string): string | null {
+  const found = new Set<string>();
+  for (const token of header.match(/US\$|CA\$|[€£]|\b[A-Z]{3}\b/g) ?? []) {
+    if (HEADER_FALSE_FRIENDS.has(token)) continue;
+    const parsed = normalizeCurrency(token);
+    if (parsed.kind === 'ok') found.add(parsed.code);
+  }
+  return found.size === 1 ? ([...found][0] ?? null) : null;
 }
 
 export function isValidCurrencyCode(code: string): boolean {

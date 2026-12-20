@@ -64,7 +64,8 @@ Tout ce qui suit fonctionne sur de vrais fichiers CSV, dans le navigateur.
 - **Import de deux fichiers CSV** (commandes + factures transporteur), par glisser-déposer ou
   sélection :
   - détection de l’encodage (UTF-8 avec ou sans BOM, UTF-16 avec BOM, sinon Windows-1252) et du
-    séparateur (`,` `;` tabulation `|`, ligne Excel `sep=;` reconnue) ;
+    séparateur (`,` `;` tabulation `|`, choisi d’après l’en-tête et la régularité des lignes ;
+    ligne Excel `sep=;` reconnue) ;
   - refus explicite des classeurs Excel, des fichiers binaires ou vides, des fichiers de plus de
     200 Mo, 300 000 lignes ou 500 colonnes ;
   - **association des colonnes** proposée automatiquement (en-têtes français, anglais et
@@ -73,7 +74,10 @@ Tout ce qui suit fonctionne sur de vrais fichiers CSV, dans le navigateur.
   - colonnes de données personnelles (noms, adresses, e-mails, téléphones) repérées, jamais
     nécessaires et masquées dans les aperçus ;
   - format des valeurs : séparateur décimal, ordre des dates (avec alerte en cas d’ambiguïté),
-    devise par défaut, nom du transporteur si le fichier n’en contient pas ;
+    devise par défaut, nom du transporteur si le fichier n’en contient pas. La devise par défaut
+    est lue dans la colonne devise, les montants (`CHF 9.70`, `6,95 €`) ou leurs en-têtes
+    (`Betrag CHF`, `Montant HT (€)`) ; à défaut, elle est reprise de l’autre fichier ; sinon
+    CHF, marqué « à confirmer » ;
   - réglages TVA : base de chaque fichier (TTC, HT ou inconnue, pré-remplie d’après l’en-tête),
     base de comparaison (HT ou TTC), taux par devise ; traitement des exports multi-lignes ;
   - option de mémorisation des associations sur l’appareil (désactivée par défaut, noms de
@@ -123,12 +127,12 @@ Tout ce qui suit fonctionne sur de vrais fichiers CSV, dans le navigateur.
 
 | Champ | Obligatoire | Exemple d’en-tête reconnu |
 | --- | --- | --- |
-| Montant facturé | oui | `Montant HT`, `Amount`, `Betrag` |
+| Montant facturé | oui | `Montant HT`, `Montant HT (€)`, `Amount`, `Net Charge Amount`, `Betrag CHF` |
 | N° de suivi **ou** référence de commande | au moins un des deux | `N° de suivi`, `Référence expéditeur` |
 | N° de ligne de facture, n° de facture | non (distinguent un export en double d’un doublon) | `N° ligne`, `N° facture` |
 | Date d’expédition, devise, transporteur | non | `Date d'expédition`, `Devise`, `Transporteur` |
 | Montant de TVA | non (conversion HT ↔ TTC exacte) | `TVA` |
-| Libellé / type de frais | non (composition des coûts) | `Libellé` |
+| Libellé / type de frais | non (composition des coûts) | `Libellé`, `Prestation`, `Charge Description`, `Leistung` |
 
 Aucun nom, adresse, téléphone ou e-mail de client n’est demandé.
 
@@ -141,7 +145,10 @@ réglages donnent toujours le même résultat (pas d’horloge, pas d’aléatoi
 version (`ENGINE_VERSION`) change quand une règle modifie les résultats.
 
 **Montants.** Ils sont manipulés en centimes entiers, sans virgule flottante. Un montant à trois
-décimales est arrondi au centime et signalé.
+décimales est arrondi au centime et signalé. Formats lus : `12.50`, `12,50`, `1'234.50` (Suisse),
+`1 234,50` (France), `1,234.50` et `$9.12` (États-Unis), avoirs `-4.50`, `(4.50)`, `4.50-` ou
+`-$4.50`, devise dans la cellule (`CHF 12.50`, `6,95 €`, `9,12 $US`). Le séparateur décimal est
+choisi pour toute la colonne, jamais deviné ligne par ligne.
 
 **Même base fiscale.** Chaque fichier a une base déclarée : TTC, HT ou inconnue. Les deux côtés
 sont ramenés à la base de comparaison (HT par défaut) :
@@ -155,7 +162,9 @@ comparés entre eux.
 
 **Devises séparées.** Les devises ne sont jamais additionnées ni converties : chaque devise a ses
 propres totaux. Une ligne transporteur dans une autre devise que sa commande rend la commande
-*à vérifier*. L’application de la devise par défaut est signalée.
+*à vérifier*. L’application de la devise par défaut est signalée. Un montant écrit `$9.12`
+indique seulement « un dollar » : il est accepté si la devise de la ligne est une devise dollar
+(USD, CAD, AUD, NZD, SGD, HKD, MXN) et rend la ligne *à vérifier* sinon.
 
 **Exports multi-lignes (Shopify).** Les lignes d’une même commande sont regroupées par
 référence normalisée (`#1001`, `1001` et `01001` désignent la même commande). En mode « montant
@@ -189,7 +198,9 @@ signalée. Rien n’est deviné.
 
 **Catégories de frais.** Le libellé classe chaque ligne : transport de base, carburant,
 suppléments, retours, droits de douane, TVA ou non classé. Les droits et la TVA d’importation
-refacturés ne sont pas des frais de livraison : ils sont exclus du coût et signalés.
+refacturés ne sont pas des frais de livraison : ils sont exclus du coût et signalés. Les
+mots-clés sont en français, anglais et allemand, mots composés compris (« Transportation
+Charge », « Colissimo Domicile sans signature », « Treibstoffzuschlag »).
 
 **Avoirs et montants négatifs.** Un avoir est déduit du coût de sa commande et signalé. Un coût
 net négatif est un signal bloquant.
@@ -306,7 +317,7 @@ Choix principaux :
 ## Tests et vérifications
 
 ```bash
-npm test             # 252 tests
+npm test             # 288 tests
 npm run build        # types + build de production
 ```
 
@@ -318,14 +329,17 @@ npm run build        # types + build de production
 | `tests/demo.test.ts` | bout en bout : chaque commande de la démo a le coût et le statut attendus |
 | `src/domain/report/*.test.ts` | exports CSV (formules neutralisées, formats), composition des coûts |
 | `src/domain/simulator/simulate.test.ts` | scénarios et seuils |
-| `src/domain/csv/csv.test.ts` | encodages, séparateurs, guillemets |
+| `src/domain/csv/csv.test.ts` | encodages, séparateurs (dont export français `;` à virgule décimale), guillemets |
 | `src/app/app.test.ts` | saisie des montants, formatage, état de l’application, démo préparée comme un import réel |
 
 L’interface a aussi été parcourue dans Chromium sur le build de production :
 
 - démo, filtres, fiche commande, contrôles, simulateur, changement de langue ;
 - import manuel des deux fichiers de `samples/`, qui donne le même résultat que la démo ;
-- affichage du téléphone 320 px à l’écran 1 440 px.
+- import de fichiers fictifs de type États-Unis (Shopify + facture en `$`), France (PrestaShop
+  au `;` + facture Colissimo en Windows-1252) et Suisse (WooCommerce + facture de type Poste) ;
+- affichage du téléphone 320 px à l’écran 1 440 px, sans débordement ni mot coupé en deux
+  (les montants du tableau de bord s’adaptent à la largeur de leur carte).
 
 Aucune requête externe, aucune erreur console et aucune violation CSP n’ont été relevées.
 Un audit axe-core (WCAG 2.1 A/AA) de chaque écran ne relève aucune violation.
@@ -376,6 +390,17 @@ Rien de ce qui suit n’est implémenté. Voici où chaque évolution s’insér
 
 ## Limites connues
 
+- **Formats de marché testés sur des fichiers fictifs seulement.**
+  - Des fichiers inspirés d’exports Shopify (États-Unis, `$`, dates mois/jour), PrestaShop
+    (France, `;`, virgule décimale, Windows-1252) et WooCommerce (Suisse), et de factures de type
+    FedEx, Colissimo et Poste suisse (`1'020.00`, dates `16.09.2026`) passent l’import et
+    l’analyse.
+  - Aucun export réel de transporteur ou de plateforme n’a été testé. Il n’y a pas de profil
+    par transporteur : l’association des colonnes est proposée d’après les en-têtes, puis
+    confirmée par l’utilisateur.
+  - Les factures PDF ne sont pas lues.
+  - Sans TVA (États-Unis), il faut choisir « HT » des deux côtés ; la taxe de vente américaine
+    n’est pas traitée à part.
 - **Pas de contrôle tarifaire.**
   - Sans grille contractuelle importée, les anomalies de facturation restent des signaux, jamais
     des surfacturations établies.

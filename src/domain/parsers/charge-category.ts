@@ -47,13 +47,16 @@ const RULES: ReadonlyArray<{ category: ChargeCategory; pattern: RegExp }> = [
     pattern:
       /\b(droits?( de douane| et taxes)?|duty|duties|zoll(gebuhr|gebuhren)?|einfuhrumsatzsteuer|eust|import (vat|tax|taxes)|tva (a l )?import(ation)?|taxes? (a l )?import(ation)?)\b/,
   },
-  { category: 'fuel', pattern: /\b(carburant|fuel|gazole|gasoil|diesel|treibstoff|energie|energy|kraftstoff)\b/ },
+  // Compounds count too: "Treibstoffzuschlag", "Energiezuschlag".
+  { category: 'fuel', pattern: /\b\w*(carburant|fuel|gazole|gasoil|diesel|treibstoff|kraftstoff|energie|energy)\w*\b/ },
   { category: 'return', pattern: /\b(retours?|returns?|rucksendung(en)?|retoure(n)?|ruckversand|rucksend)\b/ },
+  // Product variants, not options: "Colissimo Domicile avec signature / sans signature".
+  { category: 'base', pattern: /\b(avec|sans) signature\b/ },
   {
     // Words that always denote a supplement, whatever else the label says.
     category: 'surcharge',
     pattern:
-      /\b(supplements?|surcharges?|zuschlag|zuschlage|correction|adresse|address|eloigne(e)?|remote|zone|residentiel(le)?|residential|hors gabarit|oversize|sperrgut|encombrant|samedi|saturday|samstag|assurance|insurance|versicherung|signature|remboursement|cod|nachnahme|peak|haute saison|manutention|handling|stockage|storage|enlevement|pickup|abholung|dedouanement|clearance|verzollung|tentative|redelivery|relivraison|poids|weight|reweigh)\b/,
+      /\b(supplements?|surcharges?|\w*zuschlag\w*|declared value|valeur declaree|wertangabe|delivery area|extended area|samstag\w*|maut\w*|correction|adresse|address|eloigne(e)?|remote|zone|residentiel(le)?|residential|hors gabarit|oversize|sperrgut|encombrant|samedi|saturday|samstag|assurance|insurance|versicherung|signature|remboursement|cod|nachnahme|peak|haute saison|manutention|handling|stockage|storage|enlevement|pickup|abholung|dedouanement|clearance|verzollung|tentative|redelivery|relivraison|poids|weight|reweigh)\b/,
   },
   // "Frais de port", "frais d'expédition"… are the base postage, not a supplement.
   { category: 'base', pattern: /\bfrais (de |d )?(port|expedition|envoi|livraison|transport|colis)\b/ },
@@ -61,7 +64,7 @@ const RULES: ReadonlyArray<{ category: ChargeCategory; pattern: RegExp }> = [
   {
     category: 'base',
     pattern:
-      /\b(fret|freight|base|transport|affranchissement|port|shipping|expedition|envoi|livraison|versand|porto|tarif|colis|paket|parcel|package|lettre|courrier|express|standard|economy|eco|prioritaire|priority|international|national)\b/,
+      /\b(fret|freight|base|transport|transportation|affranchissement|port|postage|shipping|expedition|envoi|livraison|versand|porto|tarif|colis|colissimo|chronopost|chrono|relais|relay|domicile|paket|postpac|parcel|package|lettre|courrier|mail|express|standard|classic|economy|eco|ground|home delivery|overnight|2day|first class|prioritaire|priority|international|national|grundpreis|grundtaxe|grundgebuhr)\b/,
   },
 ];
 

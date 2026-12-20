@@ -8,7 +8,7 @@ import { EmptyState } from '../components/EmptyState';
 import { ExportPanel } from '../components/ExportPanel';
 import { IconArrowRight, IconRefresh } from '../components/icons';
 import { StatusIcon } from '../components/status';
-import { Button, ButtonLink, Card, Notice, PageHeader, Segmented, StatTile } from '../components/ui';
+import { Button, ButtonLink, Card, FitFigure, Notice, PageHeader, Segmented, StatTile } from '../components/ui';
 import { costComposition } from '../domain/report/composition';
 import type { OrderStatus } from '../domain/types';
 import { useI18n } from '../i18n';
@@ -70,19 +70,22 @@ export function DashboardPage() {
       )}
       {result.currencies.length > 1 && <p className="-mt-2 text-xs text-slate-500">{t.dashboard.currencyNote}</p>}
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Card tone="dark" className="flex flex-col justify-between p-6 lg:row-span-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <Card tone="dark" className="flex flex-col justify-between p-6 xl:row-span-2">
           <div>
             <p className="text-sm font-medium text-navy-100">{t.dashboard.heroLabel}</p>
-            <p data-kpi="uncovered" className="mt-3 text-4xl font-semibold tracking-tight break-words sm:text-5xl">
-              {f.money(confirmed.uncovered, currency)}
-            </p>
+            <FitFigure
+              data-kpi="uncovered"
+              text={f.money(confirmed.uncovered, currency)}
+              max="var(--hero-max)"
+              className="mt-3 [--hero-max:2.25rem] sm:[--hero-max:3rem]"
+            />
             <p className="mt-3 text-sm text-navy-100">{t.dashboard.heroShare(f.percent(summary.uncoveredShare))}</p>
             <p className="mt-1 text-sm text-navy-200">{t.dashboard.heroOrders(confirmed.ordersWithUncovered)}</p>
           </div>
           <p className="mt-6 border-t border-white/10 pt-3 text-xs text-navy-200">{t.dashboard.basisNote(basis)}</p>
         </Card>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:col-span-2">
           <StatTile label={t.dashboard.tileOrders} value={f.count(summary.orders.total)} sub={t.dashboard.tileOrdersSub(summary.orders.confirmed)} />
           <StatTile label={t.dashboard.tileCharged} value={f.money(confirmed.charged, currency)} />
           <StatTile label={t.dashboard.tileCost} value={f.money(confirmed.cost, currency)} />

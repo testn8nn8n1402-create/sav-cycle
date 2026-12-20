@@ -109,3 +109,45 @@ export function fileCurrencies(file: { source: FileSource; mapping: { currency?:
   if (usesDefault && /^[A-Z]{3}$/.test(file.options.defaultCurrency)) found.add(file.options.defaultCurrency);
   return [...found].sort();
 }
+
+/** The single currency a file states by itself (detected or typed by the user), if any. */
+function ownSingleCurrency(file: LoadedFile<string, OrdersParseOptions>): string | null {
+  if (!file.touched.defaultCurrency && file.detected.currency === null) return null;
+  const currencies = fileCurrencies(file);
+  return currencies.length === 1 ? (currencies[0] ?? null) : null;
+}
+
+/**
+ * Currency taken from the other file by a file that gives none of its own (no currency column,
+ * no code in its amounts or headers, nothing typed): the other file's currency when it states
+ * exactly one. A carrier invoice in "$9.12" then follows a USD orders file, not the fallback.
+ */
+export function borrowedCurrency(
+  file: LoadedFile<string, OrdersParseOptions>,
+  other: LoadedFile<string, OrdersParseOptions> | null,
+): string | null {
+  if (file.touched.defaultCurrency || file.detected.currency !== null || other === null) return null;
+  return ownSingleCurrency(other);
+}
+
+/** Where the default currency of a file comes from, to label it at import. */
+export type CurrencyOrigin = 'user' | 'file' | 'otherFile' | 'fallback';
+
+export function currencyOrigin(
+  file: LoadedFile<string, OrdersParseOptions>,
+  other: LoadedFile<string, OrdersParseOptions> | null,
+): CurrencyOrigin {
+  if (file.touched.defaultCurrency) return 'user';
+  if (file.detected.currency !== null) return 'file';
+  return borrowedCurrency(file, other) === null ? 'fallback' : 'otherFile';
+}
+
+/** Applies {@link borrowedCurrency}, or the fallback once the other file no longer gives one. */
+export function withCurrencyFallback<F extends string, O extends OrdersParseOptions>(
+  file: LoadedFile<F, O>,
+  other: LoadedFile<string, OrdersParseOptions> | null,
+): LoadedFile<F, O> {
+  if (file.touched.defaultCurrency || file.detected.currency !== null) return file;
+  const currency = borrowedCurrency(file, other) ?? FALLBACK_CURRENCY;
+  return currency === file.options.defaultCurrency ? file : { ...file, options: { ...file.options, defaultCurrency: currency } };
+}

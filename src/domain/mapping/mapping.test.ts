@@ -141,6 +141,37 @@ describe('suggestMapping — carrier', () => {
     });
   });
 
+  it('maps a Colissimo-style invoice whose label column is "Prestation"', () => {
+    const t = table(
+      ['N° de colis;Référence client;Date de dépôt;Prestation;Montant HT (€)', '6A12345678901;XKBKNABJK;02/09/2026;Colissimo Domicile sans signature;6,95'].join('\n'),
+    );
+    expect(mappedHeaders(t, suggestMapping(t, CARRIER_FIELDS).mapping)).toEqual({
+      trackingNumber: 'N° de colis',
+      orderRef: 'Référence client',
+      date: 'Date de dépôt',
+      chargeLabel: 'Prestation',
+      amount: 'Montant HT (€)',
+    });
+  });
+
+  it('maps a FedEx-style invoice with "$" amounts', () => {
+    const t = table(
+      [
+        'Invoice Number,Invoice Date,Express or Ground Tracking ID,Original Customer Reference,Service Type,Charge Description,Net Charge Amount',
+        '884512345,09/14/2026,770123456789,#1001,Ground Residential,Transportation Charge,$9.12',
+        '884512345,09/14/2026,770123456789,#1001,Ground Residential,Fuel Surcharge,"$1,012.40"',
+      ].join('\n'),
+    );
+    expect(mappedHeaders(t, suggestMapping(t, CARRIER_FIELDS).mapping)).toEqual({
+      invoiceNumber: 'Invoice Number',
+      date: 'Invoice Date',
+      trackingNumber: 'Express or Ground Tracking ID',
+      orderRef: 'Original Customer Reference',
+      chargeLabel: 'Charge Description',
+      amount: 'Net Charge Amount',
+    });
+  });
+
   it('maps an English carrier invoice', () => {
     const t = table(
       [

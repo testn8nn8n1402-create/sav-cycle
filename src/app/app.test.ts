@@ -2,11 +2,19 @@ import { describe, expect, it } from 'vitest';
 import { createFormatter } from '../i18n/format';
 import { parseUserAmount } from './amount-input';
 import { prepareDemo } from './demo';
-import { fileCurrencies } from './files';
+import { parseCsvText } from '../domain/csv/parse';
+import { createCarrierFile, createOrdersFile, currencyOrigin, fileCurrencies, type FileSource } from './files';
 import { appReducer, type AppState } from './state';
 
 /** Fresh application state, as after "Nouvelle analyse". */
 const emptyState = (): AppState => appReducer({ rememberMappings: false } as AppState, { type: 'reset' });
+
+/** A CSV file as the import page reads it. */
+function source(fileName: string, csv: string): FileSource {
+  const parsed = parseCsvText(csv);
+  if (!parsed.ok) throw new Error(parsed.error);
+  return { fileName, size: csv.length, encoding: 'utf-8', table: parsed.table };
+}
 
 describe('parseUserAmount', () => {
   it('accepts the usual ways of typing an amount', () => {
@@ -104,6 +112,32 @@ describe('appReducer', () => {
     state = appReducer(state, { type: 'setSettings', settings: chosen, basisTouched: 'carrier' });
     state = appReducer(state, { type: 'setCarrierFile', file: demo.carrier });
     expect(state.settings.tax.carrier.basis).toBe('gross');
+  });
+
+  it('gives a carrier file without currency the currency of the orders file, never over a typed one', () => {
+    const orders = createOrdersFile(source('orders.csv', 'Name,Currency,Shipping\n#1001,USD,7.95\n'), null);
+    const carrier = createCarrierFile(source('fedex.csv', 'Reference,Charge Description,Net Charge Amount\n#1001,Postage,$9.12\n'), null);
+    // Loaded first, the carrier file has no currency to go by: fallback, to confirm.
+    let state = appReducer(emptyState(), { type: 'setCarrierFile', file: carrier });
+    expect(state.carrier?.options.defaultCurrency).toBe('CHF');
+    expect(currencyOrigin(state.carrier!, state.orders)).toBe('fallback');
+    state = appReducer(state, { type: 'setOrdersFile', file: orders });
+    expect(state.carrier?.options.defaultCurrency).toBe('USD');
+    expect(currencyOrigin(state.carrier!, state.orders)).toBe('otherFile');
+    expect(currencyOrigin(state.orders!, state.carrier)).toBe('file');
+    // A currency typed by the user stays.
+    state = appReducer(state, { type: 'setCarrierOptions', patch: { defaultCurrency: 'CAD' } });
+    state = appReducer(state, { type: 'setOrdersMapping', mapping: { ...state.orders!.mapping } });
+    expect(state.carrier?.options.defaultCurrency).toBe('CAD');
+    expect(currencyOrigin(state.carrier!, state.orders)).toBe('user');
+  });
+
+  it('reads the currency of a file from its amounts or headers', () => {
+    const swissPost = createCarrierFile(source('post.csv', 'Sendungsnummer;Referenz;Betrag CHF\n99.60.1;5001;9.70\n'), null);
+    expect(swissPost.detected.currency).toBe('CHF');
+    const colissimo = createCarrierFile(source('colissimo.csv', 'N° de colis;Montant\n6A1;6,95 €\n'), null);
+    expect(colissimo.detected.currency).toBe('EUR');
+    expect(colissimo.options.defaultCurrency).toBe('EUR');
   });
 
   it('keeps the chosen currency when it still exists after a new analysis', () => {

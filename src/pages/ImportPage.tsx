@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { createCarrierFile, createOrdersFile, type FileKind, type FileSource } from '../app/files';
+import { createCarrierFile, createOrdersFile, currencyOrigin, type FileKind, type FileSource } from '../app/files';
 import { findPreset, forgetPreset } from '../app/presets';
 import { navigate, ROUTES } from '../app/router';
 import { FIELD_IDS, useAnalysisRunner, useAppState, useRememberMappings } from '../app/state';
@@ -149,6 +149,7 @@ export function ImportPage() {
                   file={orders}
                   dateMapped={orders.mapping.orderDate !== undefined}
                   currencyMapped={orders.mapping.currency !== undefined}
+                  currencyOrigin={{ origin: currencyOrigin(orders, carrier), other: 'carrier' }}
                   onChange={(patch) => dispatch({ type: 'setOrdersOptions', patch })}
                 />
               </div>
@@ -195,6 +196,7 @@ export function ImportPage() {
                   file={carrier}
                   dateMapped={carrier.mapping.date !== undefined}
                   currencyMapped={carrier.mapping.currency !== undefined}
+                  currencyOrigin={{ origin: currencyOrigin(carrier, orders), other: 'orders' }}
                   onChange={(patch) => dispatch({ type: 'setCarrierOptions', patch })}
                   carrierName={{
                     visible: carrier.mapping.carrier === undefined,

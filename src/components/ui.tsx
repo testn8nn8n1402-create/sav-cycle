@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type InputHTMLAttributes } from 'react';
+import { useEffect, useId, useRef, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode, type SelectHTMLAttributes, type InputHTMLAttributes } from 'react';
 import { Link } from '../app/router';
 import { IconAlert, IconAlertCircle, IconCheckCircle, IconInfo, IconX } from './icons';
 
@@ -126,11 +126,34 @@ export function Badge({ children, className }: { children: ReactNode; className?
 }
 
 /** KPI tile: label, value (proportional figures), optional sub-line. */
+/** Average advance of a character in a semibold figure ("1 234.56 CHF"), in em, with a margin. */
+const FIGURE_CHAR_EM = 0.56;
+
+/**
+ * A figure kept on one line: its size follows the width of its box and the length of the text,
+ * up to `max` (a CSS length, a variable allowed), so a long amount shrinks instead of breaking
+ * in the middle of a number. `break-words` stays as a last resort.
+ */
+export function FitFigure({ text, max, className, ...rest }: { text: string; max: string; className?: string } & HTMLAttributes<HTMLParagraphElement>) {
+  const fit = `${(100 / (FIGURE_CHAR_EM * Math.max(text.length, 4))).toFixed(2)}cqi`;
+  return (
+    <div className="@container">
+      <p {...rest} className={cx('leading-[1.15] font-semibold tracking-tight break-words', className)} style={{ fontSize: `min(${max}, ${fit})` }}>
+        {text}
+      </p>
+    </div>
+  );
+}
+
 export function StatTile({ label, value, sub, className }: { label: string; value: ReactNode; sub?: ReactNode; className?: string }) {
   return (
     <div className={cx('rounded-xl border border-slate-200 bg-white p-4 shadow-sm', className)}>
       <p className="text-sm text-slate-600">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tracking-tight break-words text-slate-900">{value}</p>
+      {typeof value === 'string' ? (
+        <FitFigure text={value} max="1.5rem" className="mt-1 text-slate-900" />
+      ) : (
+        <p className="mt-1 text-2xl font-semibold tracking-tight break-words text-slate-900">{value}</p>
+      )}
       {sub && <p className="mt-1 text-xs text-slate-500">{sub}</p>}
     </div>
   );

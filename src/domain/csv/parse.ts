@@ -24,9 +24,36 @@ export type ParseTableError = 'EMPTY_FILE' | 'NO_DATA_ROWS' | 'TOO_MANY_ROWS' | 
 export type ParseTableResult = { ok: true; table: RawTable } | { ok: false; error: ParseTableError };
 
 const GUESSABLE_DELIMITERS = [',', ';', '\t', '|'];
+/** Rows read to choose the delimiter. */
+const DETECTION_ROWS = 50;
 
 function isBlankRow(cells: readonly string[]): boolean {
   return cells.every((cell) => cell.trim() === '');
+}
+
+/** A row has the header's width when it has as many cells, or more but only empty ones. */
+function fitsWidth(cells: readonly string[], width: number): boolean {
+  if (cells.length < width) return false;
+  return cells.slice(width).every((cell) => cell.trim() === '');
+}
+
+/**
+ * Chooses the delimiter that splits the header into at least two columns and keeps the most
+ * data rows at the header's width, then the one giving the widest header. PapaParse's own guess
+ * counts blank lines, so a semicolon file ending with a line break and holding decimal commas
+ * ("7,90") was read as comma-separated.
+ */
+function detectDelimiter(text: string): string {
+  let best: { delimiter: string; fit: number; width: number } | null = null;
+  for (const delimiter of GUESSABLE_DELIMITERS) {
+    const preview = Papa.parse<string[]>(text, { delimiter, preview: DETECTION_ROWS, skipEmptyLines: 'greedy', header: false });
+    const [header, ...rows] = preview.data;
+    if (!header || header.length < 2) continue;
+    const width = header.length;
+    const fit = rows.length === 0 ? 1 : rows.filter((cells) => fitsWidth(cells, width)).length / rows.length;
+    if (!best || fit > best.fit || (fit === best.fit && width > best.width)) best = { delimiter, fit, width };
+  }
+  return best?.delimiter ?? ',';
 }
 
 function uniqueHeaders(raw: readonly string[]): { headers: string[]; warnings: TableWarning[] } {
@@ -73,12 +100,8 @@ export function parseCsvText(input: string, options: { maxRows?: number } = {}):
     rowOffset = 1;
   }
 
-  const parsed = Papa.parse<string[]>(text, {
-    delimiter: forcedDelimiter ?? '',
-    delimitersToGuess: GUESSABLE_DELIMITERS,
-    skipEmptyLines: false,
-    header: false,
-  });
+  const delimiter = forcedDelimiter ?? detectDelimiter(text);
+  const parsed = Papa.parse<string[]>(text, { delimiter, skipEmptyLines: false, header: false });
 
   const records = parsed.data;
   const headerIndex = records.findIndex((cells) => !isBlankRow(cells));
@@ -97,10 +120,7 @@ export function parseCsvText(input: string, options: { maxRows?: number } = {}):
     const cells = records[index] ?? [];
     if (isBlankRow(cells)) continue;
     const rowNumber = index + 1 + rowOffset;
-    if (cells.length !== width) {
-      const extra = cells.slice(width);
-      if (cells.length < width || extra.some((cell) => cell.trim() !== '')) raggedRows.push(rowNumber);
-    }
+    if (!fitsWidth(cells, width)) raggedRows.push(rowNumber);
     const normalized = cells.length >= width ? cells.slice(0, width) : [...cells, ...Array<string>(width - cells.length).fill('')];
     rows.push(normalized);
     rowNumbers.push(rowNumber);
@@ -125,7 +145,7 @@ export function parseCsvText(input: string, options: { maxRows?: number } = {}):
 
   return {
     ok: true,
-    table: { headers, rows, rowNumbers, delimiter: forcedDelimiter ?? parsed.meta.delimiter, warnings },
+    table: { headers, rows, rowNumbers, delimiter, warnings },
   };
 }
 

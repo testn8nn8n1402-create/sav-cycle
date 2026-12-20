@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { detectDecimalSeparator, parseAmount } from './amount';
 import { classifyCharge } from './charge-category';
-import { normalizeCurrency } from './currency';
+import { acceptsDollarSign, currencyInHeader, normalizeCurrency } from './currency';
 import { detectDayMonthOrder, isoWeekKey, isoWeekStart, parseDate } from './date';
 import { isCancelledValue } from './flags';
 import {
@@ -47,6 +47,19 @@ describe('parseAmount', () => {
     expect(parseAmount('-€4.50', 'dot')).toEqual(ok(-450, 'EUR'));
   });
 
+  it('reads US dollar amounts and leaves the bare "$" to the row currency', () => {
+    const dollar = (value: number) => ({ ...ok(value), dollarSign: true });
+    expect(parseAmount('$9.12', 'dot')).toEqual(dollar(912));
+    expect(parseAmount('$ 12.00', 'dot')).toEqual(dollar(1200));
+    expect(parseAmount('$1,012.40', 'dot')).toEqual(dollar(101240));
+    expect(parseAmount('-$4.50', 'dot')).toEqual(dollar(-450));
+    expect(parseAmount('($4.50)', 'dot')).toEqual(dollar(-450));
+    expect(parseAmount('US$ 9.12', 'dot')).toEqual(ok(912, 'USD'));
+    expect(parseAmount('9,12 $US', 'comma')).toEqual(ok(912, 'USD'));
+    expect(parseAmount('12,50 $ CA', 'comma')).toEqual(ok(1250, 'CAD'));
+    expect(parseAmount('AU$ 5.00', 'dot')).toEqual(ok(500, 'AUD'));
+  });
+
   it('rounds half away from zero beyond two decimals and reports it', () => {
     expect(parseAmount('8.455', 'dot')).toEqual(ok(846, null, true));
     expect(parseAmount('8.454', 'dot')).toEqual(ok(845, null, true));
@@ -74,7 +87,6 @@ describe('parseAmount', () => {
 
   it('flags unknown currencies and absurd magnitudes', () => {
     expect(parseAmount('XYZ 12.00', 'dot')).toEqual({ kind: 'invalid', reason: 'currency' });
-    expect(parseAmount('$ 12.00', 'dot')).toEqual({ kind: 'invalid', reason: 'currency' });
     expect(parseAmount('1000000000000', 'dot')).toEqual({ kind: 'invalid', reason: 'too_large' });
   });
 });
@@ -171,6 +183,23 @@ describe('normalizeCurrency', () => {
   });
   it('never guesses a bare dollar sign', () => {
     expect(normalizeCurrency('$').kind).toBe('ambiguous');
+    expect(acceptsDollarSign('USD')).toBe(true);
+    expect(acceptsDollarSign('CAD')).toBe(true);
+    expect(acceptsDollarSign('CHF')).toBe(false);
+    expect(acceptsDollarSign('EUR')).toBe(false);
+  });
+  it.each([
+    ['Betrag CHF', 'CHF'],
+    ['Montant HT (€)', 'EUR'],
+    ['Amount (USD)', 'USD'],
+    ['Total US$', 'USD'],
+    ['Net Charge Amount', null],
+    ['Total ($)', null],
+    ['ALL charges', null],
+    ['Montant EUR / CHF', null],
+    ['Montant ttc', null],
+  ])('reads the currency named in the header "%s"', (header, code) => {
+    expect(currencyInHeader(header)).toBe(code);
   });
   it('rejects unknown codes', () => {
     expect(normalizeCurrency('XYZ').kind).toBe('invalid');
@@ -232,6 +261,25 @@ describe('classifyCharge', () => {
     ["TVA à l'importation", 'duties'],
     ['TVA 8.1%', 'vat'],
     ['MwSt.', 'vat'],
+    // United States (FedEx / UPS / USPS style)
+    ['Transportation Charge', 'base'],
+    ['Postage', 'base'],
+    ['FedEx Home Delivery', 'base'],
+    ['Residential Delivery Charge', 'surcharge'],
+    ['Delivery Area Surcharge', 'surcharge'],
+    ['Declared Value Charge', 'surcharge'],
+    ['Adult Signature Required', 'surcharge'],
+    // France (Colissimo / Chronopost style): the signature variants are products, not options
+    ['Colissimo Domicile sans signature', 'base'],
+    ['Colissimo Domicile avec signature', 'base'],
+    ['Chronopost 13', 'base'],
+    ['Supplément hors normes', 'surcharge'],
+    ['Taxe gazole', 'fuel'],
+    // Switzerland / Germany: compound words
+    ['PostPac Priority', 'base'],
+    ['Treibstoffzuschlag', 'fuel'],
+    ['Sperrgutzuschlag', 'surcharge'],
+    ['Samstagszustellung', 'surcharge'],
     ['Avoir', 'unclassified'],
     ['', 'unclassified'],
   ] as const)('classifies "%s" as %s', (label, category) => {

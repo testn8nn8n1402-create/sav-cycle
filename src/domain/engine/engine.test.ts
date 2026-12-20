@@ -25,6 +25,8 @@ function settingsWith(patch: Partial<AnalysisSettings> = {}): AnalysisSettings {
 interface RunOptions {
   settings?: AnalysisSettings;
   decimal?: 'dot' | 'comma';
+  /** Default currency of the carrier file (CHF unless given). */
+  carrierCurrency?: string;
   ordersMapping?: ColumnMapping<OrderField>;
   carrierMapping?: ColumnMapping<CarrierField>;
 }
@@ -42,7 +44,7 @@ function run(ordersCsv: string, carrierCsv: string, options: RunOptions = {}): A
     {
       table: carrier,
       mapping: options.carrierMapping ?? suggestMapping(carrier, CARRIER_FIELDS).mapping,
-      options: { decimalSeparator: decimal, dateOrder: 'dmy', defaultCurrency: 'CHF', defaultCarrierName: 'TestCarrier' },
+      options: { decimalSeparator: decimal, dateOrder: 'dmy', defaultCurrency: options.carrierCurrency ?? 'CHF', defaultCarrierName: 'TestCarrier' },
     },
     options.settings ?? settingsWith(),
   );
@@ -313,6 +315,39 @@ describe('currencies are never mixed', () => {
 
   it('does not compare an EUR order with a CHF invoice line', () => {
     expect(order(result, '7003')).toMatchObject({ status: 'review', cost: null, gap: null, blockingCodes: ['CURRENCY_MISMATCH'] });
+  });
+});
+
+describe('US invoices written with a bare "$"', () => {
+  const ordersCsv = ['Name,Currency,Shipping', '#9001,USD,7.95', '#9002,USD,24.50'].join('\n');
+  const carrierCsv = [
+    'Original Customer Reference,Charge Description,Net Charge Amount',
+    '#9001,Transportation Charge,$9.12',
+    '#9001,Fuel Surcharge,$1.53',
+    '#9002,Transportation Charge,"$31.80"',
+    '#9002,Billing adjustment,($4.50)',
+  ].join('\n');
+
+  it('reads the amounts when the carrier file is in a dollar currency', () => {
+    const result = run(ordersCsv, carrierCsv, { carrierCurrency: 'USD' });
+    // #9001: 9.12 + 1.53 = 10.65 for 7.95 charged → 2.70 uncovered.
+    expect(order(result, '#9001')).toMatchObject({ status: 'confirmed', currency: 'USD', charged: 795, cost: 1065, gap: 270 });
+    // #9002: 31.80 − 4.50 (credit) = 27.30 for 24.50 charged → 2.80 uncovered.
+    expect(order(result, '#9002')).toMatchObject({ status: 'confirmed', charged: 2450, cost: 2730, gap: 280 });
+    expect(summary(result, 'USD').confirmed).toMatchObject({ charged: 3245, cost: 3795, uncovered: 550 });
+  });
+
+  it('never takes "$" for a non-dollar currency', () => {
+    const result = run(ordersCsv, carrierCsv, { carrierCurrency: 'CHF' });
+    expect(result.issues.map((issue) => issue.code)).toContain('AMBIGUOUS_CURRENCY');
+    expect(result.currencies.find((c) => c.currency === 'USD')?.orders.confirmed ?? 0).toBe(0);
+    expect(result.currencies.find((c) => c.currency === 'CHF')).toBeUndefined();
+  });
+
+  it('flags "$" against a currency column that says EUR', () => {
+    const result = run(ordersCsv, ['Reference,Currency,Amount', '#9001,EUR,$9.12', '#9002,USD,$27.30'].join('\n'));
+    expect(result.issues.map((issue) => issue.code)).toContain('CURRENCY_HINT_CONFLICT');
+    expect(order(result, '#9002')).toMatchObject({ status: 'confirmed', cost: 2730, gap: 280 });
   });
 });
 

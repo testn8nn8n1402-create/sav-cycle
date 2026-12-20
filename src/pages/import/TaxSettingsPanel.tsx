@@ -90,7 +90,10 @@ export function TaxSettingsPanel({ orders, carrier, settings, onChange }: TaxSet
   return (
     <div className="space-y-6">
       <div className="space-y-5">
-        <h3 className="text-sm font-semibold text-slate-900">{t.import.taxTitle}</h3>
+        <div>
+          <h3 className="text-sm font-semibold text-slate-900">{t.import.taxTitle}</h3>
+          <p className="mt-1 text-xs text-slate-500">{t.import.taxNoVat}</p>
+        </div>
         {orders && (
           <RadioCards name="orders-basis" legend={t.import.ordersBasis} hint={hintText('orders')} options={basisOptions} value={tax.orders.basis} onChange={(basis) => setBasis('orders', basis)} />
         )}

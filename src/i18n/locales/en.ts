@@ -114,7 +114,7 @@ const issues: Record<IssueCode, IssueText> = {
   AMBIGUOUS_CURRENCY: {
     title: 'Ambiguous currency',
     detail: (i) => `The symbol ${quoted(param.list(i, 'values'))} can stand for several currencies (USD, CAD, AUD…).`,
-    action: 'Map a currency column or export amounts with an ISO code.',
+    action: 'Map a currency column, or set the default currency (USD, CAD…) at import.',
   },
   CURRENCY_HINT_CONFLICT: {
     title: 'Conflicting currency',
@@ -502,6 +502,11 @@ export const en: Messages = {
     dateMdy: 'Month/day/year',
     defaultCurrency: 'Default currency',
     defaultCurrencyHelp: 'Used for rows without a currency.',
+    defaultCurrencyFrom: {
+      file: 'Detected in the amounts or their headers.',
+      otherFile: (other: 'orders' | 'carrier') => `Taken from the ${other} file: this file states no currency.`,
+      fallback: 'To confirm: the file states no currency.',
+    },
     carrierName: 'Carrier name',
     carrierNameHelp: 'Used if the file has no carrier column.',
     dateAmbiguous: 'Day/month order cannot be inferred from the values: please confirm.',
@@ -510,6 +515,7 @@ export const en: Messages = {
     forget: 'Forget',
     settingsTitle: 'Analysis settings',
     taxTitle: 'VAT: what basis are your amounts on?',
+    taxNoVat: 'No VAT in your files (for example in the United States, where sales tax stays separate from prices): choose “Net” on both sides.',
     ordersBasis: 'Shipping in the orders file',
     carrierBasis: 'Amounts of the carrier invoices',
     basisGross: 'Gross (VAT included)',

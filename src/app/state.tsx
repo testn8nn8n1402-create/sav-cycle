@@ -8,6 +8,7 @@ import {
   toCarrierImport,
   toOrdersImport,
   withCarrierMapping,
+  withCurrencyFallback,
   withOptions,
   withOrdersMapping,
   type CarrierFile,
@@ -88,9 +89,16 @@ function withBasisHints(state: AppState): AppState {
   };
 }
 
+/** A file that gives no currency of its own takes the other file's (see borrowedCurrency). */
+function withCurrencyFallbacks(state: AppState): AppState {
+  const orders = state.orders && withCurrencyFallback(state.orders, state.carrier);
+  const carrier = state.carrier && withCurrencyFallback(state.carrier, state.orders);
+  return orders === state.orders && carrier === state.carrier ? state : { ...state, orders, carrier };
+}
+
 /** Any change to the inputs makes the current result stale; a new file also ends the demo. */
 function changed(state: AppState, next: Partial<AppState>, endsDemo = false): AppState {
-  return withBasisHints({ ...state, ...next, stale: state.result !== null, demo: endsDemo ? null : state.demo });
+  return withBasisHints(withCurrencyFallbacks({ ...state, ...next, stale: state.result !== null, demo: endsDemo ? null : state.demo }));
 }
 
 export function appReducer(state: AppState, action: AppAction): AppState {

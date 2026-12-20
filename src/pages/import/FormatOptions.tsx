@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import type { LoadedFile } from '../../app/files';
+import type { CurrencyOrigin, FileKind, LoadedFile } from '../../app/files';
 import { Field, Notice, Select, TextInput } from '../../components/ui';
 import type { OrdersParseOptions } from '../../domain/normalize/normalize';
 import type { DecimalSeparator } from '../../domain/parsers/amount';
@@ -10,19 +10,47 @@ interface FormatOptionsProps<O extends OrdersParseOptions> {
   file: LoadedFile<string, O>;
   dateMapped: boolean;
   currencyMapped: boolean;
+  /** Where the default currency comes from, and which file is the other one. */
+  currencyOrigin: { origin: CurrencyOrigin; other: FileKind };
   onChange: (patch: Partial<O>) => void;
   carrierName?: { value: string; onChange: (value: string) => void; visible: boolean };
 }
 
 /** Decimal separator, day/month order, default currency (and carrier name for single-carrier files). */
-export function FormatOptions<O extends OrdersParseOptions>({ file, dateMapped, currencyMapped, onChange, carrierName }: FormatOptionsProps<O>) {
+export function FormatOptions<O extends OrdersParseOptions>({
+  file,
+  dateMapped,
+  currencyMapped,
+  currencyOrigin,
+  onChange,
+  carrierName,
+}: FormatOptionsProps<O>) {
   const { t } = useI18n();
   const id = useId();
   const [currencyDraft, setCurrencyDraft] = useState(file.options.defaultCurrency);
+  // The default currency can change from outside (taken from the other file): follow it.
+  const [shownCurrency, setShownCurrency] = useState(file.options.defaultCurrency);
+  if (shownCurrency !== file.options.defaultCurrency) {
+    setShownCurrency(file.options.defaultCurrency);
+    setCurrencyDraft(file.options.defaultCurrency);
+  }
   const currencyValid = /^[A-Za-z]{3}$/.test(currencyDraft.trim());
   const { detected } = file;
 
   const status = (isDetected: boolean) => (isDetected ? t.common.detected : t.common.toConfirm);
+  const currencyHelp = (() => {
+    if (currencyMapped) return t.import.defaultCurrencyHelp;
+    switch (currencyOrigin.origin) {
+      case 'user':
+        return undefined;
+      case 'file':
+        return t.import.defaultCurrencyFrom.file;
+      case 'otherFile':
+        return t.import.defaultCurrencyFrom.otherFile(currencyOrigin.other);
+      case 'fallback':
+        return t.import.defaultCurrencyFrom.fallback;
+    }
+  })();
 
   return (
     <div className="space-y-4">
@@ -48,7 +76,7 @@ export function FormatOptions<O extends OrdersParseOptions>({ file, dateMapped, 
         <Field
           htmlFor={`${id}-currency`}
           label={t.import.defaultCurrency}
-          help={currencyMapped ? t.import.defaultCurrencyHelp : undefined}
+          help={currencyHelp}
           error={currencyValid ? undefined : 'ISO 4217 (CHF, EUR, GBP…)'}
         >
           <TextInput
