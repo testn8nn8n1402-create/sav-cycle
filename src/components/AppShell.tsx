@@ -1,10 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, navigate, ROUTES, usePathname } from '../app/router';
+import { Link, navigate, ROUTES, SkipLink, usePathname } from '../app/router';
 import { useAppState } from '../app/state';
 import { useI18n } from '../i18n';
 import { IconArrowLeft, IconChecklist, IconDashboard, IconList, IconLock, IconMenu, IconRefresh, IconShield, IconSliders, IconUpload, IconX } from './icons';
 import { LanguageSwitch } from './LanguageSwitch';
 import { Logo } from './Logo';
+import { SaveNotice } from './SaveNotice';
 import { cx } from './ui';
 
 const NAV = [
@@ -104,9 +105,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-slate-50 lg:flex">
-      <a href="#main" className="sr-only z-50 rounded bg-white px-3 py-2 text-sm focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
-        {t.nav.skipToContent}
-      </a>
+      <SkipLink label={t.nav.skipToContent} />
 
       <aside className="hidden w-64 shrink-0 bg-navy-950 lg:block">
         <div className="sticky top-0 h-screen overflow-y-auto">
@@ -149,6 +148,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</div>
       </main>
+      <SaveNotice />
     </div>
   );
 }

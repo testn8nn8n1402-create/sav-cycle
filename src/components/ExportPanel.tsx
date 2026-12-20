@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { useSaveAvailability } from '../app/download';
 import { downloadReport, type ReportFormat, type ReportKind } from '../app/reports';
 import { useAppState } from '../app/state';
 import { useI18n } from '../i18n';
@@ -11,8 +12,17 @@ export function ExportPanel() {
   const { state } = useAppState();
   const id = useId();
   const [format, setFormat] = useState<ReportFormat>(lang === 'fr' ? 'excelEurope' : 'standard');
+  const availability = useSaveAvailability();
   const { result } = state;
-  if (!result) return null;
+  if (!result || availability === 'pending') return null;
+  if (availability === 'unavailable') {
+    return (
+      <Card className="p-5">
+        <h2 className="text-base font-semibold text-slate-900">{t.dashboard.exportTitle}</h2>
+        <p className="mt-2 text-sm text-slate-600">{t.save.exportsUnavailable}</p>
+      </Card>
+    );
+  }
   const kinds: Array<{ kind: ReportKind; label: string }> = [
     { kind: 'orders', label: t.dashboard.exportOrders },
     { kind: 'lines', label: t.dashboard.exportLines },
@@ -31,7 +41,7 @@ export function ExportPanel() {
         </Field>
         <div className="flex flex-wrap gap-2">
           {kinds.map(({ kind, label }) => (
-            <Button key={kind} onClick={() => downloadReport(kind, result, t, format)}>
+            <Button key={kind} onClick={() => void downloadReport(kind, result, t, format)}>
               <IconDownload size={16} />
               {label}
             </Button>

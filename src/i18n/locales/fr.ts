@@ -2,6 +2,7 @@ import type { DemoAnomalyId } from '../../domain/demo/generate';
 import type { CarrierField, OrderField } from '../../domain/mapping/fields';
 import type { Issue, IssueCode } from '../../domain/types';
 import type { Formatter } from '../format';
+import { IN_ARTIFACT } from '../../app/host';
 import { param } from '../params';
 
 /** French: the reference dictionary. Every other language must provide the same keys. */
@@ -333,6 +334,12 @@ export const fr = {
     inMemoryOnly: 'Données en mémoire uniquement',
     notAvailable: 'Non disponible dans le prototype',
   },
+  save: {
+    unavailable: 'Cet affichage ne peut pas enregistrer de fichier. Pour exporter, ouvrez la page dans un navigateur, sur ordinateur.',
+    busy: 'Une demande d’enregistrement est déjà ouverte : répondez-y, puis réessayez.',
+    failed: 'Le fichier n’a pas pu être enregistré. Réessayez.',
+    exportsUnavailable: 'L’export de fichiers n’est pas possible dans cet affichage. Ouvrez la page dans un navigateur, sur ordinateur.',
+  },
   lang: { label: 'Langue', fr: 'Français', en: 'English' },
   nav: {
     import: 'Importer',
@@ -407,7 +414,12 @@ export const fr = {
     ],
     privacyTitle: 'Vos fichiers ne quittent pas votre ordinateur',
     privacy: [
-      { title: 'Traitement local', text: 'Le calcul s’exécute dans votre navigateur. Aucun fichier n’est envoyé, et la version de production bloque toute connexion réseau sortante.' },
+      {
+        title: 'Traitement local',
+        text: IN_ARTIFACT
+          ? 'Le calcul s’exécute dans votre navigateur et aucun fichier n’est envoyé. Cette version tourne dans un cadre isolé de Claude, qui bloque les connexions vers d’autres sites.'
+          : 'Le calcul s’exécute dans votre navigateur. Aucun fichier n’est envoyé, et la version de production bloque toute connexion réseau sortante.',
+      },
       { title: 'Aucune donnée client requise', text: 'Seules les colonnes associées sont lues. Les colonnes de noms, adresses, e-mails ou téléphones sont ignorées et masquées dans les aperçus.' },
       { title: 'Rien n’est conservé', text: 'Fermez l’onglet et les données disparaissent. Seules vos préférences (langue, associations de colonnes si vous l’acceptez) restent sur cet appareil.' },
     ],
@@ -736,11 +748,31 @@ export const fr = {
   privacy: {
     title: 'Confidentialité et traitement des données',
     sections: [
-      { title: 'Où sont traités vos fichiers ?', text: 'Dans ce navigateur, en mémoire. ParcelMargin n’a pas de serveur d’analyse : aucun fichier, aucune ligne, aucun résultat n’est transmis. La version de production applique une politique de sécurité (CSP) qui interdit toute connexion réseau sortante depuis la page.' },
+      {
+        title: 'Où sont traités vos fichiers ?',
+        text: IN_ARTIFACT
+          ? 'Dans ce navigateur, en mémoire. ParcelMargin n’a pas de serveur d’analyse et son code n’envoie aucune requête : aucun fichier, aucune ligne, aucun résultat n’est transmis. Cette version est une page Claude privée : elle s’exécute dans un cadre isolé dont la politique de sécurité bloque les connexions vers d’autres sites.'
+          : 'Dans ce navigateur, en mémoire. ParcelMargin n’a pas de serveur d’analyse : aucun fichier, aucune ligne, aucun résultat n’est transmis. La version de production applique une politique de sécurité (CSP) qui interdit toute connexion réseau sortante depuis la page.',
+      },
       { title: 'Quelles données sont lues ?', text: 'Uniquement les colonnes que vous associez : références, numéros de suivi, dates, montants, devises, transporteurs et libellés. Les colonnes qui ressemblent à des données personnelles (nom, adresse, e-mail, téléphone…) ne sont jamais proposées et sont masquées dans les aperçus.' },
-      { title: 'Qu’est-ce qui est conservé ?', text: 'Rien de vos fichiers. Sur cet appareil (stockage local du navigateur) : la langue choisie et, seulement si vous cochez l’option, les associations de colonnes (noms de colonnes, jamais leur contenu).' },
-      { title: 'Cookies et traceurs', text: 'Aucun cookie, aucune mesure d’audience, aucune police ni ressource chargée depuis un autre site.' },
-      { title: 'Exports', text: 'Les exports CSV sont créés dans le navigateur et enregistrés là où vous le choisissez. Les cellules qui pourraient être interprétées comme des formules par un tableur sont neutralisées.' },
+      {
+        title: 'Qu’est-ce qui est conservé ?',
+        text:
+          'Rien de vos fichiers. Sur cet appareil (stockage local du navigateur) : la langue choisie et, seulement si vous cochez l’option, les associations de colonnes (noms de colonnes, jamais leur contenu).' +
+          (IN_ARTIFACT ? ' Si une nouvelle version de la page est publiée pendant que vous l’utilisez, Claude la recharge : la démonstration revient d’elle-même, vos fichiers sont à importer de nouveau.' : ''),
+      },
+      {
+        title: 'Cookies et traceurs',
+        text: IN_ARTIFACT
+          ? 'ParcelMargin ne dépose aucun cookie, ne mesure pas l’audience et ne charge rien depuis un autre site. La page claude.ai qui l’entoure applique ses propres règles.'
+          : 'Aucun cookie, aucune mesure d’audience, aucune police ni ressource chargée depuis un autre site.',
+      },
+      {
+        title: 'Exports',
+        text: IN_ARTIFACT
+          ? 'Les exports CSV sont créés dans le navigateur ; Claude vous demande en général de confirmer chaque enregistrement. Les cellules qui pourraient être interprétées comme des formules par un tableur sont neutralisées.'
+          : 'Les exports CSV sont créés dans le navigateur et enregistrés là où vous le choisissez. Les cellules qui pourraient être interprétées comme des formules par un tableur sont neutralisées.',
+      },
       { title: 'Démonstration', text: 'Les données de démonstration sont générées dans le navigateur. Clients, adresses e-mail (domaine réservé example.invalid), transporteurs et tarifs sont fictifs.' },
     ],
     eraseTitle: 'Effacer',

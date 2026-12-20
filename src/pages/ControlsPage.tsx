@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useSaveAvailability } from '../app/download';
 import { downloadReport } from '../app/reports';
 import { useAppState } from '../app/state';
 import { EmptyState } from '../components/EmptyState';
@@ -86,6 +87,7 @@ function IssueGroup({ group, result }: { group: CodeGroup; result: AnalysisResul
 
 function UnmatchedLines({ result }: { result: AnalysisResult }) {
   const { t, f } = useI18n();
+  const canSave = useSaveAvailability() === 'available';
   const [shown, setShown] = useState(50);
   const lines = result.lines.filter((line) => line.status !== 'matched');
   if (lines.length === 0) return null;
@@ -96,10 +98,12 @@ function UnmatchedLines({ result }: { result: AnalysisResult }) {
           <h2 className="text-base font-semibold text-slate-900">{t.controls.unmatchedTitle}</h2>
           <p className="mt-1 text-sm text-slate-600">{t.controls.unmatchedLead}</p>
         </div>
-        <Button size="sm" onClick={() => downloadReport('lines', result, t, f.lang === 'fr' ? 'excelEurope' : 'standard', { lines })}>
-          <IconDownload size={16} />
-          {t.controls.exportLines}
-        </Button>
+        {canSave && (
+          <Button size="sm" onClick={() => void downloadReport('lines', result, t, f.lang === 'fr' ? 'excelEurope' : 'standard', { lines })}>
+            <IconDownload size={16} />
+            {t.controls.exportLines}
+          </Button>
+        )}
       </div>
       <div className={cx(TABLE.wrap, 'mt-4')}>
         <table className={TABLE.table}>
@@ -144,6 +148,7 @@ function UnmatchedLines({ result }: { result: AnalysisResult }) {
 
 export function ControlsPage() {
   const { t, f } = useI18n();
+  const canSave = useSaveAvailability() === 'available';
   const { state } = useAppState();
   const { result } = state;
   const [category, setCategory] = useState<IssueCategory | ''>('');
@@ -173,10 +178,12 @@ export function ControlsPage() {
         title={t.controls.title}
         lead={t.controls.lead}
         actions={
-          <Button onClick={() => downloadReport('issues', result, t, format)} disabled={result.issues.length === 0}>
-            <IconDownload size={16} />
-            {t.controls.exportIssues}
-          </Button>
+          canSave && (
+            <Button onClick={() => void downloadReport('issues', result, t, format)} disabled={result.issues.length === 0}>
+              <IconDownload size={16} />
+              {t.controls.exportIssues}
+            </Button>
+          )
         }
       />
 

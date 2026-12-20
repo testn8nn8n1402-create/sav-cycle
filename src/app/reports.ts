@@ -12,7 +12,7 @@ import {
 } from '../domain/report/reports';
 import type { AnalysisResult, CarrierLineResult, Issue, OrderResult } from '../domain/types';
 import type { Messages } from '../i18n/locales/fr';
-import { downloadText, todayStamp } from './download';
+import { saveTextFile, todayStamp, type SaveOutcome } from './download';
 
 export type ReportKind = 'orders' | 'lines' | 'issues' | 'summary';
 export type ReportFormat = keyof typeof CSV_FORMATS;
@@ -51,7 +51,7 @@ export function buildReport(kind: ReportKind, result: AnalysisResult, t: Message
   }
 }
 
-export function downloadReport(kind: ReportKind, result: AnalysisResult, t: Messages, format: ReportFormat, subset?: ReportSubset): void {
+export function downloadReport(kind: ReportKind, result: AnalysisResult, t: Messages, format: ReportFormat, subset?: ReportSubset): Promise<SaveOutcome> {
   const content = buildReport(kind, result, t, CSV_FORMATS[format], subset);
-  downloadText(`${t.report.files[kind]}-${todayStamp()}.csv`, content);
+  return saveTextFile(`${t.report.files[kind]}-${todayStamp()}.csv`, content);
 }

@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Link, ROUTES } from '../app/router';
+import { useEffect, type ReactNode } from 'react';
+import { LANDING_SECTIONS, Link, ROUTES, SkipLink } from '../app/router';
 import { useI18n } from '../i18n';
 import { LanguageSwitch } from './LanguageSwitch';
 import { Logo } from './Logo';
@@ -8,17 +8,20 @@ import { buttonClass } from './ui';
 export function MarketingLayout({ children }: { children: ReactNode }) {
   const { t } = useI18n();
   const anchors = [
-    { href: '#how', label: t.landing.navHow },
-    { href: '#calculator', label: t.landing.navDemo },
-    { href: '#privacy', label: t.landing.navPrivacy },
-    { href: '#pricing', label: t.landing.navPricing },
-    { href: '#faq', label: t.landing.navFaq },
+    { href: `#${LANDING_SECTIONS.how}`, label: t.landing.navHow },
+    { href: `#${LANDING_SECTIONS.calculator}`, label: t.landing.navDemo },
+    { href: `#${LANDING_SECTIONS.privacy}`, label: t.landing.navPrivacy },
+    { href: `#${LANDING_SECTIONS.pricing}`, label: t.landing.navPricing },
+    { href: `#${LANDING_SECTIONS.faq}`, label: t.landing.navFaq },
   ];
+  // A section named in the address on arrival (#faq) exists only once React has drawn the page.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ block: 'start' });
+  }, []);
   return (
     <div className="min-h-screen bg-white">
-      <a href="#main" className="sr-only z-50 rounded bg-white px-3 py-2 text-sm focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
-        {t.nav.skipToContent}
-      </a>
+      <SkipLink label={t.nav.skipToContent} />
       <header className="sticky top-0 z-30 border-b border-white/10 bg-navy-950/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link to={ROUTES.home} className="rounded-md focus-visible:outline-2 focus-visible:outline-emerald-500">

@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { parseUserAmount } from '../app/amount-input';
-import { ROUTES } from '../app/router';
+import { LANDING_SECTIONS, ROUTES } from '../app/router';
 import { useLoadDemo } from '../app/useDemo';
 import { IconArrowRight, IconCheck, IconCheckCircle, IconEyeOff, IconLock, IconPlay, IconShield } from '../components/icons';
 import { Badge, Button, ButtonLink, Card, Field, TextInput, cx } from '../components/ui';
@@ -187,13 +187,13 @@ export function LandingPage() {
 
       <section className="bg-slate-50">
         <div className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:px-6">
-          <SectionTitle id="calculator" title={t.landing.calcTitle} lead={t.landing.calcLead} />
+          <SectionTitle id={LANDING_SECTIONS.calculator} title={t.landing.calcTitle} lead={t.landing.calcLead} />
           <Calculator />
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:px-6">
-        <SectionTitle id="how" title={t.landing.howTitle} />
+        <SectionTitle id={LANDING_SECTIONS.how} title={t.landing.howTitle} />
         <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {t.landing.steps.map((step, index) => (
             <li key={step.title} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -218,7 +218,7 @@ export function LandingPage() {
 
       <section className="bg-navy-950 text-white">
         <div className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:px-6">
-          <h2 id="privacy" className="scroll-mt-24 text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 id={LANDING_SECTIONS.privacy} className="scroll-mt-24 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t.landing.privacyTitle}
           </h2>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -237,7 +237,7 @@ export function LandingPage() {
       </section>
 
       <section className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:px-6">
-        <SectionTitle id="pricing" title={t.landing.pricingTitle} lead={t.landing.pricingNote} />
+        <SectionTitle id={LANDING_SECTIONS.pricing} title={t.landing.pricingTitle} lead={t.landing.pricingNote} />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {t.landing.plans.map((plan) => (
             <Card key={plan.name} className={cx('flex flex-col p-6', plan.available ? 'ring-2 ring-emerald-600' : 'bg-slate-50')}>
@@ -272,7 +272,7 @@ export function LandingPage() {
 
       <section className="bg-slate-50">
         <div className="mx-auto max-w-3xl space-y-6 px-4 py-16 sm:px-6">
-          <h2 id="faq" className="scroll-mt-24 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 id={LANDING_SECTIONS.faq} className="scroll-mt-24 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
             {t.landing.faqTitle}
           </h2>
           <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">

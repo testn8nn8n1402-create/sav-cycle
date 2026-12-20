@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useSaveAvailability } from '../app/download';
 import { downloadReport } from '../app/reports';
 import { useAppState } from '../app/state';
 import { EmptyState } from '../components/EmptyState';
@@ -117,6 +118,7 @@ function OrderDetail({ result, order, onClose }: { result: AnalysisResult; order
 
 export function OrdersPage() {
   const { t, f } = useI18n();
+  const canSave = useSaveAvailability() === 'available';
   const { state } = useAppState();
   const { result } = state;
   const [query, setQuery] = useState('');
@@ -176,10 +178,12 @@ export function OrdersPage() {
         title={t.orders.title}
         lead={t.orders.lead}
         actions={
-          <Button onClick={() => downloadReport('orders', result, t, f.lang === 'fr' ? 'excelEurope' : 'standard', { orders: filtered })} disabled={filtered.length === 0}>
-            <IconDownload size={16} />
-            {t.orders.export}
-          </Button>
+          canSave && (
+            <Button onClick={() => void downloadReport('orders', result, t, f.lang === 'fr' ? 'excelEurope' : 'standard', { orders: filtered })} disabled={filtered.length === 0}>
+              <IconDownload size={16} />
+              {t.orders.export}
+            </Button>
+          )
         }
       />
 

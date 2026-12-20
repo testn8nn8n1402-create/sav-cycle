@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useSaveAvailability } from '../app/download';
 import { createCarrierFile, createOrdersFile, currencyOrigin, type FileKind, type FileSource } from '../app/files';
 import { findPreset, forgetPreset } from '../app/presets';
 import { navigate, ROUTES } from '../app/router';
@@ -38,6 +39,7 @@ export function ImportPage() {
   const [remember, setRemember] = useRememberMappings();
   const runner = useAnalysisRunner();
   const demo = useLoadDemo();
+  const canSave = useSaveAvailability() === 'available';
   const { orders, carrier } = state;
 
   const loadFile = (kind: FileKind, source: FileSource) => {
@@ -83,10 +85,12 @@ export function ImportPage() {
               <IconPlay size={16} />
               {t.import.demoLoad}
             </Button>
-            <Button onClick={downloadDemoFiles}>
-              <IconDownload size={16} />
-              {t.import.demoDownload}
-            </Button>
+            {canSave && (
+              <Button onClick={() => void downloadDemoFiles()}>
+                <IconDownload size={16} />
+                {t.import.demoDownload}
+              </Button>
+            )}
           </div>
         </Card>
       )}

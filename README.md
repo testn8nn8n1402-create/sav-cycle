@@ -25,8 +25,9 @@ aucun abonnement n’ont été mis en place.
 7. [Architecture du code](#architecture-du-code)
 8. [Tests et vérifications](#tests-et-vérifications)
 9. [Hébergement statique](#hébergement-statique)
-10. [Architecture future (préparée, non développée)](#architecture-future-préparée-non-développée)
-11. [Limites connues](#limites-connues)
+10. [Version ouverte dans Claude (page privée)](#version-ouverte-dans-claude-page-privée)
+11. [Architecture future (préparée, non développée)](#architecture-future-préparée-non-développée)
+12. [Limites connues](#limites-connues)
 
 ---
 
@@ -47,6 +48,7 @@ Autres commandes :
 | `npm run typecheck` | vérification TypeScript stricte |
 | `npm run build` | vérification des types puis build de production dans `dist/` |
 | `npm run preview` | sert le build de production → http://localhost:4173 |
+| `npm run build:artifact` | variante pour une page Claude privée dans `dist-artifact/` (voir plus bas) |
 | `npm run demo:generate` | régénère `samples/*.csv` (fichiers de démonstration) |
 
 Pour essayer sans fichier : page d’accueil › **Explorer la démo**, ou **Importer › Charger la
@@ -247,6 +249,8 @@ réel.
   Content-Security-Policy avec `connect-src 'none'` (voir `vite.config.ts`) : fetch, XHR,
   WebSocket et beacon sont bloqués par le navigateur. La démo est générée localement, rien n’est
   téléchargé. Aucune police, aucun script ni aucune statistique ne viennent d’un tiers.
+  La version ouverte dans Claude n’a pas cette CSP : c’est la politique du cadre de Claude qui
+  s’applique (voir [plus bas](#version-ouverte-dans-claude-page-privée)).
 - **Stockage sur l’appareil** (`localStorage`, préfixe `parcelmargin.`) limité à la langue et,
   sur demande explicite, aux associations de colonnes (noms d’en-têtes, jamais de valeurs).
   Effaçable depuis la page Confidentialité.
@@ -317,7 +321,7 @@ Choix principaux :
 ## Tests et vérifications
 
 ```bash
-npm test             # 288 tests
+npm test             # 293 tests
 npm run build        # types + build de production
 ```
 
@@ -331,6 +335,8 @@ npm run build        # types + build de production
 | `src/domain/simulator/simulate.test.ts` | scénarios et seuils |
 | `src/domain/csv/csv.test.ts` | encodages, séparateurs (dont export français `;` à virgule décimale), guillemets |
 | `src/app/app.test.ts` | saisie des montants, formatage, état de l’application, démo préparée comme un import réel |
+| `src/app/router.test.ts` | navigation par `#nom` de la page Claude : chaque écran, ancres de l’accueil, noms réservés |
+| `src/app/download.test.ts` | réponses de la capacité d’enregistrement de Claude (refus, attente, indisponible) |
 
 L’interface a aussi été parcourue dans Chromium sur le build de production :
 
@@ -344,16 +350,43 @@ L’interface a aussi été parcourue dans Chromium sur le build de production :
 Aucune requête externe, aucune erreur console et aucune violation CSP n’ont été relevées.
 Un audit axe-core (WCAG 2.1 A/AA) de chaque écran ne relève aucune violation.
 
+La variante pour Claude (`dist-artifact/`) a été parcourue de la même façon, servie sous un
+chemin profond inconnu : navigation par `#nom`, retour arrière, rechargement, lien d’évitement,
+démo, import manuel, exports avec une imitation de la capacité d’enregistrement (accepté, refusé,
+déjà en cours, indisponible), retour de la démo après rechargement, téléphone. Elle a aussi été
+ouverte dans une copie locale du cadre de Claude, sans erreur.
+
 ## Hébergement statique
 
 `npm run build` produit des fichiers statiques dans `dist/`. Ils peuvent être servis par
-n’importe quel hébergeur statique. **Aucun déploiement n’a été effectué.**
+n’importe quel hébergeur statique. **Aucun déploiement public n’a été effectué** (seule une page
+Claude privée existe, voir la section suivante).
 
 - Les URL `/app/...` sont gérées par l’application : configurez un *fallback* vers `index.html`
   (sans quoi un rechargement sur `/app/dashboard` renvoie une 404). `npm run dev` et
   `npm run preview` le font déjà.
 - La CSP est dans une balise `<meta>`. Chez l’hébergeur, envoyez-la aussi en en-tête HTTP, avec
   `frame-ancestors 'none'`, qui ne peut pas être défini par `<meta>`.
+
+## Version ouverte dans Claude (page privée)
+
+`npm run build:artifact` produit dans `dist-artifact/` (non versionné) une variante destinée à
+être publiée comme page Claude privée (*artifact*), pour ouvrir l’application sans rien installer.
+Le code est le même ; seules changent les contraintes du cadre isolé dans lequel Claude affiche la
+page (`src/app/host.ts`, `vite.config.ts`) :
+
+| | Build normal | Page Claude |
+| --- | --- | --- |
+| Navigation | chemins `/app/...` (History API) | `#import`, `#dashboard`, `#orders`, `#controls`, `#simulator`, `#privacy` : le cadre ne transmet qu’un `#nom` simple. Les ancres de l’accueil (`#how`, `#faq`…) restent des ancres |
+| Fichiers | chemins absolus | chemins relatifs (`./assets/…`) |
+| Sécurité | CSP `connect-src 'none'` | pas de CSP propre : celle du cadre bloque les connexions vers d’autres sites, et notre `script-src 'self'` bloquerait le script que Claude ajoute à la page |
+| Exports CSV | téléchargement direct | capacité `downloads` de Claude, qui demande en général une confirmation. Boutons masqués tant qu’elle n’a pas répondu, message si elle est indisponible |
+| Nouvelle version publiée | — | Claude recharge la page : la démo revient d’elle-même ; les fichiers importés ne sont jamais confiés à Claude et sont à réimporter |
+| Chargement | script dans `<head>` | une ligne d’attente s’affiche, puis le script (≈ 480 kB) se charge juste après le premier affichage, sans quoi Claude montre la page en retard |
+| Textes de confidentialité | décrivent la CSP | décrivent le cadre de Claude |
+
+La page est publiée en privé : seul le propriétaire du compte la voit, et c’est lui qui décide de
+la partager depuis claude.ai.
 
 ## Architecture future (préparée, non développée)
 
@@ -420,6 +453,10 @@ Rien de ce qui suit n’est implémenté. Voici où chaque évolution s’insér
   - Français et anglais uniquement ; thème clair uniquement.
   - En `fr-CH`, les montants s’écrivent avec un point (`693.70 CHF`) et les pourcentages avec
     une virgule (`53,7%`), selon les conventions CLDR du navigateur.
+- **Page Claude.** Vérifiée dans Chromium et dans une copie locale du cadre de Claude, pas dans
+  les applications Claude elles-mêmes. L’export y passe par une confirmation de Claude et peut
+  être indisponible dans certaines applications mobiles ; une nouvelle version publiée pendant
+  l’utilisation recharge la page, et les fichiers importés sont alors à réimporter.
 - **Accessibilité.** L’audit automatique axe-core (WCAG 2.1 A et AA, bonnes pratiques) ne relève
   aucune violation sur les écrans de l’application. Aucun test n’a été fait avec un lecteur
   d’écran ni avec des utilisateurs.

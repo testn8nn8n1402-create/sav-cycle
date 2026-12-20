@@ -1,6 +1,7 @@
 import type { DemoAnomalyId } from '../../domain/demo/generate';
 import type { CarrierField, OrderField } from '../../domain/mapping/fields';
 import type { Issue, IssueCode } from '../../domain/types';
+import { IN_ARTIFACT } from '../../app/host';
 import { param } from '../params';
 import type { IssueText, Messages } from './fr';
 
@@ -325,6 +326,12 @@ export const en: Messages = {
     inMemoryOnly: 'Data kept in memory only',
     notAvailable: 'Not available in the prototype',
   },
+  save: {
+    unavailable: 'This view cannot save files. To export, open the page in a browser on a computer.',
+    busy: 'A save request is already open: answer it, then try again.',
+    failed: 'The file could not be saved. Try again.',
+    exportsUnavailable: 'Exporting files is not possible in this view. Open the page in a browser on a computer.',
+  },
   lang: { label: 'Language', fr: 'Français', en: 'English' },
   nav: {
     import: 'Import',
@@ -399,7 +406,12 @@ export const en: Messages = {
     ],
     privacyTitle: 'Your files never leave your computer',
     privacy: [
-      { title: 'Local processing', text: 'The calculation runs in your browser. No file is uploaded, and the production build blocks every outgoing network connection.' },
+      {
+        title: 'Local processing',
+        text: IN_ARTIFACT
+          ? 'The calculation runs in your browser and no file is uploaded. This version runs in an isolated Claude frame, which blocks connections to other sites.'
+          : 'The calculation runs in your browser. No file is uploaded, and the production build blocks every outgoing network connection.',
+      },
       { title: 'No customer data needed', text: 'Only mapped columns are read. Name, address, e-mail and phone columns are ignored and masked in previews.' },
       { title: 'Nothing is kept', text: 'Close the tab and the data is gone. Only your preferences (language, column mappings if you agree) stay on this device.' },
     ],
@@ -726,11 +738,31 @@ export const en: Messages = {
   privacy: {
     title: 'Privacy and data processing',
     sections: [
-      { title: 'Where are your files processed?', text: 'In this browser, in memory. ParcelMargin has no analysis server: no file, row or result is transmitted. The production build applies a security policy (CSP) that forbids every outgoing network connection from the page.' },
+      {
+        title: 'Where are your files processed?',
+        text: IN_ARTIFACT
+          ? 'In this browser, in memory. ParcelMargin has no analysis server and its code sends no request: no file, row or result is transmitted. This version is a private Claude page: it runs in an isolated frame whose security policy blocks connections to other sites.'
+          : 'In this browser, in memory. ParcelMargin has no analysis server: no file, row or result is transmitted. The production build applies a security policy (CSP) that forbids every outgoing network connection from the page.',
+      },
       { title: 'Which data is read?', text: 'Only the columns you map: references, tracking numbers, dates, amounts, currencies, carriers and labels. Columns that look like personal data (name, address, e-mail, phone…) are never suggested and are masked in previews.' },
-      { title: 'What is kept?', text: 'Nothing from your files. On this device (browser local storage): the chosen language and, only if you tick the option, the column mappings (column names, never their content).' },
-      { title: 'Cookies and trackers', text: 'No cookie, no audience measurement, no font or resource loaded from another site.' },
-      { title: 'Exports', text: 'CSV exports are created in the browser and saved where you choose. Cells that a spreadsheet could interpret as formulas are neutralised.' },
+      {
+        title: 'What is kept?',
+        text:
+          'Nothing from your files. On this device (browser local storage): the chosen language and, only if you tick the option, the column mappings (column names, never their content).' +
+          (IN_ARTIFACT ? ' If a new version of the page is published while you use it, Claude reloads it: the demo comes back by itself, your files need importing again.' : ''),
+      },
+      {
+        title: 'Cookies and trackers',
+        text: IN_ARTIFACT
+          ? 'ParcelMargin sets no cookie, measures no audience and loads nothing from another site. The claude.ai page around it applies its own rules.'
+          : 'No cookie, no audience measurement, no font or resource loaded from another site.',
+      },
+      {
+        title: 'Exports',
+        text: IN_ARTIFACT
+          ? 'CSV exports are created in the browser; Claude usually asks you to confirm each save. Cells that a spreadsheet could interpret as formulas are neutralised.'
+          : 'CSV exports are created in the browser and saved where you choose. Cells that a spreadsheet could interpret as formulas are neutralised.',
+      },
       { title: 'Demo', text: 'Demo data is generated in the browser. Customers, e-mail addresses (reserved example.invalid domain), carriers and prices are fictitious.' },
     ],
     eraseTitle: 'Erase',
